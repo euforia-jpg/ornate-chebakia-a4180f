@@ -140,7 +140,7 @@
       });
       div.appendChild(box);
     }
-    if (m.role === 'bot' && m.text !== 첫인사) {
+    if (m.role === 'bot' && m.text !== 첫인사 && !m.notice) {
       var say = document.createElement('button');
       say.className = 'evc-say';
       say.textContent = '▶ 다시 듣기';
@@ -329,7 +329,7 @@
       })
       .catch(function () {
         대기.remove();
-        말풍선({ role: 'bot', text: '죄송해요, 잠시 연결이 원활하지 않아요. 다시 말씀해 주시거나 카카오톡(ID: losnuevos)으로 문의해 주세요.' });
+        말풍선({ role: 'bot', text: '죄송해요, 잠시 연결이 원활하지 않아요. 다시 말씀해 주시거나 카카오톡(ID: losnuevos)으로 문의해 주세요.', notice: true });
         if (음성 && 음성모드) 듣기();
       });
   }
@@ -354,7 +354,7 @@
     녹음정리();
     재생멈추기();
     상태바꾸기('idle', '');
-    if (알림) 말풍선({ role: 'bot', text: 알림 });
+    if (알림) 말풍선({ role: 'bot', text: 알림, notice: true });
   }
 
   /* ---------------- 버튼 ---------------- */
