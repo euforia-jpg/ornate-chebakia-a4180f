@@ -48,7 +48,7 @@ function 글(x, n) { return String(x == null ? '' : x).replace(/\s+/g, ' ').trim
 
 function 창고(event) {
   try { if (event && event.blobs) connectLambda(event); } catch (e) {}
-  return getStore({ name: 창고이름 });
+  return getStore({ name: 창고이름, consistency: 'strong' });
 }
 
 function 아이피(event) {
