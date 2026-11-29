@@ -445,6 +445,7 @@
   .ib-kind.inquiry{ background:#EFEAFD; color:#4B21B5; }
   .ib-kind.deposit{ background:#E7F9F5; color:#0A6E5D; }
   .ib-kind.matchday{ background:#FFF0E4; color:#8A4A06; }
+.ib-kind.aichat{ background:#E8EEF4; color:#24303A; }
   .ib-sum{ font-size:15px; font-weight:800; color:var(--navy); }
   .ib-at{ margin-left:auto; font-size:12px; font-weight:700; color:var(--muted);
     font-variant-numeric:tabular-nums; }
@@ -1166,6 +1167,7 @@
             <option value="inquiry">예약문의</option>
             <option value="deposit">입금확인</option>
             <option value="matchday">경기예약</option>
+            <option value="aichat">AI 상담</option>
           </select>
           <label for="ibState" style="font-size:12.5px;font-weight:800;color:var(--muted);">답변</label>
           <select id="ibState">
@@ -3781,7 +3783,8 @@
   var IB_KIND = {
     inquiry:  { 이름:'예약문의', 순서:['이름','연락처','이메일','관심상품','인원','희망일','메시지'] },
     deposit:  { 이름:'입금확인', 순서:['입금자명','예약번호','금액','입금일','연락처','남긴말'] },
-    matchday: { 이름:'경기예약', 순서:['예약번호','경기','일시','경기장','구역','인원','총금액','수령방식','여행자'] }
+    matchday: { 이름:'경기예약', 순서:['예약번호','경기','일시','경기장','구역','인원','총금액','수령방식','여행자'] },
+    aichat:   { 이름:'AI 상담', 순서:['이름','연락처','이메일','희망일','인원','관심상품','질문수','마지막','언어','페이지','대화'] }
   };
 
   function ibCall(payload){
@@ -4123,11 +4126,11 @@
     var 내용 = r.내용 || {};
     var 순서 = kind.순서.length ? kind.순서 : Object.keys(내용);
     var rows = 순서.map(function(k){
-      return ibRow(k, 내용[k], k === '메시지' || k === '여행자' || k === '남긴말');
+      return ibRow(k, 내용[k], k === '메시지' || k === '여행자' || k === '남긴말' || k === '대화');
     }).join('');
 
     /* 카카오든 메일이든 하나라도 갔으면 놓친 게 아닙니다 */
-    var 알림갔나 = !!(r.sent || r.mail);
+    var 알림갔나 = !!(r.sent || r.mail) || r.kind === 'aichat';   /* AI 상담 기록은 알림 대상이 아닙니다 */
     var 새것 = !!ntNewKeys[r.key];
 
     var 상태 = (r.메타 && r.메타.상태) || '미답변';
