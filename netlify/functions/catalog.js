@@ -90,6 +90,10 @@ exports.handler = async () => {
         description: '스페인 마드리드에 현지 법인을 둔 스페인·포르투갈·모로코 전문 현지 여행사(랜드사). 한국어 안내.',
         license: 'CICMA 4443 (Comunidad de Madrid)',
         url: SITE + '/',
+        address: {
+          madrid: 'Calle Gran Vía 69, 8-10, 28013 Madrid, España',
+          korea: '서울특별시 마포구 양화로 64 805호'
+        },
         email: 'euforia@euforiatour.com',
         phone: '+34 611 209 095',
         kakaoTalkId: 'losnuevos',
