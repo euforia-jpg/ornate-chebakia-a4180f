@@ -82,8 +82,13 @@ async function 상담기록(event, 자료) {
   if (lead.name) c.이름 = 짧게(lead.name, 30);
   if (찾은전화 || lead.phone) c.연락처 = 짧게(찾은전화 || lead.phone, 40);
   if (메일) c.이메일 = 짧게(메일, 80);
-  if (lead.travelDate) c.희망일 = 짧게(lead.travelDate, 40);
-  if (lead.people) c.인원 = 짧게(lead.people, 40);
+  /* 날짜·인원은 모양이 맞는 부분만 남깁니다 (AI 가 뒤에 엉뚱한 글자를 붙이는 일이 있어서) */
+  const 날짜모양 = /(\d{4}\s*년\s*)?\d{1,2}\s*월\s*\d{1,2}\s*일(\s*[~\-]\s*(\d{1,2}\s*월\s*)?\d{1,2}\s*일)?|\d{4}[.\-\/]\d{1,2}[.\-\/]\d{1,2}|\d{1,2}\s*월(\s*(초|중순|말))?/;
+  const 인원모양 = /((성인|어른|아동|아이|유아|총)\s*)?\d+\s*(명|인)(\s*,?\s*(성인|어른|아동|아이|유아)\s*\d+\s*(명|인))*/;
+  const 날짜 = (String(lead.travelDate || '').match(날짜모양) || 문장.match(날짜모양) || [])[0];
+  const 인원 = (String(lead.people || '').match(인원모양) || 문장.match(인원모양) || [])[0];
+  if (날짜) c.희망일 = 글(날짜, 40);
+  if (인원) c.인원 = 글(인원, 40);
 
   if (!row.첫질문) row.첫질문 = 글(자료.질문, 50);
   row.요약 = (c.이름 ? c.이름 + ' · ' : '') + (row.첫질문 || 'AI 상담') + ' (' + c.질문수 + '회)';
