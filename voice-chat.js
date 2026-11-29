@@ -13,6 +13,14 @@
   if (window.__euforiaVoiceChat) return;
   window.__euforiaVoiceChat = true;
 
+  /* 복사 방지 장치도 같이 불러옵니다 (이 상담창이 들어간 모든 페이지에 적용) */
+  if (!window.__euforiaProtect) {
+    var 보호 = document.createElement('script');
+    보호.src = '/protect.js';
+    보호.defer = true;
+    document.head.appendChild(보호);
+  }
+
   var 저장키 = 'euforia-ai-consult-v1';
   var 보관일 = 30;
   var 첫인사 = '안녕하세요, 저는 유포리아투어 AI 음성 상담원 유포리아예요. 아래 빨간 마이크 버튼을 누르고 편하게 말씀하세요. 스페인·포르투갈 여행 상품, 요금, 예약 방법을 모두 알고 있어요. 글로 물어보셔도 돼요.';
