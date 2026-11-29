@@ -71,11 +71,19 @@ async function 상담기록(event, 자료) {
   if (상품들.length) c.관심상품 = 상품들.join(' / ');
 
   const lead = 자료.lead || {};
-  if (lead.name) c.이름 = 글(lead.name, 60);
-  if (lead.phone) c.연락처 = 글(lead.phone, 40);
-  if (lead.email && /@/.test(lead.email)) c.이메일 = 글(lead.email, 80);
-  if (lead.travelDate) c.희망일 = 글(lead.travelDate, 80);
-  if (lead.people) c.인원 = 글(lead.people, 60);
+  const 짧게 = function (x, n) { return 글(String(x || '').split(/[\n|]/)[0], n); };
+  /* 손님이 적은 문장에서 메일·전화번호를 직접도 찾습니다 (AI 가 놓쳐도 남도록) */
+  const 문장 = String(자료.질문 || '');
+  const 찾은메일 = (문장.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/) || [])[0];
+  const 찾은전화 = (문장.match(/\+?\d[\d\s-]{7,}\d/g) || []).filter(function (x) {
+    return x.replace(/\D/g, '').length >= 9 && !/^\d{4}[-\s]\d{1,2}[-\s]\d{1,2}$/.test(x.trim());
+  })[0];
+  const 메일 = 찾은메일 || ((lead.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(lead.email).trim())) ? String(lead.email).trim() : '');
+  if (lead.name) c.이름 = 짧게(lead.name, 30);
+  if (찾은전화 || lead.phone) c.연락처 = 짧게(찾은전화 || lead.phone, 40);
+  if (메일) c.이메일 = 짧게(메일, 80);
+  if (lead.travelDate) c.희망일 = 짧게(lead.travelDate, 40);
+  if (lead.people) c.인원 = 짧게(lead.people, 40);
 
   if (!row.첫질문) row.첫질문 = 글(자료.질문, 50);
   row.요약 = (c.이름 ? c.이름 + ' · ' : '') + (row.첫질문 || 'AI 상담') + ' (' + c.질문수 + '회)';
@@ -172,8 +180,11 @@ const 응답형식 = {
       type: 'OBJECT',
       description: '지금까지 대화에서 손님이 직접 말한 정보만. 말하지 않은 칸은 비워 둠',
       properties: {
-        name: { type: 'STRING' }, phone: { type: 'STRING' }, email: { type: 'STRING' },
-        travelDate: { type: 'STRING' }, people: { type: 'STRING' }
+        name: { type: 'STRING', description: '손님 이름만. 예: 홍길동' },
+        phone: { type: 'STRING', description: '전화번호 또는 카카오톡 ID 만. 예: 010-1234-5678' },
+        email: { type: 'STRING', description: '이메일 주소만. 예: name@example.com' },
+        travelDate: { type: 'STRING', description: '여행 날짜만 짧게. 예: 2027년 3월 14일' },
+        people: { type: 'STRING', description: '인원만 짧게. 예: 성인 2명, 아동 2명' }
       }
     },
     links: {
@@ -257,7 +268,8 @@ exports.handler = async (event) => {
       .slice(0, 3)
       .map(l => ({ title: 글(l.title, 60), url: l.url }));
 
-    const transcript = 글(out.transcript || 글질문, 1500);
+    /* 글로 물은 건 손님이 쓴 그대로, 음성이면 AI 가 받아 적은 문장을 씁니다 */
+    const transcript = (audio && audio.data) ? 글(out.transcript || '(음성 질문)', 1500) : 글질문;
     const reply = String(out.reply || '').replace(/https?:\/\/\S+/g, '').replace(/[*#`]/g, '').trim();
     const lang = ['ko', 'en', 'zh', 'es'].includes(out.lang) ? out.lang : 'ko';
 
