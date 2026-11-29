@@ -249,7 +249,7 @@ exports.handler = async (event) => {
         contents,
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 1200,
+          maxOutputTokens: 4096,
           responseMimeType: 'application/json',
           responseSchema: 응답형식
         }
@@ -266,7 +266,18 @@ exports.handler = async (event) => {
     const txt = raw.map(p => p.text || '').join('').trim();
     let out;
     try { out = JSON.parse(txt.replace(/^```json\s*/i, '').replace(/```\s*$/, '')); }
-    catch (e) { out = { transcript: 글질문, reply: txt, lang: 'ko', links: [] }; }
+    catch (e) {
+      /* 답이 중간에 끊겨 JSON 이 깨졌을 때: reply 부분만 건져 씁니다. 그마저 없으면 원문(JSON)을 손님에게 보이지 않습니다 */
+      const 답만 = (txt.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)/) || [])[1];
+      const 받아적음 = (txt.match(/"transcript"\s*:\s*"((?:[^"\\]|\\.)*)/) || [])[1];
+      const 풀기 = function (s) { try { return JSON.parse('"' + s + '"'); } catch (e2) { return s; } };
+      const 생글 = txt && txt.trim().charAt(0) !== '{' ? txt : '';
+      out = {
+        transcript: 받아적음 ? 풀기(받아적음) : 글질문,
+        reply: 답만 ? 풀기(답만) : (생글 || '죄송해요, 답변을 다 만들지 못했어요. 한 번만 다시 말씀해 주세요.'),
+        lang: 'ko', links: []
+      };
+    }
 
     const links = (out.links || [])
       .filter(l => l && l.url && /^https:\/\/(toureplus\.co\.kr|euforia-showtime\.netlify\.app)\//.test(l.url))
