@@ -5,7 +5,8 @@
      다시 듣기 시작합니다. 아무 말이 없으면 잠시 쉽니다.
    - 글자로 물어봐도 됩니다.
    - 상담 내용은 손님 브라우저에 30일 동안 기억해서, 다른 페이지로
-     가거나 다음에 다시 와도 이어서 상담합니다. (서버에는 저장 안 함)
+     가거나 다음에 다시 와도 이어서 상담합니다.
+   - 같은 내용이 관리자 「문의함 > AI 상담」에도 상담 한 건으로 쌓입니다.
    - 서버 함수: /.netlify/functions/ai-consult (상담), ai-tts (목소리)
 ============================================================ */
 (function () {
@@ -90,7 +91,7 @@
     '<div class="evc-status"><span class="evc-lv"><i></i><i></i><i></i><i></i><i></i></span><span class="evc-st"></span><button data-a="stop">음성 상담 끝내기</button></div>' +
     '<div class="evc-row"><button class="evc-mic" aria-label="음성으로 상담하기" title="음성으로 상담하기">' + 마이크 + '</button>' +
     '<input type="text" placeholder="글로 물어보셔도 돼요" aria-label="질문 입력"><button class="evc-send">전송</button></div>' +
-    '<div class="evc-note">AI 상담은 참고용이에요. 예약 확정·정확한 요금은 담당자가 다시 안내해 드려요.</div>';
+    '<div class="evc-note">상담 내용은 더 정확한 안내를 위해 유포리아 담당자가 확인할 수 있어요. 예약 확정·정확한 요금은 담당자가 다시 안내해 드려요.</div>';
 
   document.body.appendChild(fab);
   document.body.appendChild(win);
@@ -111,7 +112,14 @@
     } catch (e) {}
     return { msgs: [], updated: Date.now(), muted: false };
   }
+  function 새번호() {
+    var s = '';
+    var a = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    for (var i = 0; i < 20; i++) s += a.charAt(Math.floor(Math.random() * a.length));
+    return s;
+  }
   var 기억 = 불러오기();
+  if (!기억.sid) 기억.sid = 새번호();
   function 저장() {
     기억.updated = Date.now();
     기억.msgs = 기억.msgs.slice(-60);
@@ -307,7 +315,7 @@
     body.scrollTop = body.scrollHeight;
 
     var history = 기억.msgs.slice(-16).map(function (m) { return { role: m.role, text: m.text }; });
-    var 보낼것 = { history: history, page: location.pathname + location.search };
+    var 보낼것 = { history: history, page: location.pathname + location.search, sid: 기억.sid, recordKey: 기억.recordKey || '' };
     if (내용.audio) 보낼것.audio = 내용.audio; else 보낼것.message = 내용.text;
 
     fetch('/.netlify/functions/ai-consult', {
@@ -317,6 +325,7 @@
       .then(function (j) {
         대기.remove();
         if (!j.success) throw new Error(j.error || '오류');
+        if (j.recordKey) 기억.recordKey = j.recordKey;
         if (음성) {
           var u = { role: 'user', text: j.transcript || '(음성 질문)', voice: true, ts: Date.now() };
           기억.msgs.push(u); 말풍선(u);
@@ -376,7 +385,7 @@
     if (a === 'mute') { 기억.muted = !기억.muted; 저장(); 음소거표시(); if (기억.muted) 재생멈추기(); }
     if (a === 'reset') {
       if (음성모드) 음성모드끝();
-      기억 = { msgs: [], updated: Date.now(), muted: 기억.muted };
+      기억 = { msgs: [], updated: Date.now(), muted: 기억.muted, sid: 새번호(), recordKey: '' };
       저장(); 전부그리기();
     }
   });
