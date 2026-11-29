@@ -15,6 +15,76 @@ const 캐시시간 = 10 * 60 * 1000;
 
 let 상품캐시 = { at: 0, text: '', ids: new Set() };
 
+/* ---------- 문의함 기록 (관리자 > 문의함 > AI 상담) ----------
+   상담 한 번(손님 브라우저의 상담 번호 sid)마다 문의함에 한 건을 만들고,
+   질문·답변이 오갈 때마다 그 건에 대화를 덧붙입니다.
+   손님이 이름·연락처를 말하면 그것도 칸에 채워 두어 바로 연락할 수 있습니다. */
+const { connectLambda, getStore } = require('@netlify/blobs');
+const 문의함 = 'euforia-inbox';
+const 기록열쇠 = /^aichat\/\d{4}-\d{2}-\d{2}\/\d{4}-[A-Za-z0-9_-]{8,40}$/;
+
+function 서울시각() {
+  try {
+    return new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hour12: false
+    }).format(new Date()).replace(' ', 'T');
+  } catch (e) { return new Date().toISOString().slice(0, 16); }
+}
+
+async function 상담기록(event, 자료) {
+  try { if (event && event.blobs) connectLambda(event); } catch (e) {}
+  const store = getStore({ name: 문의함 });
+  const sid = String(자료.sid || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  if (sid.length < 8) return '';
+  const 지금 = 서울시각();
+
+  let key = 기록열쇠.test(String(자료.key || '')) ? 자료.key : '';
+  let row = null;
+  if (key) {
+    try { row = await store.get(key, { type: 'json' }); } catch (e) { row = null; }
+    if (!row || row.sid !== sid) { key = ''; row = null; }
+  }
+  if (!row) {
+    key = 'aichat/' + 지금.slice(0, 10) + '/' + 지금.slice(11).replace(':', '') + '-' + sid;
+    row = { kind: 'aichat', at: 지금, sent: false, sid: sid, 요약: '', 내용: { 질문수: '0', 대화: '' } };
+  }
+  const c = row.내용 || (row.내용 = {});
+  const 시각 = 지금.slice(11);
+  const 묻기 = (자료.음성 ? '손님(음성)' : '손님') + ' ' + 시각 + ': ' + 글(자료.질문, 1500);
+  const 답 = 'AI: ' + 글(자료.답, 2000);
+  c.대화 = ((c.대화 ? c.대화 + '\n\n' : '') + 묻기 + '\n' + 답).slice(-20000);
+  c.질문수 = String((Number(c.질문수) || 0) + 1);
+  c.마지막 = 지금.replace('T', ' ');
+  if (자료.lang && 자료.lang !== 'ko') c.언어 = 자료.lang;
+
+  const 쪽 = 글(자료.page, 120);
+  if (쪽) {
+    const 쪽들 = (c.페이지 ? c.페이지.split(', ') : []);
+    if (쪽들.indexOf(쪽) === -1 && 쪽들.length < 6) 쪽들.push(쪽);
+    c.페이지 = 쪽들.join(', ');
+  }
+  const 상품들 = (c.관심상품 ? c.관심상품.split(' / ') : []);
+  (자료.links || []).forEach(function (l) {
+    if (/\/p\//.test(l.url) && 상품들.indexOf(l.title) === -1 && 상품들.length < 8) 상품들.push(l.title);
+  });
+  if (상품들.length) c.관심상품 = 상품들.join(' / ');
+
+  const lead = 자료.lead || {};
+  if (lead.name) c.이름 = 글(lead.name, 60);
+  if (lead.phone) c.연락처 = 글(lead.phone, 40);
+  if (lead.email && /@/.test(lead.email)) c.이메일 = 글(lead.email, 80);
+  if (lead.travelDate) c.희망일 = 글(lead.travelDate, 80);
+  if (lead.people) c.인원 = 글(lead.people, 60);
+
+  if (!row.첫질문) row.첫질문 = 글(자료.질문, 50);
+  row.요약 = (c.이름 ? c.이름 + ' · ' : '') + (row.첫질문 || 'AI 상담') + ' (' + c.질문수 + '회)';
+  row.갱신 = 지금;
+
+  await store.setJSON(key, row);
+  return key;
+}
+
 function 글(x, n) {
   return String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, n || 400);
 }
@@ -89,7 +159,8 @@ const 규칙 = `[상담 규칙]
 - 상품이나 페이지를 안내할 땐 reply 에는 이름만 말하고, 실제 주소는 links 에 넣어요(최대 3개, 목록의 링크 그대로).
 - 손님이 쓰는 언어로 답해요(한국어면 친절한 해요체 존댓말). lang 에 ko / en / zh / es 중 하나를 넣어요.
 - 여행과 무관한 질문엔 정중히 범위 밖이라고 말하고 여행 이야기로 돌아와요.
-- 예약 의사가 보이면 예약문의 페이지 링크를 links 에 넣고, 이름·연락처·날짜·인원을 남겨 달라고 안내해요.`;
+- 예약 의사가 보이면 이 상담창에 이름과 연락처(카카오톡 ID·전화·이메일 중 하나), 날짜, 인원을 말씀해 주시면 담당자가 영업일 1~2일 안에 연락드린다고 안내해요. 예약문의 페이지 링크도 links 에 넣어요.
+- 손님이 이름·연락처·여행 날짜·인원을 말하면 lead 에 채워요. 연락처를 받았으면 담당자가 곧 연락드린다고 확인해 줘요.`;
 
 const 응답형식 = {
   type: 'OBJECT',
@@ -97,6 +168,14 @@ const 응답형식 = {
     transcript: { type: 'STRING', description: '손님이 이번에 말한(또는 쓴) 내용을 그대로 받아 적은 문장' },
     reply: { type: 'STRING', description: '상담원 답변. 소리 내어 읽을 문장. URL·마크다운·이모지 금지' },
     lang: { type: 'STRING', enum: ['ko', 'en', 'zh', 'es'] },
+    lead: {
+      type: 'OBJECT',
+      description: '지금까지 대화에서 손님이 직접 말한 정보만. 말하지 않은 칸은 비워 둠',
+      properties: {
+        name: { type: 'STRING' }, phone: { type: 'STRING' }, email: { type: 'STRING' },
+        travelDate: { type: 'STRING' }, people: { type: 'STRING' }
+      }
+    },
     links: {
       type: 'ARRAY',
       items: {
@@ -119,7 +198,7 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return 응답(405, { success: false, error: 'Method Not Allowed' });
 
   try {
-    const { message, audio, history, page } = JSON.parse(event.body || '{}');
+    const { message, audio, history, page, sid, recordKey } = JSON.parse(event.body || '{}');
     const 글질문 = 글(message, 1500);
     if (!글질문 && !(audio && audio.data)) return 응답(400, { success: false, error: '질문이 없어요.' });
     if (audio && audio.data && audio.data.length > 4500000) return 응답(413, { success: false, error: '음성이 너무 길어요. 30초 안으로 말씀해 주세요.' });
@@ -178,13 +257,19 @@ exports.handler = async (event) => {
       .slice(0, 3)
       .map(l => ({ title: 글(l.title, 60), url: l.url }));
 
-    return 응답(200, {
-      success: true,
-      transcript: 글(out.transcript || 글질문, 1500),
-      reply: String(out.reply || '').replace(/https?:\/\/\S+/g, '').replace(/[*#`]/g, '').trim(),
-      lang: ['ko', 'en', 'zh', 'es'].includes(out.lang) ? out.lang : 'ko',
-      links
-    });
+    const transcript = 글(out.transcript || 글질문, 1500);
+    const reply = String(out.reply || '').replace(/https?:\/\/\S+/g, '').replace(/[*#`]/g, '').trim();
+    const lang = ['ko', 'en', 'zh', 'es'].includes(out.lang) ? out.lang : 'ko';
+
+    let 기록 = '';
+    try {
+      기록 = await 상담기록(event, {
+        sid, key: recordKey, 질문: transcript, 답: reply, 음성: !!(audio && audio.data),
+        page, lang, links, lead: out.lead
+      });
+    } catch (e) { console.error('문의함 기록 실패', e && e.message); }
+
+    return 응답(200, { success: true, transcript, reply, lang, links, recordKey: 기록 });
   } catch (err) {
     console.error(err);
     return 응답(500, { success: false, error: err.message });
