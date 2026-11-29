@@ -613,10 +613,10 @@
     .then(function(r){
       if(r.ok){
         okBox.innerHTML =
-          '<b>예약 요청이 접수됐어요.</b> 참조번호 <b id="inquiryRef">' + 번호 + '</b><br>' +
+          '<div style="display:block;line-height:1.7"><b>예약 요청이 접수됐어요.</b> 참조번호 <b id="inquiryRef">' + 번호 + '</b><br>' +
           '상품: ' + 안전(값.interest) + (값.date ? ' · 날짜: ' + 안전(값.date) : '') + (값.people ? ' · 인원: ' + 안전(값.people) + '명' : '') + '<br>' +
           '아직 예약이 확정된 것은 아니에요. 담당자가 영업일 기준 1~2일 안에 이메일 또는 카카오톡으로 일정과 견적(인보이스)을 보내 드리고, ' +
-          '예약금 30% 입금으로 예약이 확정됩니다. 급하시면 카카오톡 losnuevos 로 참조번호를 알려 주세요.';
+          '예약금 30% 입금으로 예약이 확정됩니다. 급하시면 카카오톡 losnuevos 로 참조번호를 알려 주세요.</div>';
         okBox.setAttribute('role', 'status');
         okBox.classList.add('show');
         form.reset();
