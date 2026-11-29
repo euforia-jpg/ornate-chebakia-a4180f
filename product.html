@@ -2550,7 +2550,7 @@ function render(){
 
           <button type="button" class="cta kakao" id="kakaoCta">카카오톡으로 바로 문의하기</button>
           <div class="kakao-note" id="kakaoNote"></div>
-          <a class="cta secondary" id="bookCta" href="contact.html?product=${encodeURIComponent(product.title)}">예약문의 폼 작성하기</a>
+          <a class="cta secondary" id="bookCta" href="contact.html?id=${encodeURIComponent(product.id)}&product=${encodeURIComponent(product.title)}">예약문의 폼 작성하기</a>
           <button type="button" class="cta secondary cta-share" onclick="shareEuforiaSite()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .05 3.02l-6.02 3.5a3 3 0 1 0 0 3.96l6.02 3.5A3 3 0 1 0 18 16a2.98 2.98 0 0 0-2.05.81l-6-3.5a3 3 0 0 0 0-2.62l6-3.5c.55.5 1.28.81 2.05.81z"/></svg>이 상품 공유하기</button>
           <a class="cta secondary" href="tours.html">다른 상품 더 보기</a>
         </div>
@@ -2972,7 +2972,7 @@ function initAvailCalendar(product){
 
   function updateCtaLink(){
     if(!ctaLink) return;
-    let href = `contact.html?product=${encodeURIComponent(product.title)}&people=${pax}`;
+    let href = `contact.html?id=${encodeURIComponent(product.id)}&product=${encodeURIComponent(product.title)}&people=${pax}`;
     if(selectedDate){
       href += `&date=${encodeURIComponent(dateLabel(selectedDate))}`;
     }
