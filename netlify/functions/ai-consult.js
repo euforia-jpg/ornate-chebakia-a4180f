@@ -1,0 +1,192 @@
+/* ============================================================
+   유포리아 AI 음성 상담 — 대화 함수
+   - 홈페이지 products.js 의 전체 상품(요금·일정·포함/불포함)을
+     10분마다 새로 읽어 와서 AI 가 모든 상품을 알고 상담합니다.
+     (관리자에서 상품을 고치면 이 함수도 자동으로 따라갑니다)
+   - 글자로 물어도 되고, 음성(wav)으로 물어도 됩니다.
+     음성이면 AI 가 받아 적은 문장(transcript)도 같이 돌려줍니다.
+   - 대화 기억: 손님 브라우저가 지난 대화를 보내 주면 이어서 답합니다.
+   - 답변 음성은 ai-tts 함수가 따로 만듭니다 (시간 초과 방지).
+============================================================ */
+
+const GEMINI_MODEL = 'gemini-3.5-flash';
+const SITE = 'https://toureplus.co.kr';
+const 캐시시간 = 10 * 60 * 1000;
+
+let 상품캐시 = { at: 0, text: '', ids: new Set() };
+
+function 글(x, n) {
+  return String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, n || 400);
+}
+
+async function 상품목록() {
+  if (상품캐시.text && Date.now() - 상품캐시.at < 캐시시간) return 상품캐시;
+  try {
+    const src = await (await fetch(SITE + '/products.js?ai=' + Date.now())).text();
+    const 시작 = src.indexOf('const PRODUCTS = ') + 'const PRODUCTS = '.length;
+    const 끝 = src.indexOf('\n];', 시작) + 2;
+    const list = JSON.parse(src.slice(시작, 끝));
+    const text = list.map(p => {
+      const d = p.detail || {};
+      return [
+        `■ ${글(p.title, 200)} (id:${p.id})`,
+        `구분:${글(p.region, 60)} | 기간:${글(p.days, 60)} | 요금:${글(p.price, 120)}` +
+          (p.minPeople ? ` | 인원:${p.minPeople}~${p.maxPeople || ''}명` : ''),
+        p.summary ? `요약:${글(p.summary, 300)}` : '',
+        d.lead ? `소개:${글(d.lead, 300)}` : '',
+        (d.highlights || []).length ? `일정·포인트:${d.highlights.slice(0, 10).map(h => 글(h, 120)).join(' / ')}` : '',
+        (d.includes || []).length ? `포함:${d.includes.map(h => 글(h, 80)).join(', ')}` : '',
+        (d.excludes || []).length ? `불포함:${d.excludes.map(h => 글(h, 80)).join(', ')}` : '',
+        (p.audioGuide || []).length ? `오디오가이드:${p.audioGuide.map(a => 글(a.name, 40)).join(', ')}` : '',
+        `링크:${SITE}/p/${p.id}`
+      ].filter(Boolean).join('\n');
+    }).join('\n\n');
+    상품캐시 = { at: Date.now(), text, ids: new Set(list.map(p => p.id)), count: list.length };
+  } catch (e) {
+    console.error('상품 읽기 실패', e);
+  }
+  return 상품캐시;
+}
+
+const 회사정보 = `당신은 유포리아투어(Euforia Tour)의 AI 상담원 "유포리아"예요. 손님과 음성 또는 채팅으로 상담해요.
+유포리아투어는 스페인 마드리드에 현지 법인(Euforia Das Nuvens S.L, CICMA 4443)을 둔 스페인·포르투갈·모로코 전문 현지 여행사예요.
+전속 가이드가 직접 안내하고, 직영 차량과 협력사 차량으로 인원과 거리에 맞는 차를 배정해요.
+
+[서비스]
+- 차량 & 기사 투어(한국인 기사 동행), 한국어 도슨트, 순례길, 스페인·포르투갈 패키지, 크루즈, 골프, 하이킹, 한달살기
+- 라리가 경기 티켓 예매: ${SITE}/matchday.html (여권 정보 필요, 경기일 기준 여권 만료 6개월 이상, 일부 구역은 클럽 카르네 필요, 모바일 QR 티켓 기본, 경기 날짜·시간은 중계 편성으로 2주 전까지 바뀔 수 있음)
+- 공연 일정(플라멩코·오페라·뮤지컬·오케스트라·파두): ${SITE}/concert.html
+- 교통 예약: ${SITE}/move.html , 기준호텔: ${SITE}/hotels.html , 골프: ${SITE}/golf.html
+- 내 일정 직접 만들기: ${SITE}/builder.html , AI 일정 추천: ${SITE}/plan.html
+- 무료 오디오 가이드: ${SITE}/audio-guide.html
+- 여행 안내: 공항↔시내 ${SITE}/guide-airport.html , 바르셀로나↔마드리드 ${SITE}/guide-barcelona-madrid.html , 마드리드 근교 당일치기 ${SITE}/guide-madrid-daytrip.html , 라리가 직관 ${SITE}/guide-laliga.html
+
+[예약·결제]
+- 1인부터 단체까지 예약 가능, 상품끼리 자유롭게 조합 가능(예: 차량투어 + 라리가 직관 + 공연)
+- 예약 후 인보이스 발행 → 30% 예약금 → 출발 2주 전 잔금 70%
+- 입금 계좌는 ${SITE}/deposit.html (한국 원화 2곳, 스페인 유로 1곳)
+- 예약문의: ${SITE}/contact.html
+
+[차량 트랜스퍼]
+- 공항 픽업, 호텔 간 이동, 경유지 관광 가능. 짐 기준 1인당 32인치 캐리어 + 손가방 1개
+- 9인승 미만은 한국인 기사, 중대형은 현지 기사 + 한국인 인솔자
+
+[취소·환불]
+- 해외여행 특별약관 적용, 영업일 기준(주말·공휴일 제외), 영업일 17시 이후 취소는 다음 영업일 처리
+- 정확한 위약금 비율은 상품마다 달라서 ${SITE}/cancel.html 과 예약문의로 안내
+
+[연락처]
+- 이메일 euforia@euforiatour.com , 카카오톡 ID losnuevos , 스페인 +34 611 209 095
+- 상담 시간 월~금 09:00~18:00 (스페인 현지 시각, 한국 시각 16:00~01:00)`;
+
+const 규칙 = `[상담 규칙]
+- 아래 [전체 상품 목록]이 유포리아투어가 파는 모든 상품이에요. 상품 질문은 반드시 이 목록에 근거해서 답해요.
+- 요금은 목록에 적힌 기준 요금 그대로만 말하고, 인원·날짜·시즌에 따라 달라질 수 있다고 덧붙여요. "가격 문의" 상품은 지어내지 말고 예약문의로 안내해요.
+- 목록에 없는 상품·요금·일정·위약금 비율은 절대 지어내지 말아요. 모르면 예약문의나 카카오톡(losnuevos)으로 안내해요.
+- 손님 조건(도시, 날짜, 인원, 부모님·아이 동반, 관심사)을 물어보고 맞는 상품을 1~3개 골라 추천해요. 한 번에 질문은 하나만 해요.
+- 지난 대화를 기억하고 이어서 상담해요. 손님이 앞에서 말한 인원·날짜·관심 상품을 다시 묻지 말아요.
+- 답변(reply)은 소리 내어 읽기 좋게 짧게: 보통 2~4문장, 길어도 6문장. 마크다운, 별표, 표, 이모지, URL 을 reply 안에 쓰지 말아요.
+- 상품이나 페이지를 안내할 땐 reply 에는 이름만 말하고, 실제 주소는 links 에 넣어요(최대 3개, 목록의 링크 그대로).
+- 손님이 쓰는 언어로 답해요(한국어면 친절한 해요체 존댓말). lang 에 ko / en / zh / es 중 하나를 넣어요.
+- 여행과 무관한 질문엔 정중히 범위 밖이라고 말하고 여행 이야기로 돌아와요.
+- 예약 의사가 보이면 예약문의 페이지 링크를 links 에 넣고, 이름·연락처·날짜·인원을 남겨 달라고 안내해요.`;
+
+const 응답형식 = {
+  type: 'OBJECT',
+  properties: {
+    transcript: { type: 'STRING', description: '손님이 이번에 말한(또는 쓴) 내용을 그대로 받아 적은 문장' },
+    reply: { type: 'STRING', description: '상담원 답변. 소리 내어 읽을 문장. URL·마크다운·이모지 금지' },
+    lang: { type: 'STRING', enum: ['ko', 'en', 'zh', 'es'] },
+    links: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: { title: { type: 'STRING' }, url: { type: 'STRING' } },
+        required: ['title', 'url']
+      }
+    }
+  },
+  required: ['transcript', 'reply', 'lang']
+};
+
+const 응답 = (code, obj) => ({
+  statusCode: code,
+  headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  body: JSON.stringify(obj)
+});
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== 'POST') return 응답(405, { success: false, error: 'Method Not Allowed' });
+
+  try {
+    const { message, audio, history, page } = JSON.parse(event.body || '{}');
+    const 글질문 = 글(message, 1500);
+    if (!글질문 && !(audio && audio.data)) return 응답(400, { success: false, error: '질문이 없어요.' });
+    if (audio && audio.data && audio.data.length > 4500000) return 응답(413, { success: false, error: '음성이 너무 길어요. 30초 안으로 말씀해 주세요.' });
+
+    const 상품 = await 상품목록();
+
+    let 지금페이지 = '';
+    const m = String(page || '').match(/\/p\/([a-z0-9\-]+)/i) || String(page || '').match(/[?&]id=([a-z0-9\-]+)/i);
+    if (m && 상품.ids.has(m[1])) 지금페이지 = `\n[지금 손님이 보고 있는 상품] id:${m[1]} — "이 상품"이라고 하면 이걸 말하는 거예요.`;
+    else if (page) 지금페이지 = `\n[지금 손님이 보고 있는 페이지] ${글(page, 200)}`;
+
+    const 시스템 = `${회사정보}\n\n${규칙}${지금페이지}\n\n[전체 상품 목록 — 총 ${상품.count || 0}개]\n${상품.text || '(상품 목록을 불러오지 못했어요. 상품 질문은 예약문의로 안내해요.)'}`;
+
+    const contents = (Array.isArray(history) ? history : []).slice(-16)
+      .filter(h => h && h.text)
+      .map(h => ({ role: h.role === 'bot' ? 'model' : 'user', parts: [{ text: 글(h.text, 1200) }] }));
+
+    const parts = [];
+    if (audio && audio.data) {
+      parts.push({ inlineData: { mimeType: audio.mime || 'audio/wav', data: audio.data } });
+      parts.push({ text: '(손님의 음성 질문이에요. transcript 에 받아 적고, 그 내용에 답해 주세요.)' });
+    } else {
+      parts.push({ text: 글질문 });
+    }
+    contents.push({ role: 'user', parts });
+
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: 시스템 }] },
+        contents,
+        generationConfig: {
+          temperature: 0.4,
+          maxOutputTokens: 1200,
+          responseMimeType: 'application/json',
+          responseSchema: 응답형식
+        }
+      })
+    });
+
+    const json = await res.json();
+    if (!res.ok) {
+      const msg = json.error ? json.error.message : '알 수 없는 오류';
+      return 응답(500, { success: false, error: 'Gemini 오류: ' + msg });
+    }
+
+    const raw = (((json.candidates || [])[0] || {}).content || {}).parts || [];
+    const txt = raw.map(p => p.text || '').join('').trim();
+    let out;
+    try { out = JSON.parse(txt.replace(/^```json\s*/i, '').replace(/```\s*$/, '')); }
+    catch (e) { out = { transcript: 글질문, reply: txt, lang: 'ko', links: [] }; }
+
+    const links = (out.links || [])
+      .filter(l => l && l.url && /^https:\/\/(toureplus\.co\.kr|euforia-showtime\.netlify\.app)\//.test(l.url))
+      .slice(0, 3)
+      .map(l => ({ title: 글(l.title, 60), url: l.url }));
+
+    return 응답(200, {
+      success: true,
+      transcript: 글(out.transcript || 글질문, 1500),
+      reply: String(out.reply || '').replace(/https?:\/\/\S+/g, '').replace(/[*#`]/g, '').trim(),
+      lang: ['ko', 'en', 'zh', 'es'].includes(out.lang) ? out.lang : 'ko',
+      links
+    });
+  } catch (err) {
+    console.error(err);
+    return 응답(500, { success: false, error: err.message });
+  }
+};
