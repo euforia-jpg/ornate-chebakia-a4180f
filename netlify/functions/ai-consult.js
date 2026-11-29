@@ -10,6 +10,8 @@
 ============================================================ */
 
 const GEMINI_MODEL = 'gemini-3.5-flash';
+const 생각방식 = [{ thinkingLevel: 'low' }, { thinkingBudget: 0 }, null];
+let 생각방식번호 = 0;
 const SITE = 'https://toureplus.co.kr';
 const 캐시시간 = 10 * 60 * 1000;
 
@@ -241,22 +243,23 @@ exports.handler = async (event) => {
     }
     contents.push({ role: 'user', parts });
 
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${process.env.GEMINI_API_KEY}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: 시스템 }] },
-        contents,
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 4096,
-          responseMimeType: 'application/json',
-          responseSchema: 응답형식
-        }
-      })
-    });
-
-    const json = await res.json();
+    /* 상담은 빨라야 해서 AI 의 "오래 생각하기"를 줄입니다.
+       모델이 그 설정을 모르면 다음 방식으로, 그마저 안 되면 설정 없이 보냅니다. */
+    const 요청 = function (생각) {
+      const gc = { temperature: 0.4, maxOutputTokens: 4096, responseMimeType: 'application/json', responseSchema: 응답형식 };
+      if (생각) gc.thinkingConfig = 생각;
+      return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: 시스템 }] }, contents, generationConfig: gc })
+      });
+    };
+    let res, json;
+    for (let i = 생각방식번호; i < 생각방식.length; i++) {
+      res = await 요청(생각방식[i]);
+      json = await res.json();
+      if (res.ok || !/think/i.test(String(json.error && json.error.message))) { 생각방식번호 = i; break; }
+    }
     if (!res.ok) {
       const msg = json.error ? json.error.message : '알 수 없는 오류';
       return 응답(500, { success: false, error: 'Gemini 오류: ' + msg });
