@@ -10,4 +10,26 @@ Disallow: /move-hero-preview.html
 Disallow: /미리보기.html
 Disallow: /크리스마스-팝업.html
 
+# 사이트 통째로 복제하는 프로그램은 막습니다 (실제 차단은 netlify/edge-functions/block-copiers.js)
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: Offline Explorer
+Disallow: /
+
+User-agent: SiteSucker
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: wget
+Disallow: /
+
 Sitemap: https://toureplus.co.kr/sitemap.xml
