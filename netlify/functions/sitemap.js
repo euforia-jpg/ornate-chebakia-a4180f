@@ -53,6 +53,7 @@ const 일반 = [
   ['guide-barcelona-madrid.html', 0.6, 'monthly'],
   ['guide-madrid-daytrip.html', 0.6, 'monthly'],
   ['guide-laliga.html', 0.6, 'monthly'],
+  ['ai.html', 0.7, 'monthly'],
   ['deposit.html', 0.4, 'yearly'],
   ['cancel.html', 0.3, 'yearly'],
 ];
