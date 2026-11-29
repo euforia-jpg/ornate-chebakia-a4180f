@@ -36,7 +36,7 @@ function 서울시각() {
 
 async function 상담기록(event, 자료) {
   try { if (event && event.blobs) connectLambda(event); } catch (e) {}
-  const store = getStore({ name: 문의함, consistency: 'strong' });
+  const store = getStore({ name: 문의함 });
   const sid = String(자료.sid || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
   if (sid.length < 8) return '';
   const 지금 = 서울시각();
@@ -45,7 +45,15 @@ async function 상담기록(event, 자료) {
   let row = null;
   if (key) {
     try { row = await store.get(key, { type: 'json' }); } catch (e) { row = null; }
-    if (!row || row.sid !== sid) { key = ''; row = null; }
+    if (row && row.sid !== sid) { key = ''; row = null; }
+    /* 저장소는 바로 앞에 쓴 것을 몇 초 늦게 보여 줄 때가 있습니다.
+       열쇠가 이 상담 번호의 것이면 같은 열쇠를 그대로 쓰고, 지난 대화는 손님 쪽 기록으로 다시 채웁니다. */
+    if (!row && key.slice(-(sid.length + 1)) === '-' + sid) {
+      const 지난 = (Array.isArray(자료.history) ? 자료.history : []).slice(-30).map(function (h) {
+        return (h.role === 'bot' ? 'AI: ' : '손님: ') + 글(h.text, 1500);
+      }).join('\n');
+      row = { kind: 'aichat', at: 지금, sent: false, sid: sid, 요약: '', 내용: { 질문수: String(Math.floor(((자료.history || []).length) / 2)), 대화: 지난 } };
+    } else if (!row) { key = ''; }
   }
   if (!row) {
     key = 'aichat/' + 지금.slice(0, 10) + '/' + 지금.slice(11).replace(':', '') + '-' + sid;
@@ -298,7 +306,7 @@ exports.handler = async (event) => {
     try {
       기록 = await 상담기록(event, {
         sid, key: recordKey, 질문: transcript, 답: reply, 음성: !!(audio && audio.data),
-        page, lang, links, lead: out.lead
+        page, lang, links, lead: out.lead, history
       });
     } catch (e) { 기록오류 = String((e && e.message) || e).slice(0, 200); console.error('문의함 기록 실패', 기록오류); }
 
