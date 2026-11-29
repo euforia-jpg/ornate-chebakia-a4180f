@@ -111,6 +111,12 @@ exports.handler = async () => {
         paymentInfoUrl: SITE + '/deposit.html',
         note: '요금은 기준 요금이며, 예약은 담당자 확인 후 확정됩니다.'
       },
+      agentAccess: {
+        mcp: SITE + '/mcp',
+        mcpTools: ['search_tours', 'get_tour', 'ask_euforia', 'request_booking'],
+        openapi: SITE + '/openapi.json',
+        note: 'AI 에이전트는 MCP 나 API 로 상품 검색, 상담원 질문, 예약 요청을 할 수 있습니다. 예약 요청은 확정이 아니며 담당자가 견적을 보냅니다.'
+      },
       currency: 'EUR',
       count: list.length,
       updated: new Date(캐시.at).toISOString(),
