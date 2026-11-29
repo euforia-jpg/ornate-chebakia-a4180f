@@ -432,6 +432,19 @@ exports.handler = async function (event) {
       name: '유포리아투어 Euforia Tour',
       url: 도메인 + '/',
     },
+    /* AI 비서(피클 등)와 검색엔진에 "여기서 예약 요청을 넣는다"고 알려 줍니다.
+       예약 요청은 확정이 아니라 담당자가 견적을 보내는 단계입니다. */
+    potentialAction: {
+      '@type': 'ReserveAction',
+      name: '예약 요청 (담당자 견적 후 확정)',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: 도메인 + '/contact.html?id=' + encodeURIComponent(p.id) + '&product=' + encodeURIComponent(p.title || ''),
+        inLanguage: 'ko',
+        actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'],
+      },
+      result: { '@type': 'Reservation', name: '예약 요청 접수 (참조번호 발급)' },
+    },
   };
   const 들른곳 = 장소들(p);
   if (들른곳.length) {
