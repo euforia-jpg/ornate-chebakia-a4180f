@@ -294,15 +294,15 @@ exports.handler = async (event) => {
     const reply = String(out.reply || '').replace(/https?:\/\/\S+/g, '').replace(/[*#`]/g, '').trim();
     const lang = ['ko', 'en', 'zh', 'es'].includes(out.lang) ? out.lang : 'ko';
 
-    let 기록 = '';
+    let 기록 = '', 기록오류 = '';
     try {
       기록 = await 상담기록(event, {
         sid, key: recordKey, 질문: transcript, 답: reply, 음성: !!(audio && audio.data),
         page, lang, links, lead: out.lead
       });
-    } catch (e) { console.error('문의함 기록 실패', e && e.message); }
+    } catch (e) { 기록오류 = String((e && e.message) || e).slice(0, 200); console.error('문의함 기록 실패', 기록오류); }
 
-    return 응답(200, { success: true, transcript, reply, lang, links, recordKey: 기록 });
+    return 응답(200, { success: true, transcript, reply, lang, links, recordKey: 기록, recordError: 기록오류 || undefined });
   } catch (err) {
     console.error(err);
     return 응답(500, { success: false, error: err.message });
