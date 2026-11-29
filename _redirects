@@ -35,6 +35,12 @@
 /llms-full.txt                                 /.netlify/functions/llms?full=1  200!
 /products.json                                 /.netlify/functions/catalog  200!
 
+# AI 에이전트 창구 (2026-11-30) — MCP 서버와 API. 자세한 건 netlify/functions/agent.js 맨 위 설명
+/mcp                                           /.netlify/functions/agent?route=mcp  200!
+/api/tours                                     /.netlify/functions/agent?route=tours  200!
+/api/ask                                       /.netlify/functions/agent?route=ask  200!
+/api/booking-request                           /.netlify/functions/agent?route=booking  200!
+
 # ─────────────────────────────────────────────────────────────
 # RSS — 네이버 서치어드바이저에 내는 「새 글 목록」 (2026-11)
 # 사이트맵처럼 함수가 products.js 를 읽어 그때그때 만듭니다.
