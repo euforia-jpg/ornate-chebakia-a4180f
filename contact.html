@@ -382,15 +382,9 @@
             </div>
             <div class="field">
               <label for="interest">관심 상품</label>
-              <select id="interest">
-                <option>[일일차량 가이드] 마드리드 · 톨레도 · 마드리드</option>
-                <option>[차량 & 기사] 도시 간 프라이빗 이동</option>
-                <option>[도슨트] 프라도 & 레이나소피아 미술관</option>
-                <option>[포르투갈 일주] 5박6일 리스본 & 포르투</option>
-                <option>[스페인 일주] 5박6일 바르셀로나 & 스페인남부</option>
-                <option>[순례길 100km] 투이 → 산티아고 데 콤포스텔라</option>
-                <option>라리가 직관 연계 상품 (MATCHDAY)</option>
-                <option>기타 / 잘 모르겠어요</option>
+              <select id="interest" required>
+                <option value="">상품을 선택해 주세요</option>
+                <option value="기타 / 잘 모르겠어요">기타 / 잘 모르겠어요 (상담 후 결정)</option>
               </select>
             </div>
             <div class="field">
@@ -422,8 +416,8 @@
           <p>급하신 경우 아래로 바로 연락 주셔도 좋아요.</p>
           <div class="side-list">
             <div class="row"><span class="k">이메일</span><span class="v">euforia@euforiatour.com</span></div>
-            <div class="row"><span class="k">카카오톡</span><span class="v">@euforiatour</span></div>
-            <div class="row"><span class="k">상담 시간</span><span class="v">평일 10:00–18:00 (KST)</span></div>
+            <div class="row"><span class="k">카카오톡</span><span class="v">losnuevos</span></div>
+            <div class="row"><span class="k">상담 시간</span><span class="v">월~금 09:00–18:00 (스페인) · 한국 16:00–01:00</span></div>
           </div>
         </div>
         <div class="side-card light">
@@ -497,92 +491,143 @@
 </div>
 
 <script>
-document.getElementById('inquiryForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  const form = this;
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const originalBtnText = submitBtn.textContent;
-  submitBtn.disabled = true;
-  submitBtn.textContent = '보내는 중...';
-
-  const payload = {
-    name: document.getElementById('name').value,
-    phone: document.getElementById('phone').value,
-    email: document.getElementById('email').value,
-    interest: document.getElementById('interest').value,
-    people: document.getElementById('people').value,
-    date: document.getElementById('date').value,
-    message: document.getElementById('message').value
-  };
-
-  /*
-     예전에는 결과를 보지 않고 무조건 "접수됐어요" 를 띄웠습니다.
-     그래서 서버가 실패해도 손님은 접수된 줄 아셨고, 문의는 사라졌습니다.
-     이제는 실제 결과를 보고 알려 드립니다.
-
-     접수 성공의 기준은 "저장됐는가" 입니다.
-     카카오톡 알림이 늦거나 막혀도 문의 자체는 남으므로 접수된 것이 맞습니다.
-  */
-  var okBox = document.getElementById('formAlert');
-  var failBox = document.getElementById('formFail');
-  okBox.classList.remove('show');
-  failBox.classList.remove('show');
-
-  fetch('/.netlify/functions/send-inquiry', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  })
-  .then(function(res){
-    return res.json().catch(function(){ return null; }).then(function(data){
-      return { ok: res.ok && (!data || data.ok !== false), data: data };
-    });
-  })
-  .catch(function(err){
-    console.error('문의 전송 실패:', err);
-    return { ok: false, data: null };
-  })
-  .then(function(r){
-    if(r.ok){
-      okBox.classList.add('show');
-      form.reset();
-    } else {
-      /* 실패했을 때는 적으신 내용을 지우지 않습니다 */
-      failBox.classList.add('show');
-    }
-    submitBtn.disabled = false;
-    submitBtn.textContent = originalBtnText;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
-
-/* 상품 상세 페이지에서 "이 상품 예약문의 하기"로 넘어온 경우, 관심 상품·인원·날짜를 자동 입력해요 */
+/* ============================================================
+   예약문의 폼 (2026-11-30 개편)
+   - 관심 상품: /products.json 에서 전체 상품을 받아 종류별로 채웁니다.
+     (관리자에서 상품을 고치면 여기도 저절로 따라옵니다)
+   - 상품을 고르지 않으면 보낼 수 없습니다. 모르면 "기타"를 고르면 됩니다.
+     (AI 비서가 기본값 그대로 엉뚱한 상품을 보내는 일을 막으려고)
+   - 상품 페이지에서 넘어오면 ?id= · ?product= · ?people= · ?date= 로
+     상품 · 인원 · 날짜가 미리 채워집니다.
+   - 보내면 화면에 참조번호와 다음 순서를 보여 줍니다.
+     같은 참조번호가 문의 내용 맨 앞에 붙어 문의함에도 남습니다.
+============================================================ */
 (function(){
-  const params = new URLSearchParams(window.location.search);
-  const productParam = params.get('product');
-  const peopleParam = params.get('people');
-  const dateParam = params.get('date');
+  var form = document.getElementById('inquiryForm');
+  var select = document.getElementById('interest');
+  var params = new URLSearchParams(window.location.search);
 
-  if(productParam){
-    const select = document.getElementById('interest');
-    let matched = false;
-    for(const opt of select.options){
-      if(opt.value.includes(productParam) || productParam.includes(opt.value)){
-        select.value = opt.value;
-        matched = true;
-        break;
+  function opt(value, text){ var o = document.createElement('option'); o.value = value; o.textContent = text; return o; }
+
+  /* 1. 상품 목록 채우기 */
+  var 기타 = select.querySelector('option[value="기타 / 잘 모르겠어요"]');
+  var 준비 = fetch('/products.json').then(function(r){ return r.json(); }).then(function(j){
+    var 묶음 = {};
+    var 순서 = [];
+    (j.products || []).forEach(function(p){
+      var k = p.category && p.category.ko || '기타 상품';
+      if(!묶음[k]){ 묶음[k] = []; 순서.push(k); }
+      묶음[k].push(p);
+    });
+    순서.forEach(function(k){
+      var g = document.createElement('optgroup');
+      g.label = k + ' (' + 묶음[k].length + ')';
+      묶음[k].forEach(function(p){
+        var o = opt(p.title, p.title + (p.price && p.price.text ? ' — ' + p.price.text : ''));
+        o.setAttribute('data-id', p.id);
+        g.appendChild(o);
+      });
+      select.insertBefore(g, 기타);
+    });
+  }).catch(function(){ /* 목록을 못 받아도 "기타"로 보낼 수 있습니다 */ });
+
+  /* 2. 상품 페이지에서 넘어온 값 미리 채우기 */
+  function 날짜로(s){
+    s = String(s || '').trim();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    var m = s.match(/(\d{4})\s*[년.\-\/]\s*(\d{1,2})\s*[월.\-\/]\s*(\d{1,2})/);
+    if(m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+    return '';
+  }
+  준비.then(function(){
+    var id = params.get('id');
+    var 이름 = params.get('product');
+    var 찾음 = null;
+    if(id) 찾음 = select.querySelector('option[data-id="' + id.replace(/[^a-z0-9\-]/gi, '') + '"]');
+    if(!찾음 && 이름){
+      for(var i = 0; i < select.options.length; i++){
+        var v = select.options[i].value;
+        if(v && (v === 이름 || v.indexOf(이름) !== -1 || 이름.indexOf(v) !== -1)){ 찾음 = select.options[i]; break; }
+      }
+      if(!찾음){ 찾음 = opt(이름, 이름); select.insertBefore(찾음, select.options[1] || null); }
+    }
+    if(찾음) select.value = 찾음.value;
+
+    var 인원 = params.get('people');
+    if(인원) document.getElementById('people').value = String(인원).replace(/[^\d]/g, '') || '';
+    var 날 = params.get('date');
+    if(날){
+      var iso = 날짜로(날);
+      if(iso) document.getElementById('date').value = iso;
+      else {
+        var msg = document.getElementById('message');
+        if(!msg.value) msg.value = '희망 날짜: ' + 날;
       }
     }
-    if(!matched){
-      const opt = document.createElement('option');
-      opt.value = productParam;
-      opt.textContent = productParam;
-      select.insertBefore(opt, select.firstChild);
-      select.value = productParam;
-    }
+  });
+
+  /* 3. 보내기 — 참조번호를 만들어 함께 보내고, 접수 화면에 보여 줍니다 */
+  function 참조번호(){
+    var d = new Date();
+    var 날 = String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    var 글자 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 끝 = '';
+    for(var i = 0; i < 4; i++) 끝 += 글자.charAt(Math.floor(Math.random() * 글자.length));
+    return 'EU-' + 날 + '-' + 끝;
   }
-  if(peopleParam) document.getElementById('people').value = peopleParam;
-  if(dateParam) document.getElementById('date').value = dateParam;
+  function 안전(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '보내는 중...';
+
+    var 번호 = 참조번호();
+    var 값 = {
+      name: document.getElementById('name').value,
+      phone: document.getElementById('phone').value,
+      email: document.getElementById('email').value,
+      interest: select.value,
+      people: document.getElementById('people').value,
+      date: document.getElementById('date').value,
+      message: '[참조번호 ' + 번호 + ']\n' + document.getElementById('message').value
+    };
+
+    var okBox = document.getElementById('formAlert');
+    var failBox = document.getElementById('formFail');
+    okBox.classList.remove('show');
+    failBox.classList.remove('show');
+
+    fetch('/.netlify/functions/send-inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(값)
+    })
+    .then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        return { ok: res.ok && (!data || data.ok !== false), data: data };
+      });
+    })
+    .catch(function(){ return { ok: false, data: null }; })
+    .then(function(r){
+      if(r.ok){
+        okBox.innerHTML =
+          '<b>예약 요청이 접수됐어요.</b> 참조번호 <b id="inquiryRef">' + 번호 + '</b><br>' +
+          '상품: ' + 안전(값.interest) + (값.date ? ' · 날짜: ' + 안전(값.date) : '') + (값.people ? ' · 인원: ' + 안전(값.people) + '명' : '') + '<br>' +
+          '아직 예약이 확정된 것은 아니에요. 담당자가 영업일 기준 1~2일 안에 이메일 또는 카카오톡으로 일정과 견적(인보이스)을 보내 드리고, ' +
+          '예약금 30% 입금으로 예약이 확정됩니다. 급하시면 카카오톡 losnuevos 로 참조번호를 알려 주세요.';
+        okBox.setAttribute('role', 'status');
+        okBox.classList.add('show');
+        form.reset();
+      } else {
+        failBox.classList.add('show');
+      }
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 })();
 </script>
   <script>
