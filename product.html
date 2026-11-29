@@ -12,6 +12,15 @@
 <style id="eu-hangul">
   html{ font-synthesis:none; }
   .logo .name{ font-style:italic !important; }   /* 로고 글자만 기울임 유지 */
+
+  /* 상품 페이지 — AI 비서 예약 카드 (2026-11-30) */
+  .ai-card{ margin:12px 0 4px; padding:14px 16px; border-radius:14px; background:#2f4556; color:#fff; font-size:13.5px; line-height:1.55; }
+  .ai-card .ai-tag{ display:inline-block; background:#E8505B; color:#fff; font-weight:800; font-size:10.5px; padding:2px 8px; border-radius:99px; margin-bottom:6px; }
+  .ai-card b{ display:block; font-size:15px; margin-bottom:6px; }
+  .ai-card q{ display:block; quotes:none; background:rgba(255,255,255,.1); border-radius:10px; padding:9px 11px; }
+  .ai-card q::before, .ai-card q::after{ content:''; }
+  .ai-card .ai-cp{ margin-top:8px; border:0; background:#fff; color:#24303A; font-weight:800; font-size:12.5px; border-radius:9px; padding:7px 12px; cursor:pointer; font-family:inherit; }
+  .ai-card .ai-how{ display:inline-block; margin:8px 0 0 10px; color:#FFD28A; font-weight:700; font-size:12.5px; text-decoration:none; }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,600;0,700;0,800;1,800&family=Work+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -2551,6 +2560,7 @@ function render(){
           <button type="button" class="cta kakao" id="kakaoCta">카카오톡으로 바로 문의하기</button>
           <div class="kakao-note" id="kakaoNote"></div>
           <a class="cta secondary" id="bookCta" href="contact.html?id=${encodeURIComponent(product.id)}&product=${encodeURIComponent(product.title)}">예약문의 폼 작성하기</a>
+          <div class="ai-card allow-copy"><span class="ai-tag">AI 예약</span><b>이 상품, AI 비서에게 맡겨도 돼요</b><q>유포리아투어(toureplus.co.kr)에서 「${product.title}」 상품을 원하는 날짜와 인원으로 예약 요청해 줘.</q><button type="button" class="ai-cp" onclick="var b=this,t=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨';setTimeout(function(){b.textContent='문장 복사';},1500);},function(){window.prompt('복사해서 쓰세요',t);});">문장 복사</button><a class="ai-how" href="ai.html">AI로 예약하는 방법 →</a></div>
           <button type="button" class="cta secondary cta-share" onclick="shareEuforiaSite()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .05 3.02l-6.02 3.5a3 3 0 1 0 0 3.96l6.02 3.5A3 3 0 1 0 18 16a2.98 2.98 0 0 0-2.05.81l-6-3.5a3 3 0 0 0 0-2.62l6-3.5c.55.5 1.28.81 2.05.81z"/></svg>이 상품 공유하기</button>
           <a class="cta secondary" href="tours.html">다른 상품 더 보기</a>
         </div>
