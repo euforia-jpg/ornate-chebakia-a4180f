@@ -1,0 +1,71 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Euforia Tour Agent API (유포리아투어 AI 에이전트 API)",
+    "version": "1.0.0",
+    "description": "Public API for AI agents acting on behalf of travellers. Euforia Tour (EUFORIA DAS NUVENS, S.L., licence CICMA 4443) is a Madrid-based local travel agency for Spain, Portugal and Morocco. Search products, ask Euforia's own AI consultant, and send a booking REQUEST. Booking requests are not confirmed or charged: staff reply with a quote/invoice within 1-2 business days and the booking is confirmed after a 30% deposit. Prices are reference per-person EUR. The same tools are available as an MCP server at https://toureplus.co.kr/mcp (Streamable HTTP).",
+    "contact": { "name": "Euforia Tour", "email": "euforia@euforiatour.com", "url": "https://toureplus.co.kr/" }
+  },
+  "servers": [ { "url": "https://toureplus.co.kr" } ],
+  "paths": {
+    "/api/tours": {
+      "get": {
+        "operationId": "searchTours",
+        "summary": "Search products or get one product by id",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Keywords in Korean or English, e.g. 'Toledo day tour', '리스본 포르투'" },
+          { "name": "category", "in": "query", "schema": { "type": "string", "enum": ["private-transfer-tour", "package", "cruise", "museum-docent", "camino", "football", "golf", "hiking"] } },
+          { "name": "maxPrice", "in": "query", "schema": { "type": "number" }, "description": "Max reference price per person (EUR)" },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 20, "default": 8 } },
+          { "name": "id", "in": "query", "schema": { "type": "string" }, "description": "Return full details of this product id" }
+        ],
+        "responses": { "200": { "description": "Search results or a single product" }, "404": { "description": "Unknown id" } }
+      }
+    },
+    "/api/ask": {
+      "post": {
+        "operationId": "askEuforia",
+        "summary": "Ask Euforia Tour's AI travel consultant",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["question"],
+            "properties": {
+              "question": { "type": "string" },
+              "conversationId": { "type": "string", "description": "Send back the conversationId from the previous answer to continue" },
+              "agentName": { "type": "string", "description": "Name of the calling agent, e.g. ChatGPT" }
+            }
+          } } }
+        },
+        "responses": { "200": { "description": "{ conversationId, answer, language, links[] }" }, "429": { "description": "Too many requests" } }
+      }
+    },
+    "/api/booking-request": {
+      "post": {
+        "operationId": "requestBooking",
+        "summary": "Send a booking request (not a confirmed booking)",
+        "description": "Only call after the traveller agreed to share their name and contact. Euforia staff will contact them with a quote.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": {
+            "type": "object",
+            "required": ["customerName", "travelDate", "people"],
+            "properties": {
+              "productId": { "type": "string" },
+              "productTitle": { "type": "string" },
+              "travelDate": { "type": "string", "examples": ["2027-03-14"] },
+              "people": { "type": "string", "examples": ["2 adults, 1 child"] },
+              "customerName": { "type": "string" },
+              "email": { "type": "string", "format": "email" },
+              "phone": { "type": "string", "description": "Phone number or KakaoTalk ID. email or phone is required" },
+              "message": { "type": "string" },
+              "agentName": { "type": "string" }
+            }
+          } } }
+        },
+        "responses": { "200": { "description": "{ status: 'request_received', reference, confirmed: false, nextSteps[] }" }, "400": { "description": "Missing fields" }, "429": { "description": "Too many requests" } }
+      }
+    }
+  }
+}
