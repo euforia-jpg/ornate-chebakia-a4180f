@@ -15,7 +15,8 @@
 
   var 저장키 = 'euforia-ai-consult-v1';
   var 보관일 = 30;
-  var 첫인사 = '안녕하세요, 유포리아투어 AI 상담원이에요. 스페인·포르투갈 여행 상품, 요금, 예약 방법을 말이나 글로 편하게 물어보세요. 마이크 버튼을 누르면 음성으로 상담할 수 있어요.';
+  var 첫인사 = '안녕하세요, 저는 유포리아투어 AI 음성 상담원 유포리아예요. 아래 빨간 마이크 버튼을 누르고 편하게 말씀하세요. 스페인·포르투갈 여행 상품, 요금, 예약 방법을 모두 알고 있어요. 글로 물어보셔도 돼요.';
+  var 말풍선키 = 'euforia-ai-bubble-hide';
 
   // 예전 채팅창이 남아 있으면 치웁니다 (중복 방지)
   ['chatFab', 'chatWindow'].forEach(function (id) {
@@ -33,9 +34,25 @@
     '.evc-win{position:fixed;right:20px;bottom:92px;z-index:310;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 120px);' +
     'background:#fff;border-radius:18px;box-shadow:0 18px 48px rgba(20,30,40,.28);display:none;flex-direction:column;overflow:hidden;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}' +
     '.evc-win.open{display:flex}' +
-    '.evc-head{background:var(--navy,#24303A);color:#fff;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:8px}' +
-    '.evc-head .evc-t{flex:1;font-weight:800;font-size:14px;line-height:1.2}' +
-    '.evc-head .evc-t small{display:block;font-weight:500;font-size:11px;opacity:.75;margin-top:2px}' +
+    '.evc-head{background:var(--navy,#24303A);color:#fff;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:10px}' +
+    '.evc-av{position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:linear-gradient(135deg,#4A6E86,#2f4556);display:flex;align-items:center;justify-content:center}' +
+    '.evc-av svg{width:26px;height:26px}' +
+    '.evc-av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#34C27A;border:2px solid var(--navy,#24303A)}' +
+    '.evc-head .evc-t{flex:1;min-width:0;font-weight:800;font-size:14px;line-height:1.25}' +
+    '.evc-head .evc-t small{display:flex;align-items:center;gap:5px;font-weight:500;font-size:11.5px;opacity:.85;margin-top:3px}' +
+    '.evc-head .evc-t small i{width:7px;height:7px;border-radius:50%;background:#34C27A;display:block;flex:none}' +
+    '.evc-head .evc-t small.busy i{background:#E8505B;animation:evcBlink 1s infinite}' +
+    '@keyframes evcBlink{50%{opacity:.3}}' +
+    '.evc-bub{position:fixed;right:20px;bottom:92px;z-index:309;max-width:calc(100vw - 40px);background:#fff;color:#24303A;border-radius:16px 16px 4px 16px;padding:10px 34px 10px 14px;' +
+    'box-shadow:0 8px 24px rgba(20,30,40,.18);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}' +
+    '.evc-bub.show{opacity:1;transform:none;pointer-events:auto}' +
+    '.evc-bub b{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;white-space:nowrap}' +
+    '.evc-bub span.s{display:block;font-size:12.5px;color:#5b6573;margin-top:2px;white-space:nowrap}' +
+    '.evc-bub .x{position:absolute;right:6px;top:6px;width:22px;height:22px;border:0;background:none;color:#9aa1ad;font-size:14px;cursor:pointer;line-height:22px;padding:0}' +
+    '.evc-wave{display:inline-flex;gap:2px;align-items:center;height:14px}' +
+    '.evc-wave i{display:block;width:3px;border-radius:2px;background:#E8505B;animation:evcWave 1s ease-in-out infinite}' +
+    '.evc-wave i:nth-child(1){height:7px}.evc-wave i:nth-child(2){height:13px;animation-delay:.15s}.evc-wave i:nth-child(3){height:9px;animation-delay:.3s}.evc-wave i:nth-child(4){height:5px;animation-delay:.45s}' +
+    '@keyframes evcWave{50%{transform:scaleY(.4)}}' +
     '.evc-hb{background:rgba(255,255,255,.12);border:0;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}' +
     '.evc-hb:hover{background:rgba(255,255,255,.22)}' +
     '.evc-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FAFAFC}' +
@@ -63,7 +80,7 @@
     '@keyframes evcPulse{0%{box-shadow:0 0 0 0 rgba(232,80,91,.55)}70%{box-shadow:0 0 0 12px rgba(232,80,91,0)}100%{box-shadow:0 0 0 0 rgba(232,80,91,0)}}' +
     '.evc-send{border:0;background:var(--navy,#24303A);color:#fff;border-radius:10px;padding:0 14px;height:40px;font-size:14px;cursor:pointer;flex:none}' +
     '.evc-note{font-size:10.5px;color:#9aa1ad;text-align:center;padding:0 10px 8px;background:#fff}' +
-    '@media (max-width:480px){.evc-win{right:12px;left:12px;width:auto;bottom:86px;height:calc(100vh - 110px)}.evc-fab{right:14px;bottom:14px}}';
+    '@media (max-width:480px){.evc-win{right:12px;left:12px;width:auto;bottom:86px;height:calc(100vh - 110px)}.evc-fab{right:14px;bottom:14px}.evc-bub{right:14px;bottom:84px}}';
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
@@ -74,8 +91,8 @@
 
   var fab = document.createElement('button');
   fab.className = 'evc-fab';
-  fab.setAttribute('aria-label', '유포리아 AI 음성 상담 열기');
-  fab.title = '유포리아 AI 음성 상담';
+  fab.setAttribute('aria-label', 'AI 음성 상담원과 상담하기');
+  fab.title = 'AI 음성 상담원';
   fab.innerHTML = 헤드셋 + '<span class="evc-dot">' + 마이크 + '</span>';
 
   var win = document.createElement('div');
@@ -83,7 +100,7 @@
   win.setAttribute('role', 'dialog');
   win.setAttribute('aria-label', '유포리아 AI 음성 상담');
   win.innerHTML =
-    '<div class="evc-head"><div class="evc-t">유포리아 AI 음성 상담<small>전체 상품을 알고 있어요 · 말로 물어보세요</small></div>' +
+    '<div class="evc-head"><span class="evc-av">' + 헤드셋 + '</span><div class="evc-t">AI 음성 상담원 유포리아<small class="evc-sub"><i></i><span>지금 음성 상담 가능</span></small></div>' +
     '<button class="evc-hb" data-a="mute" title="음성 답변 켜기/끄기" aria-label="음성 답변 켜기/끄기">🔊</button>' +
     '<button class="evc-hb" data-a="reset" title="새 상담 시작" aria-label="새 상담 시작">↺</button>' +
     '<button class="evc-hb" data-a="close" title="닫기" aria-label="닫기">✕</button></div>' +
@@ -93,6 +110,15 @@
     '<input type="text" placeholder="글로 물어보셔도 돼요" aria-label="질문 입력"><button class="evc-send">전송</button></div>' +
     '<div class="evc-note">상담 내용은 더 정확한 안내를 위해 유포리아 담당자가 확인할 수 있어요. 예약 확정·정확한 요금은 담당자가 다시 안내해 드려요.</div>';
 
+  /* 상담 버튼 옆 말풍선 — 들어오고 잠시 뒤 떴다가 10초 뒤 접힙니다. X 를 누르면 그날은 다시 안 뛹니다 */
+  var bub = document.createElement('div');
+  bub.className = 'evc-bub';
+  bub.setAttribute('role', 'button');
+  bub.setAttribute('aria-label', 'AI 음성 상담원과 상담하기');
+  bub.innerHTML = '<b><span class="evc-wave"><i></i><i></i><i></i><i></i></span>AI 음성 상담원</b><span class="s">말로 물어보세요</span>' +
+    '<button type="button" class="x" aria-label="닫기">✕</button>';
+
+  document.body.appendChild(bub);
   document.body.appendChild(fab);
   document.body.appendChild(win);
 
@@ -103,6 +129,34 @@
   var statusText = win.querySelector('.evc-st');
   var bars = win.querySelectorAll('.evc-lv i');
   var muteBtn = win.querySelector('[data-a="mute"]');
+  var sub = win.querySelector('.evc-sub');
+  var subText = sub.querySelector('span');
+
+  function 오늘() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function 말풍선숨김() { try { return localStorage.getItem(말풍선키) === 오늘(); } catch (e) { return false; } }
+  function 말풍선닫기() { bub.classList.remove('show'); }
+  if (!말풍선숨김()) {
+    setTimeout(function () {
+      if (win.classList.contains('open') || 말풍선숨김()) return;
+      bub.classList.add('show');
+      setTimeout(말풍선닫기, 10000);
+    }, 2500);
+  }
+  bub.addEventListener('click', function (e) {
+    if (e.target.classList.contains('x')) {
+      e.stopPropagation();
+      말풍선닫기();
+      try { localStorage.setItem(말풍선키, 오늘()); } catch (e2) {}
+      return;
+    }
+    말풍선닫기();
+    if (!win.classList.contains('open')) fab.click();
+  });
+
+  function 머리상태(글, 바쁨) {
+    subText.textContent = 글;
+    sub.classList.toggle('busy', !!바쁨);
+  }
 
   /* ---------------- 대화 기억 ---------------- */
   function 불러오기() {
@@ -188,6 +242,10 @@
     micBtn.innerHTML = 음성모드 ? 정지 : 마이크;
     micBtn.setAttribute('aria-label', 음성모드 ? '음성 상담 끝내기' : '음성으로 상담하기');
     if (s !== 'listening') for (var i = 0; i < bars.length; i++) bars[i].style.height = '4px';
+    if (s === 'listening') 머리상태('듣고 있어요', true);
+    else if (s === 'thinking') 머리상태('답을 찾고 있어요', true);
+    else if (s === 'speaking') 머리상태('말하는 중', true);
+    else 머리상태('지금 음성 상담 가능', false);
   }
 
   function 재생멈추기() {
@@ -368,6 +426,7 @@
 
   /* ---------------- 버튼 ---------------- */
   fab.addEventListener('click', function () {
+    말풍선닫기();
     var 열림 = win.classList.toggle('open');
     if (열림) { body.scrollTop = body.scrollHeight; } else if (음성모드) { 음성모드끝(); }
   });
