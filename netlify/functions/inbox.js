@@ -245,7 +245,7 @@ async function kakaoHealth() {
   열쇠는 반드시 "종류/날짜/시각-무작위" 모양이어야 합니다.
   이 검사가 없으면 아무 이름이나 넣어 다른 자료를 지울 수 있습니다.
 */
-const KEY_RE = /^(inquiry|deposit|matchday)\/\d{4}-\d{2}-\d{2}\/[A-Za-z0-9_-]{1,60}$/;
+const KEY_RE = /^(inquiry|deposit|matchday|aichat)\/\d{4}-\d{2}-\d{2}\/[A-Za-z0-9_-]{1,60}$/;
 
 /*
   -----------------------------------------------------------
@@ -478,9 +478,11 @@ exports.handler = async function (event) {
   }
 
   /* 카카오도 메일도 못 간 것만 셉니다. 둘 중 하나라도 갔으면 놓친 게 아닙니다 */
-  const 미전달 = rows.filter(function (r) { return !(r.sent || r.mail); }).length;
+  /* AI 상담 기록은 알림을 보내는 종류가 아니라서 세지 않습니다 */
+  const 미전달 = rows.filter(function (r) { return r.kind !== 'aichat' && !(r.sent || r.mail); }).length;
 
   const 미답변 = rows.filter(function (r) {
+    if (r.kind === 'aichat') return false;   /* AI 상담 기록은 답장할 문의가 아니라서 빼고 셉니다 */
     return !r.메타 || r.메타.상태 === '미답변';
   }).length;
 
