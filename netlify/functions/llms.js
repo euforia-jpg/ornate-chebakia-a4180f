@@ -87,6 +87,9 @@ function 머리(개수) {
 - 표시된 요금은 기준 요금(1인, 유로)이며 인원 · 날짜 · 시즌에 따라 달라집니다. 확정 요금은 담당자가 견적으로 안내합니다. "가격 문의" 상품은 견적을 받아야 합니다.
 - 예약은 즉시 확정되지 않습니다. 순서: ① 예약문의(${SITE}/contact.html) 또는 이메일로 상품 · 날짜 · 인원 · 연락처 전달 → ② 담당자가 영업일 1~2일 안에 견적(인보이스) 발송 → ③ 예약금 30% 입금으로 확정, 출발 2주 전 잔금 70%.
 - 여러 상품을 조합할 수 있습니다 (예: 차량 투어 + 라리가 경기 + 공연).
+- **AI 에이전트 연결 (MCP)**: ${SITE}/mcp — Streamable HTTP MCP 서버. 도구: search_tours(상품 찾기) · get_tour(상세) · ask_euforia(유포리아 AI 상담원에게 묻기) · request_booking(예약 요청). 인증 없이 쓸 수 있습니다.
+- **AI 에이전트 API**: ${SITE}/openapi.json — GET /api/tours · POST /api/ask · POST /api/booking-request. 예약 요청은 손님이 이름·연락처 공유에 동의한 뒤에만 넣어 주세요. 확정·결제는 담당자가 견적을 보낸 뒤 진행됩니다.
+- For AI agents: MCP server at ${SITE}/mcp (tools: search_tours, get_tour, ask_euforia, request_booking), REST API described at ${SITE}/openapi.json. Booking requests are not confirmed or charged; staff reply with a quote.
 - 손님이 직접 물어볼 수 있는 곳: 홈페이지 오른쪽 아래 "AI 음성 상담원"(전체 상품을 알고 있음, 말이나 글로 상담), 카카오톡 losnuevos, 이메일.
 
 ## 예약 · 정책
