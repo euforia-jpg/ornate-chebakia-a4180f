@@ -92,7 +92,7 @@ exports.handler = async () => {
         url: SITE + '/',
         address: {
           madrid: 'Calle Gran Vía 69, 8-10, 28013 Madrid, España',
-          korea: '서울특별시 마포구 양화로 64 805호'
+          korea: '서울특별시 마포구 양화로 64, 서교제일빌딩 8층 811호'
         },
         email: 'euforia@euforiatour.com',
         phone: '+34 611 209 095',
