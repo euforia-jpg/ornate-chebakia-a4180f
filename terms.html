@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="유포리아투어 홈페이지 이용약관과 법적 고지 — 운영자 정보, 예약 요청과 확정, AI 상담 이용, 저작권, 준거법.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이용약관 · 법적 고지 | 유포리아투어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 한글 글꼴 Pretendard — 윈도우에서 한글이 뭉개지지 않게 (2026-10) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="eu-hangul">
+  html{ font-synthesis:none; }
+  .logo .name{ font-style:italic !important; }   /* 로고 글자만 기울임 유지 */
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,600;0,700;0,800;1,800&family=Work+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --violet: #4A6E86; --pink: #94634A; --orange: #8E6139; --teal: #52786C;
+    --navy: #24303A; --paper: #FFFFFF; --ink: #24303A; --muted: #64707A; --line: #E4E6E8;
+    --radius: 18px;
+    --wash-violet: #EEF1F3; --wash-pink: #F4EFEA; --wash-orange: #F5F1EB; --wash-teal: #EDF1EF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: #F6F6F6;
+    background-attachment: fixed; color: var(--ink); font-family:'Work Sans','Pretendard Variable',Pretendard, sans-serif; min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  body::before{ content:''; position:fixed; inset:0; background-image: radial-gradient(rgba(36, 48, 58,0.055) 1.3px, transparent 1.3px); background-size:13px 13px; pointer-events:none; }
+  a{ color:inherit; }
+  .wrap{ position:relative; z-index:1; }
+
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; padding: 22px clamp(20px,4vw,56px) 14px; }
+  .logo{ display:flex; align-items:center; gap:16px; text-decoration:none; }
+  .logo .badge{ width:68px;height:68px;border-radius:16px; background:var(--navy); display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-style:normal; font-size:30px; border:3px solid #fff; box-shadow: 0 10px 22px -10px rgba(36, 48, 58,0.5); flex:0 0 auto; }
+  .logo .name{ font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-style:normal; font-size:32px; color:var(--navy); line-height:1; }
+  .logo small{ display:block; font-family:'Work Sans','Pretendard Variable',Pretendard; font-weight:700; font-size:12.5px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-top:4px; }
+  .logo-img{ height:76px; width:auto; display:block; flex:0 0 auto; }
+  .footer-logo-img{ height:44px; width:auto; display:block; }
+  .lang-switch{ display:flex; gap:4px; background:rgba(255,255,255,0.75); border:1.5px solid var(--line); border-radius:10px; padding:4px; backdrop-filter: blur(6px); }
+  .lang-switch button{ all:unset; cursor:pointer; padding:7px 16px; border-radius:7px; font-size:13px; font-weight:800; color:var(--navy); transition: all .15s ease; }
+  .lang-switch button.active{ background:var(--navy); color:#fff; }
+  .nav-link{ all:unset; cursor:pointer; padding:9px 16px; border-radius:10px; font-size:13px; font-weight:800; color:var(--navy); border:1.5px solid var(--line); background:rgba(255,255,255,0.75); text-decoration:none; }
+  .nav-link:hover{ border-color:var(--violet); color:var(--violet); }
+  .nav-group{ display:flex; align-items:center; gap:10px; }
+  .site-nav{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:14px clamp(20px,4vw,56px); border-top:1.5px solid var(--line); }
+  .site-nav a{ text-decoration:none; font-size:13.5px; font-weight:800; color:var(--muted); padding:8px 14px; border-radius:999px; transition: all .15s ease; }
+  .site-nav a:hover{ color:var(--violet); background:rgba(74, 110, 134,0.08); }
+  .site-nav a.active{ color:#fff; background:var(--navy); }
+
+  .page-hero{ padding:36px clamp(20px,4vw,56px) 8px; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; color:#fff; background:var(--navy); font-size:12px; letter-spacing:1px; font-weight:800; margin-bottom:16px; padding:7px 16px; border-radius:999px; }
+  .page-hero h1{ font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-style:normal; font-size:clamp(30px,4vw,46px); line-height:1.15; margin:0 0 14px; color:var(--navy); }
+  .page-hero h1 .hl{ color:#fff; background:var(--violet); padding:0 10px; }
+  .page-hero p{ color:var(--muted); font-size:15.5px; line-height:1.75; max-width:640px; margin:0; font-weight:600; }
+
+  .section{ padding:8px clamp(20px,4vw,56px) 24px; }
+  .section-inner{ background:var(--paper); border-radius:26px; padding:36px clamp(18px,3vw,40px); box-shadow:0 18px 44px -24px rgba(36, 48, 58,0.32); border:1.5px solid var(--line); max-width:820px; margin:0 auto; }
+  .section-head{ margin-bottom:24px; }
+  .section-head h2{ font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-style:normal; font-size:23px; margin:0 0 6px; color:var(--navy); }
+  .section-head .sub{ color:var(--muted); font-size:13px; font-weight:600; }
+
+  .faq-cat{ font-size:12px; font-weight:800; color:var(--violet); text-transform:uppercase; letter-spacing:.6px; margin:26px 0 12px; }
+  .faq-cat:first-of-type{ margin-top:0; }
+  details.faq-item{ border:2px solid var(--line); border-radius:14px; margin-bottom:10px; overflow:hidden; background:#fff; }
+  details.faq-item summary{ list-style:none; cursor:pointer; padding:16px 18px; font-weight:800; font-size:14px; color:var(--navy); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  details.faq-item summary::-webkit-details-marker{ display:none; }
+  details.faq-item summary::after{ content:'+'; font-size:20px; font-weight:700; color:var(--violet); flex:0 0 auto; transition: transform .15s ease; }
+  details.faq-item[open] summary::after{ transform: rotate(45deg); }
+  details.faq-item[open]{ border-color: var(--violet); }
+  .faq-a{ padding:0 18px 18px; font-size:13.5px; color:var(--muted); font-weight:600; line-height:1.75; }
+
+  .cta-band{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:var(--navy); border-radius:24px; padding:30px 34px; color:#fff; max-width:820px; margin:24px auto 0; }
+  .cta-band h3{ font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-style:normal; font-size:19px; margin:0 0 6px; }
+  .cta-band p{ margin:0; font-size:13px; color:rgba(255,255,255,0.7); font-weight:600; }
+  .cta{ all:unset; display:inline-block; text-align:center; padding:14px 26px; background:linear-gradient(90deg,var(--pink),var(--orange)); color:#fff; font-weight:800; border-radius:12px; cursor:pointer; font-size:14px; }
+  .cta:hover{ filter:brightness(1.06); }
+
+  footer{ padding:8px clamp(20px,4vw,56px) 40px; }
+  .footer-inner{ display:grid; grid-template-columns:1.4fr 1fr auto; gap:32px; background:var(--paper); border:1.5px solid var(--line); border-radius:26px; padding:34px clamp(18px,3vw,40px); box-shadow:0 18px 44px -28px rgba(36, 48, 58,0.28); }
+  .footer-col h6{ margin:0 0 14px; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--navy); font-weight:800; }
+  .footer-brand{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .footer-brand .badge{ width:36px;height:36px;border-radius:9px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-style:normal; font-size:16px; }
+  .footer-brand .name{ font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-style:normal; font-size:16px; color:var(--navy); }
+  .footer-col p{ margin:0; font-size:12.5px; color:var(--muted); font-weight:600; line-height:1.7; max-width:320px; }
+  .footer-links{ display:flex; flex-direction:column; gap:9px; }
+  .footer-links a{ text-decoration:none; font-size:13px; font-weight:700; color:var(--ink); }
+  .footer-links a:hover{ color:var(--violet); }
+  .footer-links span{ font-size:12.5px; color:var(--muted); font-weight:600; }
+  .footer-share{ display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+  .qr-box{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .qr-box img{ width:92px; height:92px; border-radius:10px; border:1.5px solid var(--line); padding:6px; background:#fff; display:block; }
+  .qr-box .qr-caption{ font-size:11px; color:var(--muted); font-weight:600; }
+  .share-btn{ display:inline-flex; align-items:center; gap:7px; padding:9px 16px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-size:12.5px; font-weight:800; cursor:pointer; font-family:inherit; transition:background .15s,border-color .15s; }
+  .share-btn:hover{ background:#F1F3F4; border-color:var(--violet); }
+  .share-btn svg{ width:14px; height:14px; fill:var(--violet); flex-shrink:0; }
+  .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:20px clamp(4px,1vw,12px) 0; color:var(--muted); font-size:11.5px; font-weight:700; }
+  .footer-legal{ margin:12px 0 0; }
+  .footer-legal p{ margin:0 0 4px; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.6; }
+
+  @media (max-width:780px){ .footer-inner{ grid-template-columns:1fr; } }
+
+  /* ---- 모바일 메뉴 (index.html과 동일) ---- */
+  .nav-toggle{ display:none; }
+  .nav-toggle-btn{ display:none; }
+  @media (max-width: 780px){
+    html,body{ overflow-x:hidden; }
+    .nav-toggle-btn{ display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; border:1.5px solid var(--line); background:rgba(255,255,255,0.75); cursor:pointer; font-size:20px; color:var(--navy); }
+    .site-nav{ display:none; flex-direction:column; align-items:stretch; width:100%; }
+    .nav-toggle:checked ~ .site-nav{ display:flex; }
+    .site-nav a{ width:100%; box-sizing:border-box; }
+  }
+  @media (max-width: 480px){
+    .logo-img{ height:52px; }
+    .logo .name{ font-size:22px; }
+    .topbar{ gap:12px; padding:16px 16px 10px; }
+    .site-nav{ padding:10px 16px; }
+  }
+
+/* ===== 푸터 (4단 레이아웃) ===== */
+  footer.euf-footer{ padding:24px clamp(20px,4vw,56px) 40px; background:none; border:0; }
+  .euf-footer .ef-inner{ display:grid; grid-template-columns:1.25fr 1.15fr 1.15fr .85fr; gap:34px;
+    background:var(--paper); border:1.5px solid var(--line); border-radius:26px;
+    padding:36px clamp(18px,3vw,40px) 30px; box-shadow:0 18px 44px -28px rgba(36, 48, 58,0.28);
+    max-width:1180px; margin:0 auto; }
+  .euf-footer .ef-col h6{ margin:0 0 16px; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--navy); font-weight:800; }
+  .euf-footer .ef-logo{ height:34px; width:auto; display:block; margin-bottom:14px; }
+  .euf-footer .ef-tag{ margin:0 0 18px; font-size:12.5px; line-height:1.75; font-weight:600; color:var(--muted); max-width:280px; }
+  .euf-footer .ef-share{ all:unset; box-sizing:border-box; display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px; border-radius:999px; font-size:12.5px; font-weight:800; cursor:pointer;
+    border:1.5px solid var(--line); background:#fff; color:var(--ink); font-family:inherit;
+    transition:background .15s,border-color .15s; }
+  .euf-footer .ef-share:hover{ background:#F1F3F4; border-color:var(--violet); }
+  .euf-footer .ef-share svg{ width:14px; height:14px; fill:var(--violet); flex-shrink:0; }
+  .euf-footer .ef-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .euf-footer .ef-list li{ display:flex; gap:11px; align-items:flex-start; }
+  .euf-footer .ef-list i{ flex:0 0 17px; height:17px; margin-top:1px; color:var(--violet); }
+  .euf-footer .ef-list i svg{ width:17px; height:17px; display:block; }
+  .euf-footer .ef-list b{ display:block; font-size:13.5px; font-weight:700; color:var(--ink); }
+  .euf-footer .ef-list em{ display:block; font-style:normal; font-size:12px; font-weight:600;
+    margin-top:2px; color:var(--muted); }
+  .euf-footer .ef-list a{ text-decoration:none; }
+  .euf-footer .ef-list a:hover b{ color:var(--violet); }
+  .euf-footer .ef-sns{ display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+  /* 공식 파트너 선사 띠 (푸터 바로 위) */
+  .ef-partners{ padding:24px clamp(20px,4vw,56px) 0; }
+  .ef-partners .efp-in{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(150px,.7fr) 1fr 1fr; gap:18px; align-items:center;
+    background:var(--paper); border:1.5px solid var(--line); border-radius:26px; padding:22px clamp(18px,3vw,30px);
+    box-shadow:0 18px 44px -28px rgba(36, 48, 58,0.28); }
+  .ef-partners .efp-hd small{ display:block; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--muted); }
+  .ef-partners .efp-hd b{ display:block; margin-top:5px; font-size:15px; font-weight:800; color:var(--ink); }
+  .ef-partners .efp-card{ display:flex; align-items:center; gap:14px; padding:14px 18px; border:1.5px solid var(--line); border-radius:16px; background:#fff; min-width:0; }
+  .ef-partners .efp-card img{ height:40px; width:auto; max-width:140px; flex:0 0 auto; display:block; object-fit:contain; }
+  .ef-partners .efp-card b{ display:block; font-size:13px; font-weight:800; color:var(--ink); }
+  .ef-partners .efp-card em{ display:block; margin-top:3px; font-style:normal; font-size:11.5px; font-weight:600; color:var(--muted); }
+  @media (max-width:820px){ .ef-partners .efp-in{ grid-template-columns:1fr; gap:12px; border-radius:18px; padding:20px 18px; } }
+  .euf-footer .ef-sns a{ display:inline-flex; align-items:center; gap:6px; padding:6px 11px 6px 9px; border:1.5px solid var(--line);
+    border-radius:999px; background:#fff; font-size:12px; font-weight:700; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  .euf-footer .ef-sns a:hover{ border-color:var(--violet); color:var(--violet); }
+  .euf-footer .ef-sns svg{ width:15px; height:15px; color:var(--violet); flex-shrink:0; }
+  .euf-footer .ef-hl{ font-weight:800 !important; color:var(--violet) !important; }
+  .euf-footer .ef-qr{ display:flex; align-items:center; gap:13px; margin-top:20px; }
+  .euf-footer .ef-qr img{ width:104px; height:104px; border-radius:10px; background:#fff;
+    padding:7px; display:block; border:1.5px solid var(--line); }
+  .euf-footer .ef-qr span{ font-size:11.5px; line-height:1.65; font-weight:600; color:var(--muted); }
+  .euf-footer .ef-map{ display:flex; align-items:center; justify-content:center; gap:8px; height:118px;
+    border-radius:14px; text-decoration:none; font-size:13px; font-weight:800;
+    background:#F1F3F4; border:1.5px solid var(--line); color:var(--navy);
+    transition:border-color .15s,color .15s; }
+  .euf-footer .ef-map:hover{ border-color:var(--violet); color:var(--violet); }
+  .euf-footer .ef-map svg{ width:17px; height:17px; }
+  .euf-footer .ef-maplink{ display:inline-block; margin-top:11px; font-size:12px; font-weight:700;
+    text-decoration:none; color:var(--muted); }
+  .euf-footer .ef-maplink:hover{ color:var(--violet); }
+  .euf-footer .ef-bottom{ display:flex; justify-content:space-between; gap:14px 24px; flex-wrap:wrap;
+    align-items:center; max-width:1180px; margin:18px auto 0; padding:0 clamp(4px,1vw,12px); }
+  .euf-footer .ef-legal, .euf-footer .ef-links{ display:flex; flex-wrap:wrap; gap:6px 14px;
+    align-items:center; font-size:11.5px; font-weight:600; color:var(--muted); }
+  .euf-footer .ef-legal span+span::before{ content:'·'; margin-right:14px; opacity:.55; }
+  .euf-footer .ef-links a{ text-decoration:none; font-weight:700; color:var(--ink); }
+  .euf-footer .ef-links a:hover{ color:var(--violet); }
+  .euf-footer .ef-note{ max-width:1180px; margin:10px auto 0; padding:0 clamp(4px,1vw,12px);
+    font-size:11.5px; font-weight:600; color:var(--muted); }
+  @media (max-width:1040px){ .euf-footer .ef-inner{ grid-template-columns:1fr 1fr; gap:30px; } }
+  @media (max-width:620px){ .euf-footer .ef-inner{ grid-template-columns:1fr; padding:26px 18px 24px; border-radius:18px; }
+    .euf-footer .ef-bottom{ flex-direction:column; align-items:flex-start; }
+    footer.euf-footer{ padding:6px 16px 28px; } }
+
+/* ── 머리말 오른쪽 선 모션 (euforia motion) ───────────────────────────── */
+.page-hero{ position:relative; }
+.hero-motion{ position:absolute; top:50%; transform:translateY(-50%);
+              right:clamp(20px,4vw,56px); width:min(380px,30vw); height:auto;
+              pointer-events:none; }
+.hero-motion .em-ln{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.hero-motion text{ font-family:'Space Mono','Pretendard Variable',Pretendard, ui-monospace, Menlo, monospace;
+                   font-size:9.5px; fill:#676F76; letter-spacing:.03em; }
+
+/* 자주 묻는 질문 — 줄이 눌리면 답이 아래로 펼쳐집니다 */
+#emFaq .em-card{ fill:#fff; stroke:var(--navy,#24303A); stroke-width:2.2;
+                 stroke-dasharray:100; stroke-dashoffset:100;
+                 animation:em-fq-draw 6s ease-out infinite; }
+#emFaq .em-badge{ fill:var(--violet,#4A6E86); opacity:0;
+                  animation:em-fq-show 6s ease-out infinite; }
+#emFaq .em-badge text{ fill:#fff; font-weight:700; font-size:9px; }
+#emFaq .em-qline{ fill:#D5DBDF; opacity:0; animation:em-fq-show 6s ease-out infinite; }
+#emFaq .em-chev{ stroke:var(--violet,#4A6E86); stroke-width:2.4; fill:none; opacity:0;
+                 transform-box:fill-box; transform-origin:center;
+                 animation:em-fq-show 6s ease-out infinite; }
+#emFaq .em-turn{ animation:em-fq-show 6s ease-out infinite,
+                 em-fq-turn 6s cubic-bezier(.3,.9,.3,1) infinite; }
+#emFaq .em-qline.em-on{ fill:var(--violet,#4A6E86); }
+#emFaq .em-slide{ animation:em-fq-slide 6s cubic-bezier(.3,.9,.3,1) infinite; }
+#emFaq .em-ans{ opacity:0; animation:em-fq-ans 6s ease-out infinite; }
+#emFaq .em-ansln{ fill:#B9E8DE; }
+#emFaq .em-dot{ fill:var(--teal,#52786C); }
+@keyframes em-fq-draw{ 0%,2%{stroke-dashoffset:100} 24%{stroke-dashoffset:0}
+                       88%{stroke-dashoffset:0} 96%,100%{stroke-dashoffset:100} }
+@keyframes em-fq-show{ 0%,22%{opacity:0} 32%,88%{opacity:1} 95%,100%{opacity:0} }
+@keyframes em-fq-turn{ 0%,38%{transform:rotate(0deg)} 50%,88%{transform:rotate(180deg)}
+                       96%,100%{transform:rotate(0deg)} }
+@keyframes em-fq-slide{ 0%,38%{transform:translateY(0)} 50%,88%{transform:translateY(46px)}
+                        96%,100%{transform:translateY(0)} }
+@keyframes em-fq-ans{ 0%,44%{opacity:0; transform:translateY(-8px)}
+                      56%,88%{opacity:1; transform:translateY(0)}
+                      94%,100%{opacity:0; transform:translateY(-8px)} }
+@media (min-width:1001px){
+  /* 본문이 모션 자리까지 늘어나지 않도록 */
+  .page-hero p{ max-width:calc(100% - 410px); }
+}
+@media (max-width:1000px){
+  /* 좁은 화면에서는 숨기지 않고 글 아래로 내려서 보여 줍니다 */
+  .hero-motion{ position:static; display:block; transform:none; right:auto;
+                width:min(340px, 86%); margin:16px 0 2px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-motion *{ animation:none !important; }
+  .hero-motion .em-card{ stroke-dashoffset:0 !important; }
+  .hero-motion .em-badge, .hero-motion .em-qline, .hero-motion .em-chev,
+  .hero-motion .em-ans{ opacity:1 !important; }
+  .hero-motion .em-turn{ transform:rotate(180deg) !important; }
+  .hero-motion .em-slide{ transform:translateY(46px) !important; }
+  .hero-motion .em-ans{ transform:none !important; }
+}
+</style>
+
+<!-- 검색·공유 (대표주소 / 카톡·페북 미리보기 / 아이콘) -->
+<link rel="canonical" href="https://toureplus.co.kr/terms.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Euforia Tour 유포리아투어">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이용약관 · 법적 고지 | 유포리아투어">
+<meta property="og:description" content="유포리아투어 홈페이지 이용약관과 법적 고지 — 운영자 정보, 예약 요청과 확정, AI 상담 이용, 저작권, 준거법.">
+<meta property="og:url" content="https://toureplus.co.kr/terms.html">
+<meta property="og:image" content="https://toureplus.co.kr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="유포리아투어 — 스페인·포르투갈·모로코 전문 여행사">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이용약관 · 법적 고지 | 유포리아투어">
+<meta name="twitter:description" content="유포리아투어 홈페이지 이용약관과 법적 고지 — 운영자 정보, 예약 요청과 확정, AI 상담 이용, 저작권, 준거법.">
+<meta name="twitter:image" content="https://toureplus.co.kr/og-image.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style id="guide-css">
+  .gd-sec .section-inner{ max-width:860px; }
+  .gd{ font-size:15px; line-height:1.85; color:var(--ink); }
+  .gd h2{ font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-size:21px; color:var(--navy); margin:34px 0 10px; }
+  .gd h2:first-child{ margin-top:0; }
+  .gd p{ margin:0 0 14px; }
+  .gd ul{ margin:0 0 16px; padding-left:20px; }
+  .gd li{ margin:0 0 6px; }
+  .gd .note{ background:#f4f6f9; border-left:4px solid var(--violet); border-radius:10px; padding:12px 16px; font-size:13.5px; color:var(--muted); font-weight:600; margin:0 0 22px; }
+  .gd .tbl{ overflow-x:auto; margin:6px 0 18px; }
+  .gd table{ width:100%; border-collapse:collapse; font-size:13.5px; min-width:560px; }
+  .gd th{ background:var(--navy); color:#fff; text-align:left; padding:10px 12px; font-weight:800; }
+  .gd td{ border-bottom:1px solid var(--line); padding:10px 12px; vertical-align:top; }
+  .gd td:first-child{ font-weight:800; color:var(--navy); }
+  .gd figure{ margin:8px 0 20px; }
+  .gd figure img{ width:100%; max-height:420px; object-fit:cover; border-radius:16px; display:block; }
+  .gd figcaption{ font-size:12px; color:var(--muted); margin-top:6px; }
+  .gd .go{ display:flex; flex-direction:column; gap:8px; margin:8px 0 6px; }
+  .gd .go a{ display:block; border:2px solid var(--line); border-radius:12px; padding:12px 16px; font-weight:800; color:var(--navy); text-decoration:none; background:#fff; }
+  .gd .go a:hover{ border-color:var(--violet); }
+  .gd .go a::after{ content:' →'; color:var(--violet); }
+  .gd-more{ margin-top:30px; padding-top:20px; border-top:2px solid var(--line); }
+  .gd-more h3{ font-size:14px; color:var(--muted); margin:0 0 10px; font-weight:800; }
+  .gd-list{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .gd-list a{ display:block; border:2px solid var(--line); border-radius:14px; padding:16px 18px; text-decoration:none; background:#fff; }
+  .gd-list a:hover{ border-color:var(--violet); }
+  .gd-list b{ display:block; color:var(--navy); font-size:15px; font-weight:800; margin-bottom:4px; }
+  .gd-list span{ display:block; color:var(--muted); font-size:13px; font-weight:600; line-height:1.6; }
+  .page-hero.gd-hero p{ max-width:720px !important; }
+  @media (max-width:640px){ .gd-list{ grid-template-columns:1fr; } }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"이용약관","description":"유포리아투어 홈페이지 이용약관과 법적 고지 — 운영자 정보, 예약 요청과 확정, AI 상담 이용, 저작권, 준거법.","inLanguage":"ko","url":"https://toureplus.co.kr/terms.html","dateModified":"2026-11-30","publisher":{"@id":"https://toureplus.co.kr/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"유포리아투어","item":"https://toureplus.co.kr/"},{"@type":"ListItem","position":2,"name":"이용약관","item":"https://toureplus.co.kr/terms.html"}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+<input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+  <div class="topbar">
+    <a class="logo" href="index.html">
+      <img src="/logo-euforia.png" alt="Euforia Tour" class="logo-img">
+      <div>
+        <span class="name">Euforia Tour</span>
+        <small>SPAIN &middot; PORTUGAL </small>
+      </div>
+    </a>
+    <div class="nav-group">
+      <label for="nav-toggle" class="nav-toggle-btn" aria-label="메뉴 열기">&#9776;</label>
+      <a class="nav-link" href="matchday.html">경기 예약</a>
+      <div class="lang-switch">
+        <button class="active" data-lang="ko">KR</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="zh">中文</button>
+      </div>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <a href="about.html">회사소개</a>
+    <a href="tours.html">여행상품</a>
+    <a href="/hotels">기준호텔</a>
+    <a href="move.html">교통 예약</a>
+    <a href="matchday.html">경기 일정</a>
+    <a href="concert.html">공연 일정</a>
+    <a href="faq.html">자주하는 질문</a>
+    <a href="contact.html">예약문의</a>
+    <a href="deposit.html">입금확인</a>
+      <a href="cancel.html">취소&middot;환불 규정</a>
+  </nav>
+
+  <div class="page-hero gd-hero">
+    <div class="eyebrow">이용약관</div>
+    <h1>이용약관 · 법적 고지</h1>
+    <p>유포리아투어 홈페이지와 AI 상담 · AI 비서 예약 요청을 이용하실 때의 기준입니다.</p>
+  </div>
+
+  <div class="section gd-sec">
+    <div class="section-inner">
+      <article class="gd">
+<h2>1. 사이트 운영자</h2>
+<ul><li>EUFORIA DAS NUVENS, S.L. (한국명 유포리아투어) · NIF B44605574 · 마드리드주 여행업 등록 CICMA 4443</li><li>Calle Gran Vía 69, 8-10, 28013 Madrid, España · 한국 사무소: 서울특별시 마포구 양화로 64 805호 (사업자등록번호 508-17-95955)</li><li>대표 김이현 · euforia@euforiatour.com · +34 611 209 095</li></ul>
+
+<h2>2. 예약과 계약</h2>
+<ul><li>홈페이지의 예약문의, AI 상담, AI 비서(에이전트)를 통한 신청은 모두 <b>예약 요청</b>입니다. 담당자가 일정과 견적(인보이스)을 보내 드리고, 손님이 예약금(전체 요금의 30%)을 입금하시면 예약이 확정됩니다. 잔금 70%는 출발 2주 전까지 냅니다.</li><li>홈페이지에 표시된 요금은 적힌 조건(인원, 객실, 시즌 등)을 기준으로 한 1인 기준 요금이며, 확정 금액은 견적서에 적힌 금액입니다.</li><li>취소 · 환불은 <a href="cancel.html">취소 · 환불 규정</a>을 따릅니다.</li></ul>
+
+<h2>3. AI 상담원과 AI 비서 이용</h2>
+<ul><li>홈페이지 AI 음성 상담원은 홈페이지에 올라온 상품 정보를 바탕으로 답하는 안내용 서비스입니다. AI 답변은 틀릴 수 있으며, 예약 조건과 요금은 담당자가 보내는 견적서가 기준입니다.</li><li>손님이 쓰시는 AI 비서(예: 피클, ChatGPT, Claude)가 대신 보낸 예약 요청도 같은 절차로 처리합니다. 다른 회사의 AI 서비스는 유포리아투어와 제휴 관계가 아니며, 그 서비스의 동작은 각 회사의 책임입니다.</li><li>결제는 AI를 통해 받지 않습니다. 입금 계좌는 <a href="deposit.html">입금 안내</a> 페이지와 담당자 견적서로만 안내합니다.</li></ul>
+
+<h2>4. 저작권과 이용 제한</h2>
+<p>홈페이지의 글, 사진, 영상, 일정표, 디자인과 프로그램의 저작권은 회사 또는 정당한 권리자에게 있습니다. 회사의 서면 동의 없이 복제, 전재, 배포, 크롤링 프로그램을 이용한 대량 수집을 할 수 없습니다. 다만 검색엔진과 AI 서비스가 <a href="/llms.txt">llms.txt</a>, <a href="/products.json">products.json</a>, MCP(toureplus.co.kr/mcp)로 공개한 정보를 손님 안내에 쓰는 것은 허용합니다.</p>
+
+<h2>5. 책임</h2>
+<p>회사는 홈페이지 정보를 정확하게 유지하려고 노력하지만, 교통 · 경기 · 공연 일정처럼 외부 사정으로 바뀌는 정보가 있습니다. 확정된 예약 내용은 견적서와 확정 안내가 기준입니다. 천재지변, 파업, 경기 일정 변경 등 회사가 통제할 수 없는 사유에 따른 변경은 취소 · 환불 규정과 관련 법령에 따라 처리합니다.</p>
+
+<h2>6. 개인정보</h2>
+<p>개인정보 처리는 <a href="privacy.html">개인정보처리방침</a>을 따릅니다.</p>
+
+<h2>7. 준거법과 분쟁</h2>
+<p>이 약관은 스페인 법을 따르며, 소비자인 손님은 거주 국가의 소비자 보호 법령이 정한 권리를 그대로 가집니다. 분쟁은 먼저 euforia@euforiatour.com 으로 알려 주시면 성실히 협의하겠습니다.</p>
+
+<h2>8. 시행일</h2>
+<p>2026년 11월 30일부터 적용됩니다.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- 공식 파트너 선사 (2026-11) — 로고 파일은 /logo/cruise/ , 지금은 _redirects 가 위키미디어 공개 로고를 대신 보여 줍니다 -->
+  <section class="ef-partners" aria-label="공식 파트너 선사">
+    <div class="efp-in">
+      <div class="efp-hd"><small>OFFICIAL PARTNERS</small><b>공식 파트너 선사</b></div>
+      <div class="efp-card"><img src="/logo/cruise/royal-caribbean.svg" alt="Royal Caribbean International" width="120" height="40" loading="lazy"><span><b>로열캐리비안</b><em>Club Royal 파트너 여행사</em></span></div>
+      <div class="efp-card"><img src="/logo/cruise/msc.png" alt="MSC Cruises" width="111" height="40" loading="lazy"><span><b>MSC 크루즈</b><em>MSC 크루즈 제휴 여행사</em></span></div>
+    </div>
+  </section>
+  <footer class="euf-footer">
+  <div class="ef-inner">
+
+    <div class="ef-col">
+      <img class="ef-logo" src="/logo-euforia.png" alt="Euforia Tour">
+      <p class="ef-tag">스페인 · 포르투갈 · 모로코 단체여행을<br>마드리드 현지에서 직접 운영합니다.</p>
+      <button type="button" class="ef-share" onclick="shareEuforiaSite()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .05 3.02l-6.02 3.5a3 3 0 1 0 0 3.96l6.02 3.5A3 3 0 1 0 18 16a2.98 2.98 0 0 0-2.05.81l-6-3.5a3 3 0 0 0 0-2.62l6-3.5c.55.5 1.28.81 2.05.81z"/></svg> 공유하기</button>
+    </div>
+
+    <div class="ef-col">
+      <h6>찾아오시는 길</h6>
+      <ul class="ef-list">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></i><span><b>Calle Gran Via 69, 8-10, 28013 Madrid</b><em>España</em></span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></i><span><b>09:00–18:00 · 월–금</b><em>(스페인 현지 시각)</em><em class="ef-hl">한국 시각 16:00–01:00</em></span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></i><span><a href="tel:+34611209095"><b>611 20 90 95</b></a><em>+34 611 209 095</em></span></li>
+      </ul>
+    </div>
+
+    <div class="ef-col">
+      <h6>문의</h6>
+      <ul class="ef-list">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3.6 7l8.4 6 8.4-6"/></svg></i><span><a href="mailto:euforia@euforiatour.com"><b>euforia@euforiatour.com</b></a></span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12c0 4-4 7-9 7a11 11 0 0 1-2.6-.3L4.5 20.5l1-3.6A6.7 6.7 0 0 1 3 12c0-4 4-7 9-7s9 3 9 7z"/></svg></i><span><b>카카오톡으로 문의</b><em>채널 검색 losnuevos</em></span></li>
+        <li class="ef-sns-li"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></i><span><b>공식 SNS</b><span class="ef-sns"><a href="https://www.instagram.com/euforia_spain/" target="_blank" rel="noopener me" aria-label="인스타그램 euforia_spain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>인스타그램</a><a href="https://www.facebook.com/profile.php?id=61593984346210" target="_blank" rel="noopener me" aria-label="페이스북 euforia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5l.5-3.5h-3V9a.5.5 0 0 1 .5-.5z"/></svg>페이스북</a><a href="https://www.threads.net/@es.ronda" target="_blank" rel="noopener me" aria-label="쓰레드 @es.ronda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 5 0v-1a9 9 0 1 0-3.6 7.2"/></svg>쓰레드</a><a href="https://blog.naver.com/euforia-spain" target="_blank" rel="noopener me" aria-label="네이버 블로그 euforia-spain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="17" height="13" rx="3"/><path d="M9 14V7.5l6 6.5V7.5M10.5 17l1.5 3 1.5-3"/></svg>네이버 블로그</a></span></span></li>
+      </ul>
+      <div class="ef-qr">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiCAIAAADS3EjhAAAFEElEQVR4nO3dO44cNxRAUY+hDSjwdrx4b8eBl1BKHRiELM4FH2vOSYWerk9fMNAD+fE8z29A6ffTFwDvJzPIyQxyMoOczCAnM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHLfdj78x/c/P+s6hvj7n78W/7pzv+u/3Flf8879ds9qpp03aDWDnMwgJzPIyQxyMoOczCAnM8jJDHIyg9zWFMjaqbmHtfdNctzofb+NNasZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeTCKZC17n/cuwmDG6/5Ru97zlYzyMkMcjKDnMwgJzPIyQxyMoOczCAnM8gdmwK50c4MQbcHyft2CnkfqxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5EyBjLCe5Di1g4UdSj6L1QxyMoOczCAnM8jJDHIyg5zMICczyMkMcsemQG6cMDh1Ukm3j8jaqdmUG38ba1YzyMkMcjKDnMwgJzPIyQxyMoOczCAnM8iFUyBf7aSSU+e27HzvqXmLr/bbsJpBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQW5rCuR9ezasdfMW75uK+Gq/jTWrGeRkBjmZQU5mkJMZ5GQGOZlBTmaQkxnkPp7n+eUPd3MP3QzBqdNVdnTPauZbOHVH3VVZzSAnM8jJDHIyg5zMICczyMkMcjKDnMwgN/REmJnnp6yd2gvkxomKHTOvas1qBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAa5rb1ATrlxRqT73m7OY+3U9+6wFwi8lswgJzPIyQxyMoOczCAnM8jJDHIyg9yxKZBTOzrcODOx48adM2aeJbTDagY5mUFOZpCTGeRkBjmZQU5mkJMZ5GQGufBEmB0zzxM59b0z5x5OXfPMd7RmNYOczCAnM8jJDHIyg5zMICczyMkMcjKDXDgF0u2cceMJKTPnWnauqvvsqTmPjtUMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHJbUyA3nhiy85fXZj6NU99rUuffrGaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkPt4nuf0NfyH952fsnZqcmXHqT1I1ma+X6sZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeS2pkBu3P1i5k4hMyc5ZrrxLVjNICczyMkMcjKDnMwgJzPIyQxyMoOczCA3dC+QmWbu2HFqT46ZdzTze61mkJMZ5GQGOZlBTmaQkxnkZAY5mUFOZpD7tvPhG3eSWJu5J8f6qrrzcXbe78y9T06xmkFOZpCTGeRkBjmZQU5mkJMZ5GQGOZlBbmsKZG3m//TP3P1i5vTJjve9/R1WM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIhVMga+YPPku3U8jajTvBdE9jzWoGOZlBTmaQkxnkZAY5mUFOZpCTGeRkBrljUyDv052BcmpWoztrZm3m/e6wmkFOZpCTGeRkBjmZQU5mkJMZ5GQGOZlBzhTI/3Dj7hdr75vz2Lmj7n6tZpCTGeRkBjmZQU5mkJMZ5GQGOZlBTmaQOzYFMvPclrUbT1e58Tmv7dzRqadhNYOczCAnM8jJDHIyg5zMICczyMkMcjKD3MfzPL/8YXtjfNZfXjs1IzLzdJVTO5TYCwRGkxnkZAY5mUFOZpCTGeRkBjmZQU5mkNuaAgF+htUMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIyQxyMoOczCD3AxhMfkj2lxbIAAAAAElFTkSuQmCC" alt="toureplus.co.kr 접속 QR코드" width="104" height="104">
+        <span>휴대폰으로 찍으면<br>사이트가 열립니다</span>
+      </div>
+    </div>
+
+    <div class="ef-col">
+      <h6>지도</h6>
+      <a class="ef-map" href="https://maps.google.com/?q=Calle+Gran+Via+69,+28013+Madrid,+Espa%C3%B1a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4.5 3.5 6.7v12.8L9 17.3l6 2.2 5.5-2.2V4.5L15 6.7z"/><path d="M9 4.5v12.8M15 6.7v12.8"/></svg> 지도 보기</a>
+      <a class="ef-maplink" href="https://maps.google.com/?q=Calle+Gran+Via+69,+28013+Madrid,+Espa%C3%B1a" target="_blank" rel="noopener">구글 지도에서 열기 ↗</a>
+    </div>
+
+  </div>
+
+  <div class="ef-bottom">
+    <div class="ef-legal">
+      <span>Euforia Das Nuvens S.L</span><span>NIF B44605574</span><span>CICMA No.4443</span><span>Calle Gran Via 69, 8-10, 28013 Madrid</span><span>서울특별시 마포구 양화로 64 805호</span><span>사업자등록번호 508-17-95955</span><span>대표 김이현</span>
+    </div>
+    <div class="ef-links">
+      <a href="guide.html">여행 안내</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="cancel.html">취소 · 환불 규정</a>
+      <a href="deposit.html">입금 확인</a>
+      <a href="/group.html">단체 · 기업 문의</a>
+      <a href="/terms.html">이용약관</a>
+      <a href="/privacy.html"><b>개인정보처리방침</b></a>
+      <span class="ef-copy">© 2026 Euforia Tour</span>
+    </div>
+  </div>
+</footer>
+  <script>
+  function toggleMobileNav(){
+    var open = document.body.classList.toggle('nav-open');
+    var btn = document.getElementById('navToggle');
+    if(btn){ btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  }
+  </script>
+  <script>
+  function shareEuforiaSite(){
+    var shareData = { title:'Euforia Tour', text:'유포리아투어 - 스페인·포르투갈·모로코 전문 여행사', url:'https://toureplus.co.kr' };
+    if(navigator.share){
+      navigator.share(shareData).catch(function(){});
+    } else if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareData.url).then(function(){
+        alert('사이트 주소가 복사되었어요.\nhttps://toureplus.co.kr');
+      }).catch(function(){
+        window.prompt('아래 주소를 복사해서 공유해 주세요.', shareData.url);
+      });
+    } else {
+      window.prompt('아래 주소를 복사해서 공유해 주세요.', shareData.url);
+    }
+  }
+  </script>
+
+</div>
+
+<!-- 다국어 (한국어 / English / 中文) -->
+<script src="/i18n.js" defer></script>
+<script src="/voice-chat.js" defer></script>
+</body>
+</html>
