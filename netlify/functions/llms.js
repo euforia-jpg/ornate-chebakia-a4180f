@@ -98,6 +98,8 @@ function 머리(개수) {
 - [입금 안내](${SITE}/deposit.html): 한국 원화 계좌와 스페인 유로 계좌
 - [자주 묻는 질문](${SITE}/faq.html)
 - [회사소개](${SITE}/about.html)
+- [단체 · 기업 · 여행사 견적](${SITE}/group.html): 여행사 랜드 수배, 기업 인센티브, 협회 · 학교 단체, 크루즈 기항지 투어
+- [이용약관 · 법적 고지](${SITE}/terms.html) · [개인정보처리방침](${SITE}/privacy.html)
 
 ## 여행 정보 · 예약 서비스
 - [AI로 예약하기](${SITE}/ai.html): 홈페이지 AI 음성 상담원, 내 AI 비서(피클 · ChatGPT · Claude)로 예약 요청하는 방법, MCP 연결 주소
