@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>이베리아 일주 10박 11일 · 일정 안내와 식사 선택 | 유포리아투어</title>
+<meta property="og:title" content="이베리아 일주 10박 11일 · 식사 선택">
+<meta property="og:description" content="바르셀로나 IN/OUT 스페인+포르투갈 전용차량 일주. 일정을 보시고 식사 포함 여부를 골라 주세요.">
+<meta property="og:image" content="https://toureplus.co.kr/og-image.png">
+<link rel="icon" href="/favicon-32.png">
+<style>
+:root{--ink:#24303A;--muted:#64707A;--line:#E4E6E8;--accent:#E8636B;--accent-d:#C94C55;--wash:#FBF1F1;--teal:#52786C;--wash-teal:#EDF1EF;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:#F7F7F6;line-height:1.6;font-size:15px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+header img{height:52px}
+header .co{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
+.hero{padding:26px 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-d);background:var(--wash);border-radius:99px;padding:4px 10px;margin-bottom:8px}
+h1{font-size:24px;line-height:1.35;margin:0 0 6px}
+.lead{color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.chips span{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 11px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px}
+h2{font-size:18px;margin:0 0 12px}
+.route{font-size:14px;color:var(--muted)}
+.day{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.dn{font-weight:800;color:var(--accent-d);font-size:13px;text-align:center;background:var(--wash);border-radius:10px;padding:6px 0;height:fit-content}
+.dt{font-weight:700}
+.dr{font-size:13px;color:var(--teal);margin:2px 0}
+.di{font-size:14px}
+.dh{font-size:12.5px;color:var(--muted);margin-top:3px}
+details summary{cursor:pointer;font-weight:700}
+ul.inc{margin:6px 0 0;padding-left:18px;font-size:14px}
+.form label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.form input[type=text],.form input[type=tel],.form input[type=email],.form input[type=number],.form input[type=date],.form textarea,.form select{width:100%;font:inherit;padding:11px 12px;border:1px solid #CfD3D6;border-radius:10px;background:#fff}
+.form textarea{min-height:80px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#fff}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+.opt b{display:block}
+.opt small{color:var(--muted)}
+.opt.on{border-color:var(--accent);background:var(--wash)}
+.pp{margin-left:auto;font-weight:800;white-space:nowrap;font-size:14px}
+table.grid{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+table.grid td.c,table.grid th.c{text-align:center;width:64px}
+table.grid input{width:20px;height:20px;accent-color:var(--accent)}
+.sum{position:sticky;bottom:0;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.sum b{font-size:18px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;background:#fff;cursor:pointer}
+.chk input{accent-color:var(--accent);margin-right:4px}
+button.go{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+button.go:disabled{opacity:.6}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.done{display:none;background:var(--wash-teal);border:1px solid #CFE0D9;border-radius:var(--r);padding:18px;margin-top:16px}
+.done.show{display:block}
+.fail{display:none;background:#FDECEC;border:1px solid #F3C4C4;border-radius:12px;padding:12px;margin-top:12px;font-size:14px}
+.fail.show{display:block}
+.hide{display:none}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 16px}
+@media(max-width:520px){h1{font-size:21px}.row2{grid-template-columns:1fr}header img{height:44px}header .co{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/"><img src="/logo-euforia.png" alt="유포리아투어 euforia"></a><div class="co">유포리아투어 EUFORIA TOUR<br>스페인 현지 여행사 · CICMA 4443</div></div></header>
+<div class="wrap">
+  <section class="hero">
+    <span class="tag">일정 안내 · 식사 선택</span>
+    <h1 id="title"></h1>
+    <p class="lead" id="sub"></p>
+    <div class="chips"><span>10박 11일</span><span>바르셀로나 IN/OUT</span><span>전 구간 전용차량</span><span>4성급 호텔 10박</span><span>한국인 인솔 가이드</span></div>
+  </section>
+
+  <div class="card">
+    <h2>한눈에 보는 일정</h2>
+    <div class="route">바르셀로나 → 페니스콜라 → 발렌시아 → 그라나다 → 론다 → 세비야 → 에보라 → 리스본 → 신트라 → 메리다 → 마드리드 → 사라고사 → 바르셀로나</div>
+    <div id="days" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <details><summary>포함 · 불포함 사항</summary>
+      <p style="margin:10px 0 0;font-weight:700">포함</p>
+      <ul class="inc">
+        <li>4성급 호텔 10박 (2인 1실, 호텔 조식)</li>
+        <li>전 구간 전용차량과 기사 (인원에 맞춰 9인승 밴 · 30인승 · 45인승)</li>
+        <li>한국인 인솔 가이드 전 일정 동행, 공항 미팅과 샌딩</li>
+        <li>일정표에 (입장)으로 적힌 곳의 입장료</li>
+        <li>차량 통행료 · 주차비 · 기사 숙식</li>
+      </ul>
+      <p style="margin:10px 0 0;font-weight:700">불포함</p>
+      <ul class="inc">
+        <li>왕복 국제선 항공권, 여행자 보험</li>
+        <li>중식 · 석식 — 아래에서 고르신 대로 견적에 넣어 드려요</li>
+        <li>도시별 숙박세(현지 납부), 선택 관광(플라멩코 등), 개인 경비</li>
+      </ul>
+    </details>
+  </div>
+
+  <form class="card form" id="mealForm" autocomplete="on">
+    <h2>식사는 어떻게 할까요?</h2>
+    <p class="note" style="margin-top:-4px">호텔 조식은 매일 포함입니다. 중식과 석식을 일정에 넣을지 골라 주세요. 아래 금액은 1인 1회 참고 금액이에요 (현지식 중식 €<span class="pL"></span> · 현지식 석식 €<span class="pD"></span>). 최종 금액은 견적서로 안내해 드려요.</p>
+
+    <div id="opts"></div>
+
+    <div id="perDay" class="hide">
+      <table class="grid"><thead><tr><th>일차</th><th>지역</th><th class="c">중식</th><th class="c">석식</th></tr></thead><tbody id="gridBody"></tbody></table>
+    </div>
+
+    <label class="f">한식은 몇 번 드시고 싶으세요?</label>
+    <select id="korean">
+      <option value="0">괜찮아요 (현지식으로)</option>
+      <option value="1">1번</option><option value="2" selected>2번</option><option value="3">3번</option><option value="4">4번 이상</option>
+    </select>
+    <p class="note">포함하신 식사 중 일부를 한식(밥 · 찌개 · 기본 반찬)으로 바꿔 드려요. 식사를 넣지 않으셔도 한식당 안내는 해 드립니다.</p>
+
+    <label class="f">못 드시는 음식이 있나요?</label>
+    <div class="chk" id="diet">
+      <label><input type="checkbox" value="없음">없음</label>
+      <label><input type="checkbox" value="돼지고기 X">돼지고기 X</label>
+      <label><input type="checkbox" value="해산물 X">해산물 X</label>
+      <label><input type="checkbox" value="채식">채식</label>
+      <label><input type="checkbox" value="알레르기 있음">알레르기 있음</label>
+    </div>
+    <input type="text" id="dietMore" placeholder="자세히 적어 주세요 (예: 갑각류 알레르기 1명)" style="margin-top:8px">
+
+    <div class="sum"><span id="sumLabel">1인 예상 식사비</span><b id="sumVal">€0</b></div>
+
+    <h2 style="margin-top:26px">보내시는 분</h2>
+    <div class="row2">
+      <div><label class="f" for="name">이름 *</label><input type="text" id="name" required autocomplete="name"></div>
+      <div><label class="f" for="phone">연락처 (전화 · 카톡) *</label><input type="tel" id="phone" required autocomplete="tel"></div>
+    </div>
+    <div class="row2">
+      <div><label class="f" for="people">이 답변에 해당하는 인원 *</label><input type="number" id="people" min="1" max="45" value="2" required></div>
+      <div><label class="f" for="team">팀 · 단체 이름</label><input type="text" id="team" placeholder="예: 김OO 가족, OO 동호회"></div>
+    </div>
+    <div class="row2">
+      <div><label class="f" for="email">이메일</label><input type="email" id="email" autocomplete="email"></div>
+      <div><label class="f" for="date">출발 희망일</label><input type="date" id="date"></div>
+    </div>
+    <label class="f" for="memo">더 하실 말씀</label>
+    <textarea id="memo" placeholder="일정이나 호텔에 대해 궁금하신 점도 적어 주세요"></textarea>
+
+    <button class="go" type="submit" id="goBtn">선택 내용 보내기</button>
+    <p class="note">보내 주신 내용은 유포리아투어 담당자에게 바로 전달되고, 견적과 일정 안내에만 사용해요.</p>
+    <div class="fail" id="fail">전송이 안 됐어요. 잠시 뒤 다시 눌러 주시거나 카카오톡 채널 <b>losnuevos</b> 또는 euforia@euforiatour.com 으로 알려 주세요.</div>
+  </form>
+
+  <div class="done" id="done"></div>
+</div>
+<footer>유포리아투어 · EUFORIA DAS NUVENS S.L. · NIF B44605574 · CICMA 4443<br>Calle Gran Via 69, 8-10, 28013 Madrid · +34 611 209 095 · euforia@euforiatour.com · 카카오톡 losnuevos</footer>
+
+<script>
+(function(){
+  var TRIP = {"title":"[이베리아 일주] 바르셀로나 IN/OUT 10박 11일","sub":"스페인 + 포르투갈 · 전 구간 전용차량 · 4성급 호텔","days":[{"d":1,"t":"인천 → 바르셀로나","route":"바르셀로나 도착","drive":"공항 → 호텔","items":"바르셀로나 공항 도착, 가이드 미팅 후 호텔로 이동해 휴식","hotel":"바르셀로나","hotelEx":"Alexandre Hotel Fira Congress 또는 동급","L":false,"D":false},{"d":2,"t":"가우디의 바르셀로나","route":"바르셀로나","drive":"시내","items":"사그라다 파밀리아(입장), 구엘 공원(입장), 카사 바트요 · 카사 밀라(외관), 몬주익 언덕 전망","hotel":"바르셀로나","hotelEx":"Alexandre Hotel Fira Congress 또는 동급","L":true,"D":true},{"d":3,"t":"지중해를 따라 남으로","route":"바르셀로나 → 페니스콜라 → 발렌시아","drive":"약 370km · 4시간 10분","items":"바다 위 성채 마을 페니스콜라 / 발렌시아 예술과학도시, 대성당 광장, 실크 거래소(외관)","hotel":"발렌시아","hotelEx":"Exe Rey Don Jaime 또는 동급","L":true,"D":true},{"d":4,"t":"해안에서 내륙 고원으로","route":"발렌시아 → 그라나다","drive":"약 500km · 5시간","items":"오후 그라나다 도착, 알바이신 지구 산책, 해 질 녘 산 니콜라스 전망대","hotel":"그라나다","hotelEx":"Barceló Granada Congress 또는 동급","L":true,"D":true},{"d":5,"t":"알함브라와 절벽 마을","route":"그라나다 → 론다 → 세비야","drive":"약 310km · 4시간","items":"오전 알함브라 궁전(입장: 나스르 궁전 · 헤네랄리페 · 알카사바) / 론다 누에보 다리, 구시가지","hotel":"세비야","hotelEx":"Eurostars Al-Ándalus 또는 동급","L":true,"D":true},{"d":6,"t":"안달루시아의 심장","route":"세비야","drive":"시내","items":"세비야 대성당 · 히랄다 탑(입장), 레알 알카사르(입장), 스페인 광장, 산타크루스 지구 / 저녁 플라멩코 공연(선택)","hotel":"세비야","hotelEx":"Eurostars Al-Ándalus 또는 동급","L":true,"D":true},{"d":7,"t":"국경을 넘어 리스본으로","route":"세비야 → 에보라 → 리스본","drive":"약 395km · 4시간 20분 (시차 -1시간)","items":"에보라 로마 신전, 뼈 예배당(입장), 지랄두 광장 / 리스본 코메르시우 광장, 바이샤 지구","hotel":"리스본","hotelEx":"Hotel Lagoas Park 또는 동급","L":true,"D":true},{"d":8,"t":"대항해시대와 대륙의 끝","route":"리스본 · 신트라 · 까보 다 로카 · 카스카이스","drive":"약 110km","items":"벨렝 제로니무스 수도원 · 벨렝탑 · 발견기념비(외관), 원조 에그타르트 / 신트라 페나 궁전(입장), 유라시아 최서단 까보 다 로카, 카스카이스 해변","hotel":"리스본","hotelEx":"Hotel Lagoas Park 또는 동급","L":true,"D":true},{"d":9,"t":"로마 유적을 지나 마드리드로","route":"리스본 → 메리다 → 마드리드","drive":"약 630km · 6시간 30분 (시차 +1시간)","items":"메리다 로마 극장 · 원형경기장(입장) / 저녁 마드리드 도착","hotel":"마드리드","hotelEx":"Eurostars Madrid Congress 또는 동급","L":true,"D":true},{"d":10,"t":"프라도를 보고 사라고사로","route":"마드리드 → 사라고사","drive":"약 315km · 3시간 20분","items":"오전 프라도 미술관(입장), 솔 광장, 마요르 광장, 왕궁(외관) / 사라고사 필라르 성모 대성당, 에브로 강변","hotel":"사라고사","hotelEx":"Hotel Diagonal Plaza 또는 동급","L":true,"D":true},{"d":11,"t":"원을 닫으며 바르셀로나로","route":"사라고사 → 바르셀로나 → 인천","drive":"약 300km · 3시간","items":"고딕 지구, 바르셀로나 대성당(외관), 보케리아 시장, 람블라스 거리 → 귀국편 시간에 맞춰 공항 이동","hotel":"기내","hotelEx":"","L":true,"D":false}],"price":{"L":18,"D":24,"K":20}};
+  var P = TRIP.price;
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  $('title').textContent = TRIP.title; $('sub').textContent = TRIP.sub;
+  [].forEach.call(document.querySelectorAll('.pL'),function(e){e.textContent=P.L;});
+  [].forEach.call(document.querySelectorAll('.pD'),function(e){e.textContent=P.D;});
+
+  /* 일정 */
+  $('days').innerHTML = TRIP.days.map(function(x){
+    return '<div class="day"><div class="dn">'+x.d+'일</div><div><div class="dt">'+esc(x.t)+'</div>'+
+      '<div class="dr">'+esc(x.route)+(x.drive?' · '+esc(x.drive):'')+'</div>'+
+      '<div class="di">'+esc(x.items)+'</div>'+
+      '<div class="dh">숙박 · '+esc(x.hotel)+(x.hotelEx?' ('+esc(x.hotelEx)+')':'')+'</div></div></div>';
+  }).join('');
+
+  /* 선택지 */
+  var nL = TRIP.days.filter(function(x){return x.L;}).length, nD = TRIP.days.filter(function(x){return x.D;}).length;
+  var OPTS = [
+    {v:'all', b:'중식 · 석식 모두 포함', s:'중식 '+nL+'회 · 석식 '+nD+'회 — 식당을 미리 잡아 두니 가장 편해요', p:nL*P.L+nD*P.D},
+    {v:'lunch', b:'중식만 포함', s:'중식 '+nL+'회 — 저녁은 자유롭게 (가이드가 맛집 안내)', p:nL*P.L},
+    {v:'dinner', b:'석식만 포함', s:'석식 '+nD+'회 — 점심은 이동 중 자유롭게', p:nD*P.D},
+    {v:'none', b:'식사 불포함 (자유식)', s:'중식 · 석식 모두 직접 — 가이드가 식당을 안내해 드려요', p:0},
+    {v:'custom', b:'날짜별로 직접 고르기', s:'원하는 날만 체크해 주세요', p:null}
+  ];
+  $('opts').innerHTML = OPTS.map(function(o,i){
+    return '<label class="opt'+(i===0?' on':'')+'"><input type="radio" name="meal" value="'+o.v+'"'+(i===0?' checked':'')+'>'+
+      '<span><b>'+o.b+'</b><small>'+o.s+'</small></span><span class="pp">'+(o.p===null?'':'1인 €'+o.p)+'</span></label>';
+  }).join('');
+  $('gridBody').innerHTML = TRIP.days.map(function(x){
+    return '<tr><td>'+x.d+'일차</td><td>'+esc(x.route.split(' → ').slice(-1)[0].split(' · ')[0])+'</td>'+
+      '<td class="c">'+(x.L?'<input type="checkbox" data-d="'+x.d+'" data-k="L" checked>':'—')+'</td>'+
+      '<td class="c">'+(x.D?'<input type="checkbox" data-d="'+x.d+'" data-k="D" checked>':'—')+'</td></tr>';
+  }).join('');
+
+  function mode(){ var r=document.querySelector('input[name=meal]:checked'); return r?r.value:'all'; }
+  function picks(){
+    var m = mode(), out = [];
+    TRIP.days.forEach(function(x){
+      var L=false,D=false;
+      if(m==='all'){L=x.L;D=x.D;} else if(m==='lunch'){L=x.L;} else if(m==='dinner'){D=x.D;}
+      else if(m==='custom'){
+        var a=document.querySelector('input[data-d="'+x.d+'"][data-k="L"]'), b=document.querySelector('input[data-d="'+x.d+'"][data-k="D"]');
+        L=!!(a&&a.checked); D=!!(b&&b.checked);
+      }
+      out.push({d:x.d,L:L,D:D});
+    });
+    return out;
+  }
+  function update(){
+    var m = mode();
+    [].forEach.call(document.querySelectorAll('.opt'),function(l){ l.classList.toggle('on', l.querySelector('input').checked); });
+    $('perDay').classList.toggle('hide', m!=='custom');
+    var ps = picks(), l=0, d=0; ps.forEach(function(p){ if(p.L) l++; if(p.D) d++; });
+    $('sumVal').textContent = '€' + (l*P.L + d*P.D);
+    $('sumLabel').textContent = '1인 예상 식사비 (중식 '+l+' · 석식 '+d+')';
+  }
+  document.addEventListener('change', function(e){ if(e.target.name==='meal' || e.target.dataset.k) update(); });
+  update();
+
+  /* 주소로 팀 이름 · 인원 미리 채우기: ?team=김OO가족&people=4 */
+  var q = new URLSearchParams(location.search);
+  if(q.get('team')) $('team').value = q.get('team');
+  if(q.get('people')) $('people').value = String(q.get('people')).replace(/[^\d]/g,'') || 2;
+
+  function ref(){
+    var d=new Date(), s=String(d.getFullYear()).slice(2)+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2), c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', e='';
+    for(var i=0;i<4;i++) e+=c.charAt(Math.floor(Math.random()*c.length));
+    return 'EU-'+s+'-'+e;
+  }
+
+  $('mealForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn=$('goBtn'); btn.disabled=true; btn.textContent='보내는 중...'; $('fail').classList.remove('show');
+    var m=mode(), o=OPTS.filter(function(x){return x.v===m;})[0], ps=picks(), l=0, d=0;
+    var lines = ps.map(function(p){ if(p.L) l++; if(p.D) d++; return p.d+'일차: 중식 '+(p.L?'O':'-')+' / 석식 '+(p.D?'O':'-'); });
+    var diet = [].map.call(document.querySelectorAll('#diet input:checked'),function(x){return x.value;});
+    var 번호 = ref();
+    var msg = [
+      '[참조번호 '+번호+']',
+      '[식사 선택] '+TRIP.title,
+      '팀 · 단체: '+($('team').value||'-'),
+      '선택: '+o.b+' (중식 '+l+'회 · 석식 '+d+'회 · 1인 참고 €'+(l*P.L+d*P.D)+')',
+      '한식 희망: '+$('korean').options[$('korean').selectedIndex].text,
+      '못 드시는 음식: '+(diet.join(', ')||'-')+($('dietMore').value?' / '+$('dietMore').value:''),
+      '메모: '+($('memo').value||'-'),
+      '',
+      '날짜별:',
+    ].concat(lines).join('\n');
+    var 값 = { name:$('name').value, phone:$('phone').value, email:$('email').value,
+      interest:'[식사 선택] '+TRIP.title, people:$('people').value, date:$('date').value, message:msg };
+    fetch('/.netlify/functions/send-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(값)})
+    .then(function(res){ return res.json().catch(function(){return null;}).then(function(j){ return res.ok && (!j || j.ok!==false); }); })
+    .catch(function(){ return false; })
+    .then(function(ok){
+      btn.disabled=false; btn.textContent='선택 내용 보내기';
+      if(!ok){ $('fail').classList.add('show'); return; }
+      $('mealForm').style.display='none';
+      $('done').innerHTML='<h2>보내 주셔서 감사합니다</h2><p style="margin:0">참조번호 <b>'+번호+'</b><br>'+esc(값.name)+'님 ('+esc(값.people)+'명) · '+esc(o.b)+'<br>중식 '+l+'회 · 석식 '+d+'회 · 1인 참고 €'+(l*P.L+d*P.D)+'</p>'+
+        '<p class="note">담당자가 확인 후 견적과 함께 연락드릴게요. 바꾸고 싶으시면 이 페이지에서 다시 보내 주시면 마지막 내용으로 반영해요.</p>';
+      $('done').classList.add('show'); window.scrollTo({top:$('done').offsetTop-20,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
