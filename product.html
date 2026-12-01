@@ -284,6 +284,15 @@ button.price-chip:hover{ background:var(--wash-violet); border-color:#E0E5E8; bo
   .cz-line .cz-lg b{ font-size:13px; font-weight:800; letter-spacing:.1em; color:#1f2d3d; }
   .cz-line .cz-lt b{ display:block; font-size:13px; font-weight:800; color:var(--ink); }
   .cz-line .cz-lt em{ display:block; margin-top:3px; font-style:normal; font-size:11.5px; font-weight:600; color:var(--muted); }
+  /* 선사 홍보 영상 · 공식 소개 링크 (2026-12) */
+  .cz-video{ display:flex; align-items:center; gap:14px; margin:14px 0 4px; padding:14px 18px; border:1.5px solid var(--line); border-radius:16px; background:#fff; color:inherit; text-decoration:none; transition:border-color .2s, box-shadow .2s; }
+  .cz-video:hover{ border-color:#1f2d3d; box-shadow:0 6px 18px rgba(31,45,61,.10); }
+  .cz-video .cz-vi{ flex:0 0 auto; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#e62117; color:#fff; }
+  .cz-video.page .cz-vi{ background:#1f2d3d; }
+  .cz-video .cz-vi svg{ width:20px; height:20px; fill:currentColor; }
+  .cz-video b{ display:block; font-size:14.5px; font-weight:800; color:var(--ink); }
+  .cz-video em{ display:block; margin-top:3px; font-style:normal; font-size:12px; font-weight:600; color:var(--muted); }
+  .cz-video .cz-va{ margin-left:auto; font-size:18px; color:var(--muted); }
   .cz-tours{ margin:0 0 28px; padding:20px 22px 22px; border:1.5px solid var(--line); border-radius:20px; background:linear-gradient(170deg,#FCFDFD,#F6F7F8); }
   .cz-th{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
   .cz-th h3{ margin:0; font-size:15px; font-weight:800; color:var(--navy); }
@@ -1938,6 +1947,39 @@ function euCruiseShip(product){
     (s['출처'] ? '<p class="cz-note">' + 이스(s['출처']) + '</p>' : '') + '</div>';
 }
 
+/* ── 선사 홍보 영상 (2026-12) ──────────────────────────────
+   배 이름(크루즈.배)으로 찾습니다. 영상 = 선사 공식 유튜브 채널에 올라온 그 배 영상,
+   선사 공식 채널에 그 배 영상이 없는 배는 소개 = 선사 공식 홈페이지의 배 소개 쪽으로 연결합니다.
+   (2026-12-01 확인) */
+var 선사영상 = {
+  '레전드 오브 더 시즈':   { 영상:'https://www.youtube.com/watch?v=DqKRszORVfg' },
+  'MSC 에우리비아':       { 영상:'https://www.youtube.com/watch?v=RF6bqeKUZBo' },
+  'MSC 월드 아시아':      { 영상:'https://www.youtube.com/watch?v=yOReeYZxCDU' },
+  'MSC 신포니아':        { 영상:'https://www.youtube.com/watch?v=98DnLgsm1bA' },
+  'MSC 판타지아':        { 영상:'https://www.youtube.com/watch?v=n83LDnLwzgE' },
+  '셀레스티얼 디스커버리':  { 영상:'https://www.youtube.com/watch?v=ySk44ItARiw' },
+  '마리너 오브 더 시즈':   { 소개:'https://www.royalcaribbean.com/esp/es/cruise-ships/mariner-of-the-seas' },
+  '익스플로러 오브 더 시즈': { 소개:'https://www.royalcaribbean.com/esp/es/cruise-ships/explorer-of-the-seas' },
+  '코스타 토스카나':      { 소개:'https://www.costacruceros.es/barcos/toscana.html' },
+  '코스타 파시피카':      { 소개:'https://www.costacruceros.es/barcos/pacifica.html' },
+  '셀러브리티 인피니티':   { 소개:'https://www.celebritycruises.com/cruise-ships/celebrity-infinity' },
+  '카니발 선샤인':        { 소개:'https://www.carnival.com/cruise-ships/carnival-sunshine' }
+};
+function euCruiseVideo(product){
+  var 크 = product['크루즈'], 배 = 크 && 크['배'], v = 배 && 선사영상[배];
+  if(!v) return '';
+  var o = 선사정보(product), 선사 = o ? o['이름'] : (크['선사'] || '선사');
+  var 영상 = !!v['영상'];
+  var 아이콘 = 영상
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>';
+  return '<a class="cz-video' + (영상 ? '' : ' page') + '" href="' + (영상 ? v['영상'] : v['소개']) + '" target="_blank" rel="noopener">' +
+    '<span class="cz-vi">' + 아이콘 + '</span>' +
+    '<span><b>' + (영상 ? 배 + ' 홍보 영상 보기' : 배 + ' 공식 소개 페이지 보기') + '</b>' +
+    '<em>' + 선사 + (영상 ? ' 공식 유튜브 채널' : ' 공식 홈페이지 · 사진 · 선내 시설') + ' · 새 창에서 열림</em></span>' +
+    '<span class="cz-va">↗</span></a>';
+}
+
 function euCruisePhotos(product){
   var 크 = product['크루즈'], 장 = 크 && 크['사진'];
   if(!장 || !장.length) return '';
@@ -2488,6 +2530,7 @@ function render(){
         ${euFare(product)}
         ${euRouteMap(product)}
         ${euCruiseShip(product)}
+        ${euCruiseVideo(product)}
         ${euCruisePhotos(product)}
         ${euCruiseTours(product)}
         <p class="p-desc">${d.description}</p>
