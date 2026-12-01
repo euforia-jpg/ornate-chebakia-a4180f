@@ -103,7 +103,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 16px}
   </div>
 
   <form class="card form" id="mealForm" autocomplete="on">
-    <h2>식사는 어떻게 할까요?</h2>
+    <h2>식사와 입장지를 골라 주세요</h2>
     <p class="note" style="margin-top:-4px">호텔 조식은 매일 포함입니다. 중식과 석식을 일정에 넣을지 골라 주세요. 아래 금액은 1인 1회 참고 금액이에요 (현지식 중식 €<span class="pL"></span> · 현지식 석식 €<span class="pD"></span>). 최종 금액은 견적서로 안내해 드려요.</p>
 
     <div id="opts"></div>
@@ -129,6 +129,21 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 16px}
     </div>
     <input type="text" id="dietMore" placeholder="자세히 적어 주세요 (예: 갑각류 알레르기 1명)" style="margin-top:8px">
 
+
+    <label class="f">빼고 싶은 입장지가 있나요?</label>
+    <p class="note" style="margin-top:-2px">일정표에 (입장)으로 적힌 곳이에요. 체크하신 곳은 밖에서 보시거나 자유시간으로 바꾸고, 견적에서 입장료를 빼 드려요.</p>
+    <div class="chk" id="skip">
+      <label><input type="checkbox" value="사그라다 파밀리아">사그라다 파밀리아</label>
+      <label><input type="checkbox" value="구엘 공원">구엘 공원</label>
+      <label><input type="checkbox" value="알함브라 궁전">알함브라 궁전</label>
+      <label><input type="checkbox" value="세비야 대성당">세비야 대성당</label>
+      <label><input type="checkbox" value="세비야 알카사르">세비야 알카사르</label>
+      <label><input type="checkbox" value="에보라 뼈 예배당">에보라 뼈 예배당</label>
+      <label><input type="checkbox" value="신트라 페나 궁전">신트라 페나 궁전</label>
+      <label><input type="checkbox" value="메리다 로마 극장">메리다 로마 극장</label>
+      <label><input type="checkbox" value="프라도 미술관">프라도 미술관</label>
+    </div>
+
     <div class="sum"><span id="sumLabel">1인 예상 식사비</span><b id="sumVal">€0</b></div>
 
     <h2 style="margin-top:26px">보내시는 분</h2>
@@ -145,7 +160,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 16px}
       <div><label class="f" for="date">출발 희망일</label><input type="date" id="date"></div>
     </div>
     <label class="f" for="memo">더 하실 말씀</label>
-    <textarea id="memo" placeholder="일정이나 호텔에 대해 궁금하신 점도 적어 주세요"></textarea>
+    <textarea id="memo" placeholder="일정 · 호텔 · 입장지 등 바꾸고 싶은 점이나 궁금하신 점을 적어 주세요"></textarea>
 
     <button class="go" type="submit" id="goBtn">선택 내용 보내기</button>
     <p class="note">보내 주신 내용은 유포리아투어 담당자에게 바로 전달되고, 견적과 일정 안내에만 사용해요.</p>
@@ -235,6 +250,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 16px}
     var m=mode(), o=OPTS.filter(function(x){return x.v===m;})[0], ps=picks(), l=0, d=0;
     var lines = ps.map(function(p){ if(p.L) l++; if(p.D) d++; return p.d+'일차: 중식 '+(p.L?'O':'-')+' / 석식 '+(p.D?'O':'-'); });
     var diet = [].map.call(document.querySelectorAll('#diet input:checked'),function(x){return x.value;});
+    var skip = [].map.call(document.querySelectorAll('#skip input:checked'),function(x){return x.value;});
     var 번호 = ref();
     var msg = [
       '[참조번호 '+번호+']',
@@ -243,6 +259,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 16px}
       '선택: '+o.b+' (중식 '+l+'회 · 석식 '+d+'회 · 1인 참고 €'+(l*P.L+d*P.D)+')',
       '한식 희망: '+$('korean').options[$('korean').selectedIndex].text,
       '못 드시는 음식: '+(diet.join(', ')||'-')+($('dietMore').value?' / '+$('dietMore').value:''),
+      '빼고 싶은 입장지: '+(skip.join(', ')||'없음 (전부 입장)'),
       '메모: '+($('memo').value||'-'),
       '',
       '날짜별:',
