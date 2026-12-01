@@ -27,3 +27,8 @@
 # 매시 정각에 깨어나되, 실제로 올리는 시각은 data/insta-auto.json 의 hour(마드리드)로 정합니다.
 [functions."insta-cron"]
   schedule = "0 * * * *"
+
+# 사무실(통합 운영 DB 「홈페이지」 탭)로 어드민 요약 내보내기 — 매시 50분
+# 문의함·예약·방문 통계를 읽기만 하고, 손님 이름·연락처·개인 링크는 빼고 보냅니다.
+[functions."office-export"]
+  schedule = "50 * * * *"
