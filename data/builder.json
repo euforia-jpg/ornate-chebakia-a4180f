@@ -1213,7 +1213,18 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 카파리카 · 해변 인근, 수영장",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h146/mx6mi0322058ded3.jpg",
+          "설명": ""
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h146/mx6mi18v7aa832f8.jpg",
+          "설명": ""
+        }
+      ],
+      "사진제공": "호텔 제공"
     },
     {
       "id": "h127",
@@ -1293,7 +1304,18 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 마토지뉴스 · 해안 지역",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h147/mx6mibhv75206a83.jpg",
+          "설명": ""
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h147/mx6mibtwbbb28034.jpg",
+          "설명": ""
+        }
+      ],
+      "사진제공": "호텔 제공"
     },
     {
       "id": "h148",
