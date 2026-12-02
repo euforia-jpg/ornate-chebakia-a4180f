@@ -2526,7 +2526,7 @@
     if(구글있음(h.id)) return '<span class="ph" data-hphoto="' + esc(h.id) + '" style="' + 배경(g.photos[0].u) + '">' + gr +
       '<span class="gc">Google</span><span class="cnt">사진 보기</span></span>';
     if(g && g.s === 'none') return '<span class="ph none">' + gr + '사진 준비 중</span>';
-    return '<span class="ph none ld" data-gph="' + esc(h.id) + '">' + gr + '사진 불러오는 중…</span>';
+    return '<span class="ph none ld" data-gph="' + esc(h.id) + '" role="button" tabindex="0" style="cursor:pointer">' + gr + '구글 사진 보기</span>';
   }
   function 구글받기(id, n){
     return fetch('/.netlify/functions/place-photo?id=' + encodeURIComponent(id) + '&n=' + n, { headers: { 'Accept': 'application/json' } })
@@ -2560,7 +2560,16 @@
     if(구글예약) return;
     구글예약 = setTimeout(function(){ 구글예약 = 0; 구글살피기(); }, 0);
   }
+  /* 비용 절약: 카드가 보일 때 자동으로 부르지 않고, 「구글 사진 보기」를 누를 때만 부릅니다 (Places API 유료) */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-gph]');
+    if(!t || !e.isTrusted) return;
+    e.preventDefault(); e.stopPropagation();
+    t.textContent = '사진 불러오는 중…';
+    구글하나(t.dataset.gph);
+  }, true);
   function 구글살피기(){
+    return;
     var 칸들 = document.querySelectorAll('[data-gph]');
     if(!칸들.length) return;
     if(!('IntersectionObserver' in window)){ Array.prototype.forEach.call(칸들, function(e){ 구글하나(e.dataset.gph); }); return; }
