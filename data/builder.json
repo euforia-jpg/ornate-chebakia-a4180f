@@ -843,7 +843,18 @@
       "등급": "3성",
       "금액": 48,
       "설명": "3성 · 레티로 · 아토차역 맞은편",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h102/mx6mxs917a16db06.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h102/mx6mxswb767f5f3c.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h103",
@@ -853,7 +864,22 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 알코벤다스 · 지하철 10호선 인근",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h103/mx6my3faa05af55d.jpg",
+          "설명": "사진: Asqueladd · CC BY-SA 3.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h103/mx6my3x90548b200.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h103/mx6my4hkc410a012.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h104",
@@ -883,7 +909,18 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 푸엔라브라다 · 기차역과 쇼핑몰 바로 위",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h134/mx6my7lcb651a86f.jpg",
+          "설명": "사진: El Pantera · CC BY-SA 4.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h134/mx6my80b13c340f0.jpg",
+          "설명": "사진: El Pantera · CC BY-SA 4.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h106",
@@ -923,7 +960,14 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 사바델 · 바르셀로나 북쪽",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h135/mx6mybrn37edc3e6.jpg",
+          "설명": "사진: ElleAnónime · CC BY-SA 4.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h108",
@@ -943,7 +987,22 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 사바델 시내 · 공원 인근",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h136/mx6myg57973c584c.jpg",
+          "설명": "사진: Davidpar · CC BY-SA 4.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h136/mx6mygjte7bc7e01.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h136/mx6myh2a731765df.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h109",
@@ -963,7 +1022,22 @@
       "등급": "3성",
       "금액": 48,
       "설명": "3성 · 네르비온 · 루프탑 수영장",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h110/mx6myrag7e73cfc4.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h110/mx6myrur6adb379f.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h110/mx6mys7reb29b280.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h138",
@@ -1033,7 +1107,14 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 그라나다 시내 · 루프탑·스파",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h115/mx6myvmtaecf6f0a.jpg",
+          "설명": "사진: Lopezsuarez · CC BY-SA 4.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h140",
@@ -1063,7 +1144,14 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 그라나다 · 알함브라 방향 언덕",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h139/mx6myzfo51b4cde1.jpg",
+          "설명": "사진: Fergunet · CC BY-SA 3.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h117",
@@ -1083,7 +1171,14 @@
       "등급": "3성",
       "금액": 48,
       "설명": "3성 · 카민스 알 그라우 · 쇼핑몰 연결",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h118/mx6mz2xu673f0a32.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h120",
@@ -1093,7 +1188,14 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 발렌시아 · 시내와 해변 사이",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h120/mx6mz7gg9b3d94c6.jpg",
+          "설명": "사진: B25es · CC BY-SA 3.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h119",
@@ -1113,7 +1215,18 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 발렌시아 · 베니칼랍 지구",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h141/mx6mzhth201be1ad.jpg",
+          "설명": "사진: Joanbanjo · CC BY-SA 3.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h141/mx6mzicw62d89128.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h142",
@@ -1163,7 +1276,18 @@
       "등급": "4성",
       "금액": 68,
       "설명": "4성 · 델리시아스 기차역 연결",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h124/mx6mzlfw7883343e.jpg",
+          "설명": "사진: Zarateman · CC0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h124/mx6mzltf5dca98d6.jpg",
+          "설명": "사진: Herrinsa · CC BY-SA 4.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h123",
@@ -1395,7 +1519,22 @@
       "등급": "파라도르",
       "금액": 125,
       "설명": "파라도르 · 누에보 다리 옆 옛 시청 건물, 협곡 전망",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h211/mx6mzpky46fded99.jpg",
+          "설명": "사진: Vanbasten 23 · CC BY-SA 3.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h211/mx6mzq4y4b41bc68.jpg",
+          "설명": "사진: Paradores · CC BY-SA 4.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h211/mx6mzqst80ab4b91.jpg",
+          "설명": "사진: Benjamin Smith · CC BY-SA 4.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h212",
@@ -1405,7 +1544,22 @@
       "등급": "파라도르",
       "금액": 125,
       "설명": "파라도르 · 엠페라도르 언덕, 구시가지 전경",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h212/mx6mzuzs6448f564.jpg",
+          "설명": "사진: Paradores · CC BY-SA 4.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h212/mx6mzvi76bd0f1b9.jpg",
+          "설명": "사진: Paradores · CC BY-SA 4.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h212/mx6mzvyz113af9ee.jpg",
+          "설명": "사진: Paradores · CC BY-SA 4.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "h213",
@@ -1415,7 +1569,22 @@
       "등급": "파라도르",
       "금액": 125,
       "설명": "파라도르 · 카르모나, 세비야 동쪽 33km 무어식 성채",
-      "공개": true
+      "공개": true,
+      "사진": [
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h213/mx6mzzbke642d951.jpg",
+          "설명": "사진: Paradores · CC BY-SA 4.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h213/mx6mzztf63303500.jpg",
+          "설명": "사진: Paradores · CC BY-SA 4.0 · Wikimedia Commons"
+        },
+        {
+          "src": "/.netlify/functions/hotel-photo?k=hotels/h213/mx6n008jd6b3c9a9.jpg",
+          "설명": "사진: Paradores · CC BY-SA 4.0 · Wikimedia Commons"
+        }
+      ],
+      "사진제공": "Wikimedia Commons (자유 이용 사진, 사진별 저작자 표기)"
     },
     {
       "id": "m1",
