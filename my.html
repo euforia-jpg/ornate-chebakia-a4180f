@@ -139,6 +139,23 @@
   .car .pl{ display:inline-block; border:1.5px solid var(--ink); border-radius:4px; padding:0 7px; font-weight:700; letter-spacing:1px; font-size:13.5px; background:#fff; white-space:nowrap; }
   .car .nt{ margin-top:8px; font-size:13.5px; color:#4c4741; white-space:pre-line; }
 
+  /* 여행 피드백 (2026-12) — 「종료」 단계에서만 보입니다 */
+  .fb-q{ font-size:14px; color:#4c4741; margin:0 0 12px; }
+  .fb-stars{ display:flex; gap:6px; margin:0 0 6px; }
+  .fb-stars button{ all:unset; cursor:pointer; font-size:32px; line-height:1; color:#DDD3C7; transition:transform .12s; }
+  .fb-stars button.on{ color:#F2B01E; }
+  .fb-stars button:hover{ transform:scale(1.12); }
+  .fb-lb{ font-size:12.5px; color:var(--muted); min-height:18px; margin-bottom:10px; }
+  .fb textarea{ width:100%; box-sizing:border-box; border:1px solid #D9D0C5; border-radius:8px; padding:10px 12px; font:inherit; font-size:14px; min-height:90px; resize:vertical; outline:none; background:#fff; }
+  .fb textarea:focus{ border-color:var(--ink); }
+  .fb-go{ all:unset; cursor:pointer; display:block; text-align:center; margin-top:10px; background:var(--coral); color:#fff; border-radius:8px; padding:12px 16px; font-weight:700; font-size:14.5px; }
+  .fb-go[disabled]{ opacity:.5; cursor:default; }
+  .fb-done{ padding:14px 16px; background:#F7F4EF; border-radius:8px; }
+  .fb-done .s{ font-size:22px; color:#F2B01E; letter-spacing:2px; }
+  .fb-done p{ margin:6px 0 0; font-size:14px; white-space:pre-wrap; word-break:break-word; }
+  .fb-done small{ display:block; color:var(--muted); font-size:12px; margin-top:8px; }
+  .fb-done button{ all:unset; cursor:pointer; color:var(--coral); font-weight:700; font-size:12.5px; margin-left:6px; }
+
   /* ====================== 예약 확정서 모양 (2026-11 확정) ====================== */
   .th-a .sheet{ background:var(--paper); margin:14px 12px; border-radius:4px; box-shadow:0 1px 0 #E2D9CE, 0 18px 40px -30px rgba(60,40,20,.35); }
   .th-a .hd{ padding:22px 22px 20px; border-bottom:1px solid var(--line); position:relative; }
@@ -260,6 +277,9 @@
     h.push(칸('예약 진행', '<div class="track">' + tr + '</div><div class="tlb">' + 단계.map(function(x, i){ return i === b.status ? '<b>' + esc(x) + '</b>' : '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
       (안.t ? '<div class="now' + (안.ok ? ' ok' : '') + '">' + esc(안.t) + '</div>' : '')));
 
+    /* 여행 피드백 — 「종료」 단계에서만 (2026-12) */
+    if(b.status >= 5) h.push(칸('여행 피드백', 피드백칸(b)));
+
     if((b.days || []).length){
       var 보기 = 다보기 ? b.days : b.days.slice(0, 3);
       h.push(칸('여행 일정', 보기.map(function(d, i){
@@ -332,6 +352,48 @@
       };
     });
     원화채우기();
+    피드백연결();
+    if(location.hash === '#feedback' && !그리기.갔음){ 그리기.갔음 = true; var 피 = document.getElementById('feedback'); if(피) setTimeout(function(){ 피.scrollIntoView({ behavior:'smooth', block:'center' }); }, 200); }
+  }
+
+  /* ---------- 여행 피드백 (2026-12) ---------- */
+  var 별말 = ['', '아쉬웠어요', '그저 그랬어요', '괜찮았어요', '좋았어요', '최고였어요'];
+  var 별 = 0, 피드백고침 = false;
+  function 피드백칸(b){
+    var f = b.feedback;
+    if(f && !피드백고침){
+      return '<div class="fb fb-done" id="feedback"><div class="s">' + '★'.repeat(f.stars) + '<span style="color:#DDD3C7">' + '★'.repeat(5 - f.stars) + '</span></div>' +
+        (f.text ? '<p>' + esc(f.text) + '</p>' : '') +
+        '<small>소중한 의견 감사합니다. ' + 시각(f.at) + '<button type="button" id="fbEdit">고치기</button></small></div>';
+    }
+    if(f && !별) 별 = f.stars;
+    var st = '';
+    for(var i = 1; i <= 5; i++) st += '<button type="button" data-star="' + i + '" class="' + (i <= 별 ? 'on' : '') + '" aria-label="별 ' + i + '개">★</button>';
+    return '<div class="fb" id="feedback"><p class="fb-q">이번 여행은 어떠셨나요? 별점과 한 말씀 남겨 주시면 더 좋은 여행을 준비하는 데 큰 힘이 됩니다.</p>' +
+      '<div class="fb-stars">' + st + '</div><div class="fb-lb" id="fbLb">' + esc(별말[별] || '별을 눌러 주세요') + '</div>' +
+      '<textarea id="fbTxt" maxlength="2000" placeholder="좋았던 점, 아쉬웠던 점, 기사님 · 가이드께 전하고 싶은 말 등 자유롭게 적어 주세요">' + esc(f && f.text || '') + '</textarea>' +
+      '<button type="button" class="fb-go" id="fbGo">피드백 보내기</button><div class="hint" id="fbHint"></div></div>';
+  }
+  function 피드백연결(){
+    var 고 = document.getElementById('fbEdit'); if(고) 고.onclick = function(){ 피드백고침 = true; 그리기(); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function(bt){
+      bt.onclick = function(){
+        별 = +bt.dataset.star;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-star]'), function(x){ x.classList.toggle('on', +x.dataset.star <= 별); });
+        document.getElementById('fbLb').textContent = 별말[별];
+      };
+    });
+    var go = document.getElementById('fbGo'); if(!go) return;
+    go.onclick = function(){
+      var hint = document.getElementById('fbHint');
+      if(!별){ hint.textContent = '별점을 먼저 골라 주세요.'; hint.style.color = 'var(--coral)'; return; }
+      go.disabled = true; go.textContent = '보내는 중';
+      fetch(API, { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ action:'feedback', t:열쇠, stars:별, text:document.getElementById('fbTxt').value.trim() }) })
+        .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || '보내지 못했습니다'); return j; }); })
+        .then(function(j){ 자료.feedback = j.feedback; 피드백고침 = false; 그리기(); })
+        .catch(function(e){ go.disabled = false; go.textContent = '피드백 보내기'; hint.textContent = e.message; hint.style.color = 'var(--coral)'; });
+    };
   }
 
   /* ---------- 원화 참고 금액 (실시간 참고 환율, 하루 한 번) ---------- */
@@ -389,6 +451,7 @@
   document.addEventListener('visibilitychange', function(){
     if(document.hidden || !자료) return;
     var ta = document.getElementById('txt'); if(ta && ta.value.trim()) return;
+    var ft = document.getElementById('fbTxt'); if(ft && (ft.value.trim() || 피드백고침)) return;
     불러오기();
   });
 })();

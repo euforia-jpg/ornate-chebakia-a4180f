@@ -32,6 +32,18 @@
     · 손님 쪽에는 내부 메모 · 손님 연락처를 내보내지 않습니다.
 
   -----------------------------------------------------------
+  「종료」로 저장하면 (2026-12)
+
+    손님 화면 메시지 칸에 감사 인사 + 피드백 부탁 글이 저절로 올라가고,
+    손님 메일이 적혀 있으면 같은 내용을 손님께 메일로 보냅니다.
+    한 예약에 한 번만 갑니다 (thanksAt 에 보낸 시각을 적어 둠).
+    손님께 메일을 보내려면 NOTIFY_FROM 이 Resend 에서 인증한 도메인
+    주소여야 합니다 (onboarding@resend.dev 로는 손님께 보낼 수 없음).
+
+  손님이 피드백(별점 · 한마디)을 남기면
+
+    feedback 에 저장하고, 대쉬보드에 빨간 숫자 + 사무실 메일 알림.
+
   손님이 메시지를 남기면
 
     대쉬보드 「예약 관리」 탭에 빨간 숫자가 붙고,
@@ -119,6 +131,9 @@ function 다듬기(b, 예전) {
     unread: 예전.unread || 0,
     docs: 예전.docs || [],
     msgDay: 예전.msgDay || {},
+    thanksAt: 예전.thanksAt || '',
+    thanksMail: 예전.thanksMail || '',
+    feedback: 예전.feedback || null,
   };
   o.status = Math.max(0, Math.min(단계.length - 1, parseInt(b.status, 10) || 0));
   o.surname = 글(b.surname, 40).toUpperCase().trim();
@@ -188,6 +203,7 @@ function 요약(b) {
     start: b.start, end: b.end, product: b.product, status: b.status,
     unread: b.unread || 0, locked: !!b.locked, lastSeen: b.lastSeen || '',
     updated: b.updated, unpaid: 안냄.length,
+    fb: b.feedback ? b.feedback.stars : 0,
   };
 }
 
@@ -218,7 +234,52 @@ function 손님용(b) {
       return { id: 열림 ? d.id : '', name: d.name, size: d.size, open: 열림, why: 열림 ? '' : '잔금 확인 후 열립니다' };
     }),
     msgs: (b.msgs || []).slice(-100).map(function (m) { return { from: m.from, text: m.text, at: m.at }; }),
+    feedback: b.feedback ? { stars: b.feedback.stars, text: b.feedback.text, at: b.feedback.at } : null,
   };
+}
+
+/* ---------------------------------------------------------- 종료 감사 인사 (2026-12) */
+function 감사글(b) {
+  return (b.surname ? b.surname + ' 님, ' : '') + '유포리아투어와 함께해 주셔서 진심으로 감사드립니다.\n' +
+    '이번 여행이 오래도록 좋은 추억으로 남기를 바랍니다.\n\n' +
+    '여행은 어떠셨는지, 이 페이지 아래 「여행 피드백」 칸에 별점과 한 말씀 남겨 주시면 ' +
+    '더 좋은 여행을 준비하는 데 큰 힘이 됩니다.\n\n' +
+    '다시 스페인 · 포르투갈을 찾으실 때에도 유포리아투어가 함께하겠습니다.\n유포리아투어 드림';
+}
+
+async function 손님메일(받는이, 제목, 문자) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.NOTIFY_FROM || '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(받는이 || ''))) return 'no-email';
+  if (!key) return 'no-key';
+  if (!from || /resend\.dev/i.test(from)) return 'no-domain';
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: from, to: [받는이], subject: 제목, text: 문자, reply_to: 'euforia@euforiatour.com' }),
+    });
+    if (r.ok) return 'sent';
+    console.error('[예약] 손님 메일 실패:', r.status, (await r.text()).slice(0, 300));
+    return 'fail';
+  } catch (e) {
+    console.error('[예약] 손님 메일 실패:', e.message);
+    return 'fail';
+  }
+}
+
+async function 감사보내기(b) {
+  const 글 = 감사글(b);
+  b.msgs = (b.msgs || []).concat([{ from: 'office', text: 글, at: 지금(), kind: 'thanks' }]).slice(-300);
+  b.thanksAt = 지금();
+  const 링크 = b.link ? SITE + '/my/' + b.link + '#feedback' : '';
+  b.thanksMail = await 손님메일(
+    b.email,
+    '[유포리아투어] ' + (b.surname || '') + ' 님, 함께해 주셔서 감사합니다',
+    글 + (링크 ? '\n\n▶ 피드백 남기기: ' + 링크 : '') +
+    '\n\n---\n유포리아투어 (EUFORIA DAS NUVENS, S.L.)\nCalle Gran Via 69, 8-10, 28013 Madrid, Spain\nE. euforia@euforiatour.com · W. www.toureplus.co.kr'
+  );
+  return { msg: true, mail: b.thanksMail };
 }
 
 async function sendMail(제목, 문자, 답장) {
@@ -299,6 +360,25 @@ async function 손님(event, body, q, s) {
     return json(200, { ok: true, mailed: mailed, msgs: 손님용(b).msgs });
   }
 
+  if (action === 'feedback') {
+    if (b.status < 단계.length - 1) return json(400, { error: '여행을 마친 뒤에 남기실 수 있습니다.' });
+    const stars = Math.max(0, Math.min(5, parseInt(body.stars, 10) || 0));
+    const text = 글(body.text, 2000).trim();
+    if (!stars) return json(400, { error: '별점을 골라 주세요.' });
+    const 처음 = !b.feedback;
+    b.feedback = { stars: stars, text: text, at: 지금() };
+    b.unread = (b.unread || 0) + 1;
+    b.updated = 지금();
+    await s.db.setJSON('b/' + b.code, b);
+    await sendMail(
+      '[여행 피드백] ' + b.code + ' · ' + (b.surname || '') + ' 님 · ' + '★'.repeat(stars) + '☆'.repeat(5 - stars),
+      '예약 ' + b.code + ' (' + (b.surname || '') + ' 님 · ' + (b.product || '') + ' · ' + (b.start || '') + ')\n' +
+      '손님이 여행 피드백을 ' + (처음 ? '남겼습니다' : '고쳤습니다') + '.\n\n별점: ' + stars + ' / 5\n\n' + (text || '(한마디 없음)'),
+      b.email
+    );
+    return json(200, { ok: true, feedback: 손님용(b).feedback });
+  }
+
   if (action === 'file') {
     const id = String(q.id || body.id || '');
     const d = (b.docs || []).find(function (x) { return x.id === id; });
@@ -349,8 +429,12 @@ async function 관리자(event, body, q, s) {
       b.link = 링크열쇠();
       await s.db.set('link/' + b.link, b.code);
     }
+    /* 「종료」로 처음 바뀌면 감사 인사 + 피드백 부탁 (한 번만) */
+    let thanks = null;
+    const 끝단계 = 단계.length - 1;
+    if (b.status === 끝단계 && !b.thanksAt && (예전 ? 예전.status : -1) !== 끝단계) thanks = await 감사보내기(b);
     await s.db.setJSON('b/' + b.code, b);
-    return json(200, { ok: true, booking: b, url: 링크(b) });
+    return json(200, { ok: true, booking: b, url: 링크(b), thanks: thanks });
   }
 
   if (action === 'get') {
