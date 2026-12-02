@@ -912,6 +912,7 @@ var token=0, photos=[], pIdx=0;
 function closeCard(){ if(state.cur>-1&&M.ready){ M.mark(state.vis[state.cur],false); } $('hmCard').hidden=true; }
 function setPhoto(i){
   pIdx=i; var p=photos[i];
+  if(p && !p.url && p.ph){ try{ p.url=p.ph.getURI({maxWidth:720,maxHeight:400}); }catch(err){ p=null; } }
   $('hmImg').hidden=!p; $('hmPhEmpty').hidden=!!p;
   if(p){ $('hmImg').src=p.url; $('hmImg').alt=(($('hmName')||{}).textContent||'호텔')+' 사진'; $('hmAttr').innerHTML=p.attr; }
   else { $('hmImg').alt=''; $('hmAttr').innerHTML=''; }
@@ -938,27 +939,45 @@ function select(i,fromMap){
   $('hmPhEmpty').textContent=CITY[h.c];
   photos=[]; setPhoto(0);
   $('hmPos').textContent=state.vis.length+'개 중 '+(k+1)+'개';
-  if(M.kind==='google') loadPlace(h,++token);
+  ++token;
+  /* 비용 절약: 호텔을 고를 때마다 구글(유료)을 부르지 않고, 손님이 버튼을 눌렀을 때만 불러옵니다. */
+  if(M.kind==='google' && h.id){
+    if(PCACHE[h.id]) showPlace(h,PCACHE[h.id],token);
+    else $('hmInfo').insertAdjacentHTML('beforeend','<li class="hm-gload">⭐ <button type="button" class="hm-gbtn" data-i="'+h.i+'" style="border:1px solid #c8d3db;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit">구글 평점·사진·연락처 보기</button></li>');
+  }
   else $('hmInfo').insertAdjacentHTML('beforeend','<li>⭐ <a href="'+gUrl(h)+'" target="_blank" rel="noopener">구글 지도에서 사진·평점 보기</a></li>');
 }
+/* 같은 방문(페이지를 연 동안)에만 기억합니다. 서버나 브라우저 저장소에는 남기지 않습니다 (구글 약관). */
+var PCACHE = {};
+function gFail(h,t){ if(t===token) $('hmInfo').insertAdjacentHTML('beforeend','<li>⭐ <a href="'+gUrl(h)+'" target="_blank" rel="noopener">구글 지도에서 사진·평점 보기</a></li>'); }
+function showPlace(h,p,t){
+  if(t!==token) return;
+  if(p.rating){ $('hmMeta').innerHTML='<span>'+p.rating.toFixed(1)+' <span class="star">★</span> ('+(p.userRatingCount||0).toLocaleString()+')</span><span>·</span><span>'+h.g+'성급 호텔</span>'; }
+  var tel=p.internationalPhoneNumber||p.nationalPhoneNumber;
+  if(tel){ $('hmTel').hidden=false; $('hmTel').href='tel:'+tel.replace(/\s/g,''); $('hmInfo').insertAdjacentHTML('beforeend','<li>📞 '+esc(tel)+'</li>'); }
+  if(p.websiteURI){ $('hmWeb').hidden=false; $('hmWeb').href=p.websiteURI; $('hmInfo').insertAdjacentHTML('beforeend','<li>🌐 <a href="'+esc(p.websiteURI)+'" target="_blank" rel="noopener">'+esc(p.websiteURI.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a></li>'); }
+  if(p.googleMapsURI) $('hmG').href=p.googleMapsURI;
+  $('hmInfo').insertAdjacentHTML('beforeend','<li><small style="color:var(--muted)">평점·사진·연락처: <span translate="no">Google Maps</span></small></li>');
+  photos=(p.photos||[]).slice(0,5).map(function(ph){
+    var a=(ph.authorAttributions||[]).map(function(x){return '<a href="'+esc(x.uri)+'" target="_blank" rel="noopener">'+esc(x.displayName)+'</a>';}).join(', ');
+    return {ph:ph,url:null,attr:a?'사진: '+a:''};
+  });
+  setPhoto(0);
+}
 function loadPlace(h,t){
+  if(PCACHE[h.id]){ showPlace(h,PCACHE[h.id],t); return; }
   google.maps.importLibrary('places').then(function(lib){
     var p=new lib.Place({id:h.id,requestedLanguage:'ko'});
     return p.fetchFields({fields:['rating','userRatingCount','photos','nationalPhoneNumber','internationalPhoneNumber','websiteURI','googleMapsURI']}).then(function(){
-      if(t!==token) return;
-      if(p.rating){ $('hmMeta').innerHTML='<span>'+p.rating.toFixed(1)+' <span class="star">★</span> ('+(p.userRatingCount||0).toLocaleString()+')</span><span>·</span><span>'+h.g+'성급 호텔</span>'; }
-      var tel=p.internationalPhoneNumber||p.nationalPhoneNumber;
-      if(tel){ $('hmTel').hidden=false; $('hmTel').href='tel:'+tel.replace(/\s/g,''); $('hmInfo').insertAdjacentHTML('beforeend','<li>📞 '+esc(tel)+'</li>'); }
-      if(p.websiteURI){ $('hmWeb').hidden=false; $('hmWeb').href=p.websiteURI; $('hmInfo').insertAdjacentHTML('beforeend','<li>🌐 <a href="'+esc(p.websiteURI)+'" target="_blank" rel="noopener">'+esc(p.websiteURI.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a></li>'); }
-      if(p.googleMapsURI) $('hmG').href=p.googleMapsURI;
-      photos=(p.photos||[]).slice(0,5).map(function(ph){
-        var a=(ph.authorAttributions||[]).map(function(x){return '<a href="'+esc(x.uri)+'" target="_blank" rel="noopener">'+esc(x.displayName)+'</a>';}).join(', ');
-        return {url:ph.getURI({maxWidth:720,maxHeight:400}),attr:a?'사진: '+a:''};
-      });
-      setPhoto(0);
+      PCACHE[h.id]=p; showPlace(h,p,t);
     });
-  }).catch(function(){ if(t===token) $('hmInfo').insertAdjacentHTML('beforeend','<li>⭐ <a href="'+gUrl(h)+'" target="_blank" rel="noopener">구글 지도에서 사진·평점 보기</a></li>'); });
+  }).catch(function(){ gFail(h,t); });
 }
+$('hmInfo').addEventListener('click',function(e){
+  var b=e.target.closest('.hm-gbtn'); if(!b||!e.isTrusted) return;
+  var h=HOTELS[+b.dataset.i]; var li=b.closest('li'); if(li) li.remove();
+  if(h) loadPlace(h,token);
+});
 
 /* ---------- 이벤트 ---------- */
 $('hmCities').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; state.city=b.dataset.c; chips(); apply(true); });
