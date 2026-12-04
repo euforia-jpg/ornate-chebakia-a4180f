@@ -127,6 +127,12 @@ exports.handler = async (event) => {
   try {
     const list = await 상품읽기();
     let txt = 머리(list.length);
+    /* 여행 가이드 글 (2026-12-05) — data/guides.json */
+    try {
+      const gj = await (await fetch(SITE + '/data/guides.json?l=' + Date.now())).json();
+      const gs = (gj.guides || []).filter(g => g && g.slug && !g.off);
+      if (gs.length) txt += '\n## 여행 가이드 글\n' + gs.map(g => `- [${g.h1 || g.title}](${SITE}/guide/${g.slug}): ${g.desc || ''}`).join('\n') + '\n';
+    } catch (e) {}
     묶음순서.forEach(function (g) {
       const 고른것 = list.filter(p => 묶음(p) === g[0]);
       if (!고른것.length) return;
