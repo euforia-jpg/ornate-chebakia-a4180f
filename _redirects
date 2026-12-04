@@ -44,6 +44,10 @@
 /en/                                           /.netlify/functions/en  200!
 /en/*                                          /.netlify/functions/en?path=:splat  200!
 
+# 옛 쇼핑몰(워드프레스) 상품 주소 — 404 대신 여행상품 목록으로 (2026-12-05)
+/product/*                                     /tours.html  301!
+/comments/feed/                                /  301!
+
 # 여행 가이드 글 (2026-12-05) — data/guides.json 으로 함수가 만듭니다. 자세한 건 netlify/functions/guide-page.js
 /guide                                         /.netlify/functions/guide-page  200!
 /guide/                                        /.netlify/functions/guide-page  200!
