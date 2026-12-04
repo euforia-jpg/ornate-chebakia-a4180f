@@ -33,3 +33,6 @@ User-agent: wget
 Disallow: /
 
 Sitemap: https://toureplus.co.kr/sitemap.xml
+
+# Daum(카카오) 웹마스터도구 인증 — 다음 · 네이트 검색 등록 (2026-11-30)
+#DaumWebMasterTool:a980c04c576066c3ce6af159930298d278bb71b1d0dbc15294021c301ff861e0:gF204Is8/X13k/s8CuODvQ==
