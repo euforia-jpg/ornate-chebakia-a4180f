@@ -92,6 +92,13 @@ function 머리(개수) {
 - For AI agents: MCP server at ${SITE}/mcp (tools: search_tours, get_tour, ask_euforia, request_booking), REST API described at ${SITE}/openapi.json. Booking requests are not confirmed or charged; staff reply with a quote.
 - 손님이 직접 물어볼 수 있는 곳: 홈페이지 오른쪽 아래 "AI 음성 상담원"(전체 상품을 알고 있음, 말이나 글로 상담), 카카오톡 losnuevos, 이메일.
 
+## English pages
+- [English home: Spain local travel agency in Madrid](${SITE}/en/)
+- [Private driver in Spain & Portugal](${SITE}/en/private-driver-spain): day trips from Madrid (Toledo, Segovia) and city-to-city transfers with sightseeing stops
+- [AI travel agent](${SITE}/en/ai-travel-agent): ask our AI in English, or connect ChatGPT / Claude via MCP
+- [Group tours & travel trade](${SITE}/en/group-tours): groups, companies, travel agencies
+- English tour pages: ${SITE}/en/tours/madrid-toledo-day · ${SITE}/en/tours/car-madrid-toledo-segovia-day · ${SITE}/en/tours/car-madrid-segovia-avila-salamanca · ${SITE}/en/tours/car-madrid-zaragoza-barcelona · ${SITE}/en/tours/car-barcelona-zaragoza-madrid · ${SITE}/en/tours/car-barcelona-montserrat-zaragoza-madrid · ${SITE}/en/tours/car-madrid-merida-lisbon · ${SITE}/en/tours/car-lisbon-obidos-nazare-fatima-porto · ${SITE}/en/tours/car-lisbon-benagil-sevilla · ${SITE}/en/tours/car-sevilla-ronda-mijas-malaga
+
 ## 예약 · 정책
 - [예약문의](${SITE}/contact.html): 상품 · 날짜 · 인원 · 연락처를 남기면 담당자가 견적을 보냅니다
 - [취소 · 환불 규정](${SITE}/cancel.html): 해외여행 특별약관 기준, 영업일 기준으로 계산
