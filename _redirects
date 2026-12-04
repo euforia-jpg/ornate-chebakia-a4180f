@@ -44,6 +44,11 @@
 /en/                                           /.netlify/functions/en  200!
 /en/*                                          /.netlify/functions/en?path=:splat  200!
 
+# 여행 가이드 글 (2026-12-05) — data/guides.json 으로 함수가 만듭니다. 자세한 건 netlify/functions/guide-page.js
+/guide                                         /.netlify/functions/guide-page  200!
+/guide/                                        /.netlify/functions/guide-page  200!
+/guide/:slug                                   /.netlify/functions/guide-page?slug=:slug  200!
+
 # AI 에이전트 창구 (2026-11-30) — MCP 서버와 API. 자세한 건 netlify/functions/agent.js 맨 위 설명
 /mcp                                           /.netlify/functions/agent?route=mcp  200!
 /api/tours                                     /.netlify/functions/agent?route=tours  200!
