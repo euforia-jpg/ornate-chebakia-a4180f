@@ -329,7 +329,7 @@ function page(o) {
     '<style>' + CSS + '</style>\n' +
     (o.ld || []).map(jsonld).join('\n') + '\n</head>\n<body>\n' +
     '<header class="top"><a class="logo" href="/en/"><img src="/logo-euforia.png" alt="Euforia Tour logo"><span><b>Euforia Tour</b><small>Madrid · Spain local travel agency</small></span></a>' +
-    '<nav class="main" aria-label="Main">' + nav + '</nav></header>\n<main>\n' + o.body + '\n</main>\n' + FOOTER + '\n' + SCRIPT + '\n</body>\n</html>';
+    '<nav class="main" aria-label="Main">' + nav + '</nav></header>\n<main>\n' + o.body + '\n</main>\n' + FOOTER + '\n' + SCRIPT + NA + '\n</body>\n</html>';
 }
 
 const FOOTER = `<footer>
@@ -340,6 +340,9 @@ const FOOTER = `<footer>
 </div>
 <div class="legal">EUFORIA DAS NUVENS, S.L. · NIF B44605574 · Travel agency registered in the Community of Madrid, CICMA 4443 · Seoul office: Suite 811, 8F Seogyo Jeil Bldg., 64 Yanghwa-ro, Mapo-gu, Seoul, Korea · CEO Yihyun Kim · © 2026 Euforia Tour</div>
 </footer>`;
+
+/* 네이버 애널리틱스 (2026-12-04) */
+const NA = '<script src="https://wcs.pstatic.net/wcslog.js"></script><script>if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "8e07cb01fa9c38";if(window.wcs){wcs_do();}</script>';
 
 /* 문의 보내기 · 복사 · AI 질문 — 모든 영문 쪽 공통 */
 const SCRIPT = `<script>
