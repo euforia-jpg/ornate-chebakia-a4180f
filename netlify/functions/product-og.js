@@ -45,6 +45,9 @@
 
 'use strict';
 
+/* 영문 상품 쪽이 있는 상품 (en.js 의 EN 표와 같은 목록) */
+const 영문상품 = ['madrid-toledo-day','car-madrid-toledo-segovia-day','car-madrid-segovia-avila-salamanca','car-madrid-zaragoza-barcelona','car-barcelona-zaragoza-madrid','car-barcelona-montserrat-zaragoza-madrid','car-madrid-merida-lisbon','car-lisbon-obidos-nazare-fatima-porto','car-lisbon-benagil-sevilla','car-sevilla-ronda-mijas-malaga'];
+
 const 도메인 = 'https://toureplus.co.kr';
 const 기본사진 = 도메인 + '/og-image.png';
 
@@ -387,6 +390,14 @@ exports.handler = async function (event) {
             '<meta name="description" content="' + 안전(설명짧) + '">');
   글 = 갈기(글, /<link\s+rel="canonical"[^>]*>/i,
             '<link rel="canonical" href="' + 안전(주소) + '">');
+
+  /* 영문 쪽이 있는 상품은 서로 짝을 지어 줍니다 (2026-12-04 · netlify/functions/en.js) */
+  if (영문상품.indexOf(아이디) !== -1) {
+    글 = 글.replace('</head>',
+      '<link rel="alternate" hreflang="ko" href="' + 안전(주소) + '">' +
+      '<link rel="alternate" hreflang="en" href="' + 도메인 + '/en/tours/' + 안전(아이디) + '">' +
+      '<link rel="alternate" hreflang="x-default" href="' + 안전(주소) + '"></head>');
+  }
   글 = 갈기(글, /<meta\s+property="og:title"[^>]*>/i,
             '<meta property="og:title" content="' + 안전(제목) + '">');
   글 = 갈기(글, /<meta\s+property="og:description"[^>]*>/i,
