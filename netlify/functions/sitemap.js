@@ -177,6 +177,16 @@ exports.handler = async function (event) {
     줄들.push(줄(기준 + '/p/' + encodeURIComponent(id), 날, 0.8, 'weekly'));
   });
 
+  /* 여행 가이드 글 (2026-12-05) — data/guides.json */
+  try {
+    const gr = await fetch(기준 + '/data/guides.json?sm=' + Date.now());
+    const gj = await gr.json();
+    줄들.push(줄(기준 + '/guide/', 날, 0.6, 'weekly'));
+    (gj.guides || []).forEach(function (g) {
+      if (g && g.slug && !g.off && /^[a-z0-9-]{3,80}$/.test(g.slug)) 줄들.push(줄(기준 + '/guide/' + g.slug, g.updated || g.date || 날, 0.7, 'monthly'));
+    });
+  } catch (e) { console.error('[sitemap] guides.json 읽기 실패:', e && e.message); }
+
   영문상품.forEach(function (id) {
     줄들.push(줄(기준 + '/en/tours/' + id, 날, 0.7, 'monthly'));
   });
