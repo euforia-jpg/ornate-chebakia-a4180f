@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>라리가 경기 일정·티켓 예매 — 레알 마드리드·바르사 | 유포리아투어</title>
-  	<meta name="description" content="라리가 경기 일정과 티켓 예매. 레알 마드리드, FC 바르셀로나, 아틀레티코 경기 날짜·좌석을 보고 한국어로 예매를 맡기세요.">
+<title>라리가 경기 일정 2026/27·티켓 예매 — 레알 마드리드·바르셀로나·아틀레티코 | 유포리아투어</title>
+  	<meta name="description" content="2026/27 라리가 경기 일정을 한국 시각과 함께 확인하세요. 레알 마드리드·FC 바르셀로나·아틀레티코 경기 날짜와 좌석·가격을 보고 한국어로 티켓 예매를 맡기실 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- 한글 글꼴 Pretendard — 윈도우에서 한글이 뭉개지지 않게 (2026-10) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -718,6 +718,19 @@
   @media (max-width:620px){ .euf-footer .ef-inner{ grid-template-columns:1fr; padding:26px 18px 24px; border-radius:18px; }
     .euf-footer .ef-bottom{ flex-direction:column; align-items:flex-start; }
     footer.euf-footer{ padding:6px 16px 28px; } }
+  /* 다가오는 라리가 주요 경기 (서버가 채우는 목록, 2026-12) */
+  .mp-box{ padding: 0 clamp(20px,4vw,56px) 18px; }
+  .mp-in{ background:#fff; border:1.5px solid var(--line); border-radius:22px; padding:22px clamp(16px,3vw,30px); box-shadow:0 14px 36px -26px rgba(36,48,58,.35); }
+  .mp-in h2{ font-family:'Kanit','Pretendard Variable',Pretendard; font-weight:800; font-size:20px; color:var(--navy); margin:0 0 4px; }
+  .mp-sub{ margin:0 0 12px; color:var(--muted); font-size:13px; font-weight:600; }
+  .mp-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px; }
+  .mp-list li{ border:1.5px solid var(--line); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; font-size:12.5px; color:var(--muted); font-weight:600; }
+  .mp-list li b{ color:var(--navy); font-size:14.5px; font-weight:800; margin-top:2px; }
+  .mp-list time{ color:var(--navy); font-weight:800; }
+  .mp-l{ display:inline-block; min-width:30px; font-size:10.5px; font-weight:800; color:#fff; background:var(--violet); border-radius:6px; padding:1px 6px; margin-right:4px; text-align:center; }
+  .mp-kst .mp-l{ background:var(--teal); }
+  .mp-more{ display:inline-block; margin-top:12px; font-weight:800; font-size:13.5px; color:var(--violet); text-decoration:none; }
+  .mp-more::after{ content:' →'; }
 </style>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#24303A">
@@ -728,16 +741,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Euforia Tour 유포리아투어">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="라리가 경기 일정·티켓 예매 — 레알 마드리드·바르사 | 유포리아투어">
-<meta property="og:description" content="라리가 경기 일정과 티켓 예매. 레알 마드리드, FC 바르셀로나, 아틀레티코 경기 날짜·좌석을 보고 한국어로 예매를 맡기세요.">
+<meta property="og:title" content="라리가 경기 일정 2026/27·티켓 예매 — 레알 마드리드·바르셀로나·아틀레티코 | 유포리아투어">
+<meta property="og:description" content="2026/27 라리가 경기 일정을 한국 시각과 함께 확인하세요. 레알 마드리드·FC 바르셀로나·아틀레티코 경기 날짜와 좌석·가격을 보고 한국어로 티켓 예매를 맡기실 수 있습니다.">
 <meta property="og:url" content="https://toureplus.co.kr/matchday.html">
 <meta property="og:image" content="https://toureplus.co.kr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="유포리아투어 — 스페인·포르투갈·모로코 전문 여행사">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="라리가 경기 일정·티켓 예매 — 레알 마드리드·바르사 | 유포리아투어">
-<meta name="twitter:description" content="라리가 경기 일정과 티켓 예매. 레알 마드리드, FC 바르셀로나, 아틀레티코 경기 날짜·좌석을 보고 한국어로 예매를 맡기세요.">
+<meta name="twitter:title" content="라리가 경기 일정 2026/27·티켓 예매 — 레알 마드리드·바르셀로나·아틀레티코 | 유포리아투어">
+<meta name="twitter:description" content="2026/27 라리가 경기 일정을 한국 시각과 함께 확인하세요. 레알 마드리드·FC 바르셀로나·아틀레티코 경기 날짜와 좌석·가격을 보고 한국어로 티켓 예매를 맡기실 수 있습니다.">
 <meta name="twitter:image" content="https://toureplus.co.kr/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -788,6 +801,9 @@
       <div class="stat"><div class="num">3</div><div class="lbl">지원 언어</div></div>
     </div>
   </div>
+
+  <!-- 다가오는 라리가 주요 경기 — 서버(netlify/edge-functions/matchday-prefill.js)가 이 자리에 글자로 채웁니다 (검색엔진용, 2026-12) -->
+  <!--MATCH-PREFILL-->
 
   <div class="section">
     <div class="section-inner">
@@ -2695,6 +2711,7 @@ render();
 (function(){
   try{
     if(typeof UPCOMING === 'undefined' || !UPCOMING.length) return;
+    if(document.getElementById('mp-ld')) return;   /* 서버가 이미 넣었으면 또 만들지 않습니다 (2026-12) */
     /* 스페인 시각의 UTC 차이(+01:00 겨울 / +02:00 여름) */
     function 차이(날){
       try{
