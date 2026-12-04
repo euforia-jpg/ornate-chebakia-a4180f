@@ -342,7 +342,7 @@ const FOOTER = `<footer>
 </footer>`;
 
 /* 네이버 애널리틱스 (2026-12-04) */
-const NA = '<script src="https://wcs.pstatic.net/wcslog.js"></script><script>if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "8e07cb01fa9c38";if(window.wcs){wcs_do();}</script>';
+const NA = '<script src="https://wcs.pstatic.net/wcslog.js"></script><script>if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "8e07cb01fa9c38";if(window.wcs && /(^|\\.)toureplus\\.co\\.kr$/.test(location.hostname)){wcs_do();}</script>';
 
 /* 문의 보내기 · 복사 · AI 질문 — 모든 영문 쪽 공통 */
 const SCRIPT = `<script>
