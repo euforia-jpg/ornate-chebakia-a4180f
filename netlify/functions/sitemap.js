@@ -59,7 +59,15 @@ const 일반 = [
   ['privacy.html', 0.3, 'yearly'],
   ['deposit.html', 0.4, 'yearly'],
   ['cancel.html', 0.3, 'yearly'],
+  /* 영문 쪽 (2026-12-04) — netlify/functions/en.js */
+  ['en/', 0.8, 'weekly'],
+  ['en/private-driver-spain', 0.8, 'monthly'],
+  ['en/ai-travel-agent', 0.6, 'monthly'],
+  ['en/group-tours', 0.6, 'monthly'],
 ];
+
+/* 영문 상품 쪽 — en.js 의 EN 표와 같은 목록입니다 (상품을 더 열면 여기에도 더해 주세요) */
+const 영문상품 = ['madrid-toledo-day','car-madrid-toledo-segovia-day','car-madrid-segovia-avila-salamanca','car-madrid-zaragoza-barcelona','car-barcelona-zaragoza-madrid','car-barcelona-montserrat-zaragoza-madrid','car-madrid-merida-lisbon','car-lisbon-obidos-nazare-fatima-porto','car-lisbon-benagil-sevilla','car-sevilla-ronda-mijas-malaga'];
 
 /* 스페인 현지 날짜 (홈페이지 발행 시각과 같은 기준) */
 function 오늘() {
@@ -167,6 +175,10 @@ exports.handler = async function (event) {
        /product.html?id=… 를 알려 주면 38개 상품이 전부 같은 머리말로
        보여서, 구글이 한 쪽으로 묶어 버립니다. */
     줄들.push(줄(기준 + '/p/' + encodeURIComponent(id), 날, 0.8, 'weekly'));
+  });
+
+  영문상품.forEach(function (id) {
+    줄들.push(줄(기준 + '/en/tours/' + id, 날, 0.7, 'monthly'));
   });
 
   const xml =
