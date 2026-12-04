@@ -35,6 +35,15 @@
 /llms-full.txt                                 /.netlify/functions/llms?full=1  200!
 /products.json                                 /.netlify/functions/catalog  200!
 
+# ─────────────────────────────────────────────────────────────
+# 영문 쪽 (2026-12-04) — 영어로 검색하는 손님용 작은 영문 사이트
+#   함수 하나(netlify/functions/en.js)가 쪽 4개 + 상품 10개를 만듭니다.
+#   요금 · 사진은 products.js 에서 읽어 저절로 따라옵니다.
+# ─────────────────────────────────────────────────────────────
+/en                                            /.netlify/functions/en  200!
+/en/                                           /.netlify/functions/en  200!
+/en/*                                          /.netlify/functions/en?path=:splat  200!
+
 # AI 에이전트 창구 (2026-11-30) — MCP 서버와 API. 자세한 건 netlify/functions/agent.js 맨 위 설명
 /mcp                                           /.netlify/functions/agent?route=mcp  200!
 /api/tours                                     /.netlify/functions/agent?route=tours  200!
