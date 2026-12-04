@@ -102,7 +102,8 @@ function 머리(개수) {
 - [이용약관 · 법적 고지](${SITE}/terms.html) · [개인정보처리방침](${SITE}/privacy.html)
 
 ## 여행 정보 · 예약 서비스
-- [AI로 예약하기](${SITE}/ai.html): 홈페이지 AI 음성 상담원, 내 AI 비서(피클 · ChatGPT · Claude)로 예약 요청하는 방법, MCP 연결 주소
+- [AI 여행사 · AI로 예약하기](${SITE}/ai.html): AI 음성 상담원, AI 여행 플래너, 내 AI 비서(피클 · ChatGPT · Claude)로 예약 요청하는 방법, 챗GPT 여행 계획 프롬프트, MCP 연결 주소
+- [AI 여행 플래너 · AI 여행 일정 짜기](${SITE}/plan.html) · [AI 오디오 가이드](${SITE}/audio-guide.html)
 - [전체 여행상품](${SITE}/tours.html)
 - [라리가 경기 일정 · 티켓 예매](${SITE}/matchday.html): 레알 마드리드 · 바르셀로나 · 아틀레티코 등, 여권 정보 필요
 - [공연 일정](${SITE}/concert.html): 플라멩코 · 오페라 · 뮤지컬 · 오케스트라
