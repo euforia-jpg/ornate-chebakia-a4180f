@@ -256,7 +256,7 @@ h3{font-size:17px;margin:0 0 6px}
 .tour .r{font-size:12px;font-weight:800;color:var(--violet);letter-spacing:.3px}
 .tour .t{font-weight:800;font-size:15.5px;line-height:1.35}
 .tour .p{margin-top:auto;font-weight:800;color:var(--teal);font-size:14px}
-.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .feat div{background:var(--wash);border-radius:16px;padding:18px}
 .feat p{margin:0;color:var(--muted);font-size:14px}
 ol.steps{margin:0;padding-left:20px}ol.steps li{margin-bottom:8px}
