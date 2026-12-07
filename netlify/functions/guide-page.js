@@ -112,6 +112,8 @@ function 몸바꾸기(html, hero, article) {
   return html;
 }
 
+function 별빼기(s) { return String(s == null ? '' : s).replace(/\*\*/g, ''); }
+
 function 다른글(list, 지금) {
   const 기존 = [
     ['guide-madrid-daytrip.html', '마드리드 근교 당일치기', '톨레도 · 세고비아 · 아빌라를 당일로 다녀오는 방법'],
@@ -120,7 +122,7 @@ function 다른글(list, 지금) {
     ['guide-laliga.html', '라리가 직관 방법', '티켓 · 경기 시간 · 경기장 가는 법']
   ];
   const 새글 = list.filter(function (g) { return g.slug !== 지금; }).slice(-6).reverse()
-    .map(function (g) { return ['/guide/' + g.slug, g.h1 || g.title, g.desc]; });
+    .map(function (g) { return ['/guide/' + g.slug, 별빼기(g.h1 || g.title), g.desc]; });
   return 새글.concat(기존).slice(0, 6).map(function (x) {
     return '<a href="' + esc(x[0]) + '"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></a>';
   }).join('');
@@ -161,7 +163,7 @@ function 본문(g, list, 상품) {
 
 function ld(g, url, img) {
   const graph = [
-    { '@type': 'Article', headline: g.h1 || g.title, description: g.desc, inLanguage: 'ko', url: url,
+    { '@type': 'Article', headline: 별빼기(g.h1 || g.title), description: g.desc, inLanguage: 'ko', url: url,
       image: img || SITE + '/og-image.png', datePublished: g.date, dateModified: g.updated || g.date,
       keywords: (g.keywords || []).join(', '),
       author: { '@type': 'Organization', name: '유포리아투어 Euforia Tour', url: SITE + '/' },
@@ -169,7 +171,7 @@ function ld(g, url, img) {
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: '유포리아투어', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: '여행 가이드', item: SITE + '/guide/' },
-      { '@type': 'ListItem', position: 3, name: g.h1 || g.title, item: url }] }
+      { '@type': 'ListItem', position: 3, name: 별빼기(g.h1 || g.title), item: url }] }
   ];
   if (g.faq && g.faq.length) graph.push({ '@type': 'FAQPage', mainEntity: g.faq.map(function (f) {
     return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\*\*/g, '') } }; }) });
@@ -178,7 +180,7 @@ function ld(g, url, img) {
 
 function 목록쪽(list) {
   const items = list.slice().reverse().map(function (g) {
-    return '<a href="/guide/' + esc(g.slug) + '"><b>' + esc(g.h1 || g.title) + '</b><span>' + esc(g.desc) + '</span></a>';
+    return '<a href="/guide/' + esc(g.slug) + '"><b>' + esc(별빼기(g.h1 || g.title)) + '</b><span>' + esc(g.desc) + '</span></a>';
   }).join('');
   return '<h2>새로 올라온 여행 가이드</h2><div class="gd-list">' + (items || '<span>곧 새 글이 올라옵니다.</span>') + '</div>' +
     '<div class="gd-more"><h3>기본 여행 안내</h3><div class="gd-list">' + 다른글([], '') + '</div></div>';
@@ -205,7 +207,7 @@ exports.handler = async function (event) {
     const o = { title: '스페인 여행 가이드 모음 | 유포리아투어', desc: '마드리드 현지 여행사 유포리아투어가 정리한 스페인 · 포르투갈 여행 가이드. 도시별 일정, 당일치기, 이동 방법.',
       url: url, h1: '스페인 여행 가이드',
       ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '스페인 여행 가이드', inLanguage: 'ko', url: url,
-        hasPart: list.map(function (g) { return { '@type': 'Article', headline: g.h1 || g.title, url: SITE + '/guide/' + g.slug }; }) } };
+        hasPart: list.map(function (g) { return { '@type': 'Article', headline: 별빼기(g.h1 || g.title), url: SITE + '/guide/' + g.slug }; }) } };
     html = 머리바꾸기(html, o);
     html = 몸바꾸기(html, '<div class="page-hero gd-hero">\n    <div class="eyebrow">여행 가이드</div>\n    <h1>스페인 · 포르투갈 <span class="hl">여행 가이드</span></h1>\n    <p>마드리드 현지에서 직접 다니며 손님들께 가장 많이 받는 질문을 글로 정리했습니다.</p>\n  </div>', 목록쪽(list));
     return { statusCode: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }, body: html };
