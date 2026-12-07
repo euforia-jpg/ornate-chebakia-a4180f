@@ -212,7 +212,13 @@ exports.handler = async function (event) {
   }
 
   const g = list.find(function (x) { return x.slug === slug; });
-  if (!g) return { statusCode: 301, headers: { Location: SITE + '/guide/' }, body: '' };
+  /* 없는 글 주소는 404 (2026-12-07) — 목록으로 이어 주되 검색엔진에는 「없는 쪽」이라고 알립니다 */
+  if (!g) {
+    let 없음 = 머리바꾸기(html, { title: '찾는 가이드 글이 없어요 | 유포리아투어', desc: '주소가 바뀌었거나 내려간 글입니다. 여행 가이드 목록에서 다른 글을 찾아보세요.', url: SITE + '/guide/', h1: '찾는 가이드 글이 없어요', ld: { '@context': 'https://schema.org', '@type': 'WebPage', name: '찾는 가이드 글이 없어요' } });
+    없음 = 없음.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+    없음 = 몸바꾸기(없음, '<div class="page-hero gd-hero">\n    <div class="eyebrow">여행 가이드</div>\n    <h1>찾는 가이드 글이 없어요</h1>\n    <p>주소가 바뀌었거나 내려간 글입니다. 아래 목록에서 다른 글을 찾아보세요.</p>\n  </div>', 목록쪽(list));
+    return { statusCode: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' }, body: 없음 };
+  }
 
   const 상품 = await 상품들();
   const url = SITE + '/guide/' + g.slug;
