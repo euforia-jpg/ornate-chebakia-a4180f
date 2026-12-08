@@ -304,6 +304,114 @@ function mailConfig() {
   };
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   답장 초안 만들기 (2026-12-08 추가)
+   -----------------------------------------------------------
+   통합앱이 새 문의마다 action:'draft' 로 부릅니다.
+   문의 내용 + 홈페이지 상품 정보로 Gemini 가 답장 본문을 쓰고,
+   통합앱이 그 글을 Gmail 임시보관함에 넣습니다. 보내기는 사람이 합니다.
+   손님 전화·메일 주소는 AI 에게 보내지 않습니다.
+   ═══════════════════════════════════════════════════════════ */
+const DRAFT_MODEL = 'gemini-3.5-flash';
+const DRAFT_SITE = 'https://toureplus.co.kr';
+
+function 줄(x, n) { return String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, n || 400); }
+
+async function 초안상품() {
+  const src = await (await fetch(DRAFT_SITE + '/products.js?draft=' + Date.now())).text();
+  const 시작 = src.indexOf('const PRODUCTS = ') + 'const PRODUCTS = '.length;
+  const 끝 = src.indexOf('\n];', 시작) + 2;
+  return JSON.parse(src.slice(시작, 끝));
+}
+
+function 상품글(p, 자세히) {
+  const d = p.detail || {};
+  const 줄들 = [
+    '■ ' + 줄(p.title, 200) + ' (링크 ' + DRAFT_SITE + '/p/' + p.id + ')',
+    '구분:' + 줄(p.region, 60) + ' | 기간:' + 줄(p.days, 60) + ' | 요금:' + 줄(p.price, 160) +
+      (p.minPeople ? ' | 인원:' + p.minPeople + '~' + (p.maxPeople || '') + '명' : ''),
+  ];
+  if (자세히) {
+    if (p.summary) 줄들.push('요약:' + 줄(p.summary, 400));
+    if (d.lead) 줄들.push('소개:' + 줄(d.lead, 400));
+    if ((d.highlights || []).length) 줄들.push('일정·포인트:' + d.highlights.slice(0, 12).map(function (h) { return 줄(h, 140); }).join(' / '));
+    if ((d.includes || []).length) 줄들.push('포함:' + d.includes.map(function (h) { return 줄(h, 90); }).join(', '));
+    if ((d.excludes || []).length) 줄들.push('불포함:' + d.excludes.map(function (h) { return 줄(h, 90); }).join(', '));
+  }
+  return 줄들.join('\n');
+}
+
+async function 초안만들기(v) {
+  const c = v.내용 || {};
+  const 목록 = await 초안상품();
+  const 관심 = 줄(c.관심상품 || c.경기 || '', 200);
+  const 맞는 = 목록.filter(function (p) { return 관심 && (관심.indexOf(줄(p.title, 200)) !== -1 || 줄(p.title, 200).indexOf(관심) !== -1); }).slice(0, 2);
+  const 나머지 = 목록.filter(function (p) { return 맞는.indexOf(p) === -1; }).slice(0, 90);
+  const 가림 = function (t) {
+    return String(t || '')
+      .replace(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+/g, '[메일]')
+      .replace(/\+?\d[\d\s\-().]{7,}\d/g, function (m) { return m.replace(/\D/g, '').length >= 9 ? '[전화]' : m; });
+  };
+  const 문의 = [
+    '종류: ' + (v.kind === 'matchday' ? '라리가 경기 예약' : '예약문의'),
+    '손님 이름: ' + 줄(c.이름, 40),
+    '관심 상품: ' + 관심,
+    '희망일: ' + 줄(c.희망일 || c.일시, 60),
+    '인원: ' + 줄(c.인원, 60),
+    c.구역 ? '구역: ' + 줄(c.구역, 60) : '',
+    c.총금액 ? '총금액(손님 화면 표시): ' + 줄(c.총금액, 60) : '',
+    '메시지: ' + 줄(가림(c.메시지), 2500),
+  ].filter(Boolean).join('\n');
+
+  const 시스템 = [
+    '당신은 스페인 마드리드의 현지 여행사 유포리아투어(EUFORIA DAS NUVENS S.L., CICMA 4443) 예약 담당자입니다.',
+    '홈페이지로 들어온 손님 문의에 보낼 답장 메일 본문을 씁니다. 사람이 읽고 고친 뒤 보냅니다.',
+    '',
+    '[쓰는 법]',
+    '- 손님이 한국어로 썼으면 한국어 합니다체, 다른 언어면 그 언어로 씁니다.',
+    '- 첫 줄: "<이름> 님, 안녕하세요." (이름이 없으면 "안녕하세요.") 다음 줄: "스페인 현지 여행사 유포리아투어입니다."',
+    '- 순서: 문의 감사 1줄 → 문의 내용 확인(상품·날짜·인원) → 손님 질문에 대한 답 → 상품 핵심(기간·요금·포함/불포함 중 필요한 것만) → 정확한 견적에 필요한 정보 질문(빠진 것만, 번호 목록 3~5개) → 진행 방법 1~2줄 → 마무리 1줄.',
+    '- 진행 방법: 일정·견적 확정 → 인보이스 발행 → 예약금 30% → 출발 2주 전 잔금 70%.',
+    '- 짧고 실무적으로. 900자 안팎, 길어도 1400자 이내. 이모지·과장·최상급 표현 금지. AI 라는 말 금지. 서명은 쓰지 않습니다(따로 붙입니다). 마지막 "감사합니다"도 쓰지 않습니다.',
+    '',
+    '[지켜야 할 것]',
+    '- 요금·일정·포함 내역은 아래 상품 정보에 있는 것만 씁니다. 없는 가격·할인·호텔 이름·가능 여부를 지어내지 않습니다.',
+    '- 요금은 홈페이지 기준 금액이라고 밝히고, 인원·날짜에 따라 달라질 수 있다고 덧붙입니다.',
+    '- 예약 가능 여부, 확정, 차량·가이드 배정은 약속하지 않습니다("확인 후 안내드리겠습니다").',
+    '- 맞는 상품이 없으면 비슷한 상품 1~2개를 링크와 함께 제안하거나, 맞춤 일정으로 견적을 드린다고 씁니다.',
+    '- 여행 문의가 아니면(제휴·광고·영업 등) 짧고 정중하게 답하고 note 에 그렇게 적습니다.',
+    '- 출발일이 이미 지났으면 새 날짜를 묻습니다.',
+    '',
+    '[출력] JSON: {"body": 메일 본문, "note": 보내기 전에 직원이 확인할 점(한국어 한두 줄, 없으면 빈칸)}',
+  ].join('\n');
+
+  const 자료 = '[손님 문의]\n' + 문의 +
+    '\n\n[손님이 고른 상품 정보]\n' + (맞는.length ? 맞는.map(function (p) { return 상품글(p, true); }).join('\n\n') : '(정확히 맞는 상품 없음)') +
+    '\n\n[그 밖의 상품 — 제목·요금·링크]\n' + 나머지.map(function (p) { return 상품글(p, false); }).join('\n');
+
+  const 형식 = { type: 'OBJECT', properties: { body: { type: 'STRING' }, note: { type: 'STRING' } }, required: ['body'] };
+  const 생각들 = [{ thinkingLevel: 'low' }, { thinkingBudget: 0 }, null];
+  let res, data;
+  for (let i = 0; i < 생각들.length; i++) {
+    const gc = { temperature: 0.3, maxOutputTokens: 4096, responseMimeType: 'application/json', responseSchema: 형식 };
+    if (생각들[i]) gc.thinkingConfig = 생각들[i];
+    res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + DRAFT_MODEL + ':generateContent?key=' + process.env.GEMINI_API_KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: 시스템 }] }, contents: [{ role: 'user', parts: [{ text: 자료 }] }], generationConfig: gc }),
+    });
+    data = await res.json();
+    if (res.ok || !/think/i.test(String(data.error && data.error.message))) break;
+  }
+  if (!res.ok) throw new Error('Gemini 오류: ' + ((data.error && data.error.message) || res.status));
+  const txt = ((((data.candidates || [])[0] || {}).content || {}).parts || []).map(function (p) { return p.text || ''; }).join('').trim();
+  let out;
+  try { out = JSON.parse(txt.replace(/^```json\s*/i, '').replace(/```\s*$/, '')); } catch (e) { throw new Error('초안 형식이 깨졌습니다'); }
+  const 본문 = String(out.body || '').trim();
+  if (본문.length < 40) throw new Error('초안이 너무 짧습니다');
+  return { body: 본문.slice(0, 6000), note: 줄(out.note, 300), 상품: 맞는.map(function (p) { return p.id; }) };
+}
+
 exports.handler = async function (event) {
   event = event || {};
 
@@ -380,6 +488,22 @@ exports.handler = async function (event) {
     try {
       await store.setJSON(META + key, { 상태: 상태, 메모: 메모, 고친때: new Date().toISOString() });
       return json(200, { ok: true, 상태: 상태 });
+    } catch (e) {
+      return json(200, { ok: false, error: (e && e.message) || String(e) });
+    }
+  }
+
+  /* ---------- 답장 초안 만들기 (통합앱 자동 초안) ---------- */
+  if (action === 'draft') {
+    const key = String(body.key || '');
+    if (!KEY_RE.test(key) || !/^(inquiry|matchday)\//.test(key)) return json(400, { error: '초안을 만들 수 없는 문의입니다' });
+    if (!process.env.GEMINI_API_KEY) return json(200, { ok: false, error: 'GEMINI_API_KEY 가 없습니다' });
+    let v = null;
+    try { v = await store.get(key, { type: 'json' }); } catch (e) { v = null; }
+    if (!v) return json(404, { error: '문의를 찾을 수 없습니다' });
+    try {
+      const d = await 초안만들기(v);
+      return json(200, Object.assign({ ok: true }, d));
     } catch (e) {
       return json(200, { ok: false, error: (e && e.message) || String(e) });
     }
