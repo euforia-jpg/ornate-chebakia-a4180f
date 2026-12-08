@@ -55,6 +55,9 @@
   .tabs button{ all:unset; cursor:pointer; padding:12px 18px; font-size:13px; font-weight:800; color:rgba(255,255,255,.62);
     border-bottom:3px solid transparent; white-space:nowrap; }
   .tabs button.on{ color:#fff; border-bottom-color:var(--teal); }
+    .tabs a.tab-link{ all:unset; cursor:pointer; padding:12px 18px; font-size:13px; font-weight:800; color:rgba(255,255,255,.62);
+    border-bottom:3px solid transparent; white-space:nowrap; }
+    .tabs a.tab-link:hover{ color:#fff; }
 
   .wrap{ padding:clamp(16px,3vw,28px); max-width:1240px; margin:0 auto; }
   .panel{ display:none; }
@@ -753,7 +756,7 @@
     <button type="button" data-tab="threads">쓰레드 광고</button>
     <button type="button" data-tab="pages">페이지 갱신</button>
     <button type="button" data-tab="inbox">문의함<span class="tab-badge" id="ibBadge" hidden>0</span></button>
-    <button type="button" data-tab="bookings">예약 관리<span class="tab-badge" id="bkBadge" hidden>0</span></button>
+    <a class="tab-link" href="https://script.google.com/a/macros/euforiatour.com/s/AKfycbyLga5fMxedO8cYZnEgS08lbSH5FJYlAQKxafHCReXoleZi2wqBXvc9E2zBBxcuC92p9Q/exec" target="_blank" rel="noopener" title="예약 관리는 통합앱 「🌐 웹 예약」에서 합니다 (같은 예약)">예약 관리 ↗<span class="tab-badge" id="bkBadge" hidden>0</span></a>
     <button type="button" data-tab="stats">방문 통계</button>
     <button type="button" data-tab="deploy">배포 · 이력</button>
   </div>
