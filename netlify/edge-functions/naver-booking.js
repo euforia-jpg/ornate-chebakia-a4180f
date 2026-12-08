@@ -93,10 +93,14 @@ export default async (request, context) => {
     if (원래.status !== 200 || !종류.includes('text/html')) return 원래;
     html = await 원래.text();
     const 그대로 = () => new Response(html, { status: 원래.status, headers: 원래.headers });
-    if (html.includes('id="' + 표시 + '"') || !html.includes('</body>')) return 그대로();
+    if (!html.includes('</body>')) return 그대로();
+    /* 상품 쪽(/p/…)은 단추가 이미 박힌 채로 저장돼 오기도 해서, 둘을 따로 확인합니다 */
+    const 넣을것 = (html.includes('id="' + 표시 + '"') ? '' : 조각) +
+      (네이버예약열림 || html.includes('id="nb-soon"') ? '' : 준비중조각);
+    if (!넣을것) return 그대로();
 
     const i = html.lastIndexOf('</body>');
-    const 새것 = html.slice(0, i) + 조각 + (네이버예약열림 ? '' : 준비중조각) + html.slice(i);
+    const 새것 = html.slice(0, i) + 넣을것 + html.slice(i);
     const 머리 = new Headers(원래.headers);
     머리.delete('content-length');
     return new Response(새것, { status: 200, headers: 머리 });
