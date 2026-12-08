@@ -210,6 +210,8 @@ button.price-chip:hover{ background:var(--wash-violet); border-color:#E0E5E8; bo
   /* 한두 곳만 올리셨을 때 타일이 한쪽에 몰려 보이지 않도록 */
   .eu-also-b[data-n="1"]{ grid-template-columns:1fr; }
   .eu-also-b[data-n="2"]{ grid-template-columns:1fr 1fr; }
+  /* 네이버 예약까지 네 곳이면 두 줄 두 칸으로 (2026-12-08) */
+  .eu-also-b[data-n="4"]{ grid-template-columns:1fr 1fr; }
   .eu-also-b a{ display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:10px; background:#fff; border:1.5px solid var(--line); border-radius:12px;
     padding:15px 8px; min-height:96px; text-decoration:none; transition:.15s; }
@@ -1143,8 +1145,50 @@ var EU_제휴 = [
     틀:'https://tmembership.tourvis.com/touract/preview/{코드}' }
 ];
 
-function euAlso(값){
-  if(!값) return '';
+/* ---------- 네이버 예약 (스마트플레이스) — 2026-12-08 ----------
+   네이버 예약에 같은 상품을 올려 두었습니다. 아래 표에 있는 상품만
+   제휴 예약처 단추 줄 맨 앞에 「네이버 예약」 단추가 붙습니다.
+   「제휴코드」와 상관없이 따로 붙고, 제휴코드가 없는 상품에도 나옵니다.
+   상품을 늘리시면 '사이트 상품id': '네이버 상품번호' 한 줄만 더 적으세요.
+   네이버 상품번호는 파트너센터 상품 주소 …/biz-items/(이 숫자)/detail 입니다. */
+var EU_네이버 = {
+  키:'naver', 이름:'네이버 예약', 그림:'/logo-naver-booking.svg',
+  틀:'https://m.booking.naver.com/booking/5/bizes/1799939/items/{코드}',
+  상품: {
+    'madrid-toledo-day': '8310551',
+    'car-madrid-toledo-segovia-day': '8310555',
+    'docent-museum': '8310559',
+    'matchday': '8310562',
+    'car-madrid-puertolapice-granada': '8310577',
+    'car-granada-cordoba-madrid': '8310578',
+    'car-sevilla-cordoba-madrid': '8310579',
+    'car-madrid-toledo-sevilla': '8310581',
+    'car-granada-frigiliana-nerja-ronda-sevilla': '8310582',
+    'car-sevilla-ronda-mijas-malaga': '8310585',
+    'car-madrid-segovia-avila-salamanca': '8310590',
+    'car-lisbon-evora-sevilla': '8310597',
+    'car-madrid-zaragoza-barcelona': '8310601',
+    'car-lisbon-obidos-nazare-fatima-porto': '8310605',
+    'car-madrid-burgos-bilbao': '8310621',
+    'car-madrid-merida-lisbon': '8310628',
+    'car-madrid-salamanca-porto': '8310629',
+    'car-lisbon-benagil-sevilla': '8310634',
+    'car-madrid-consuegra-sevilla': '8310636',
+    'car-valencia-cuenca-madrid': '8310639',
+    'car-porto-braga-santiago': '8310645',
+    'car-barcelona-tarragona-peniscola-valencia': '8310646',
+    'car-barcelona-montserrat-zaragoza-madrid': '8310655',
+    'car-malaga-antequera-granada': '8310660'
+  }
+};
+function 네이버줄(id){
+  var n = id && EU_네이버.상품[id];
+  return n ? { 곳:EU_네이버, 주소: EU_네이버.틀.replace('{코드}', encodeURIComponent(n)) } : null;
+}
+
+function euAlso(값, 상품id){
+  var 네 = 네이버줄(상품id);
+  if(!값 && !네) return '';
 
   /* 따옴표가 섞여 들어와도 주소 칸이 깨지지 않게 막아 둡니다 */
   var 막기 = function(s){
@@ -1155,7 +1199,8 @@ function euAlso(값){
   var 들 = [];
   if(typeof 값 === 'string'){
     var 코드 = 값.trim();
-    if(!코드) return '';
+    if(!코드 && !네) return '';
+    if(코드)
     EU_제휴.forEach(function(x){
       들.push({ 곳:x, 주소: x.틀.replace('{코드}', encodeURIComponent(코드)) });
     });
@@ -1170,6 +1215,7 @@ function euAlso(값){
         ? v : x.틀.replace('{코드}', encodeURIComponent(v)) });
     });
   }
+  if(네) 들.unshift(네);
   if(!들.length) return '';
 
   return '<div class="eu-also">' +
@@ -1356,7 +1402,7 @@ function euCruiseFareWatch(){
 
 function euFare(product){
   var f = product['요금'];
-  var 제휴 = euAlso(product['제휴코드']);
+  var 제휴 = euAlso(product['제휴코드'], product.id);
   if(product['크루즈'] && product['크루즈']['출항']) return euCruiseFare(product, 제휴);
 
   /* '요금' 을 아직 안 적었거나 값이 비어 있으면,
