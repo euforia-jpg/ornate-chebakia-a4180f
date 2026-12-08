@@ -25,7 +25,7 @@ const 조각 = String.raw`
 #${표시} .nb-n{width:36px;height:36px;border-radius:50%;background:#fff;color:#03C75A;display:flex;
   align-items:center;justify-content:center;font:900 18px/1 Arial,sans-serif}
 #${표시} .nb-sub{display:block;font-weight:500;font-size:11px;opacity:.9;margin-top:3px}
-@media (max-width:480px){#${표시}{left:12px;bottom:14px;height:44px;font-size:13px}#${표시} .nb-sub{display:none}}
+@media (max-width:480px){#${표시}{left:12px;bottom:76px;height:44px;font-size:13px}#${표시} .nb-sub{display:none}}
 @media print{#${표시}{display:none}}
 </style>
 <a id="${표시}" href="${예약주소}" target="_blank" rel="noopener" aria-label="네이버 예약으로 예약 신청하기">
