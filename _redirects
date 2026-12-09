@@ -44,6 +44,16 @@
 /en/                                           /.netlify/functions/en  200!
 /en/*                                          /.netlify/functions/en?path=:splat  200!
 
+# 옛 상품 주소 중 지금 같은 상품이 있는 것은 그 상품으로 바로 보냅니다 (2026-12-10 · 서치콘솔 404 정리)
+/product/도슨트-프리도-레이나소피아-미술관   /p/docent-museum  301!
+/product/%EB%8F%84%EC%8A%A8%ED%8A%B8-%ED%94%84%EB%A6%AC%EB%8F%84-%EB%A0%88%EC%9D%B4%EB%82%98%EC%86%8C%ED%94%BC%EC%95%84-%EB%AF%B8%EC%88%A0%EA%B4%80   /p/docent-museum  301!
+/product/일일차량-가이드-마드리드-톨레도-마드리드   /p/madrid-toledo-day  301!
+/product/%EC%9D%BC%EC%9D%BC%EC%B0%A8%EB%9F%89-%EA%B0%80%EC%9D%B4%EB%93%9C-%EB%A7%88%EB%93%9C%EB%A6%AC%EB%93%9C-%ED%86%A8%EB%A0%88%EB%8F%84-%EB%A7%88%EB%93%9C%EB%A6%AC%EB%93%9C   /p/madrid-toledo-day  301!
+/product/차량-기사-세비야-꼬르도바-마드리드   /p/car-sevilla-cordoba-madrid  301!
+/product/%EC%B0%A8%EB%9F%89-%EA%B8%B0%EC%82%AC-%EC%84%B8%EB%B9%84%EC%95%BC-%EA%BC%AC%EB%A5%B4%EB%8F%84%EB%B0%94-%EB%A7%88%EB%93%9C%EB%A6%AC%EB%93%9C   /p/car-sevilla-cordoba-madrid  301!
+/product/차량-기사-마드리드-사라고사-바르셀로나복사   /p/car-madrid-zaragoza-barcelona  301!
+/product/%EC%B0%A8%EB%9F%89-%EA%B8%B0%EC%82%AC-%EB%A7%88%EB%93%9C%EB%A6%AC%EB%93%9C-%EC%82%AC%EB%9D%BC%EA%B3%A0%EC%82%AC-%EB%B0%94%EB%A5%B4%EC%85%80%EB%A1%9C%EB%82%98%EB%B3%B5%EC%82%AC   /p/car-madrid-zaragoza-barcelona  301!
+
 # 옛 쇼핑몰(워드프레스) 상품 주소 — 404 대신 여행상품 목록으로 (2026-12-05)
 /product/*                                     /tours.html  301!
 /comments/feed/                                /  301!
