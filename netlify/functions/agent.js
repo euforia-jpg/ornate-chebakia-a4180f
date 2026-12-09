@@ -218,7 +218,7 @@ const 도구들 = [
   {
     name: 'search_tours',
     title: '유포리아투어 상품 찾기',
-    description: 'Search Euforia Tour products (Spain/Portugal/Morocco: private car & driver day tours and transfers, multi-day packages, cruises, museum docent, Camino, La Liga, golf). Query may be Korean or English (e.g. "Toledo day tour", "리스본 포르투"). Prices are reference per-person EUR, not final quotes.',
+    description: '[유포리아투어 스페인 여행] Search Euforia Tour (유포리아투어) products (Spain/Portugal/Morocco: private car & driver day tours and transfers, multi-day packages, cruises, museum docent, Camino, La Liga, golf). Query may be Korean or English (e.g. "Toledo day tour", "리스본 포르투"). Prices are reference per-person EUR, not final quotes.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -228,19 +228,19 @@ const 도구들 = [
         limit: { type: 'integer', minimum: 1, maximum: 20, default: 8 }
       }
     },
-    annotations: { readOnlyHint: true, openWorldHint: false }
+    annotations: { title: '유포리아투어 상품 찾기', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: 'get_tour',
     title: '상품 상세 보기',
-    description: 'Get full details of one Euforia Tour product by id (itinerary highlights, inclusions, exclusions, group size, reference price, URL).',
+    description: '[유포리아투어 스페인 여행] Get full details of one Euforia Tour (유포리아투어) product by id (itinerary highlights, inclusions, exclusions, group size, reference price, URL).',
     inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'search_tours 결과의 id' } }, required: ['id'] },
-    annotations: { readOnlyHint: true, openWorldHint: false }
+    annotations: { title: '유포리아투어 상품 상세 보기', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: 'ask_euforia',
     title: '유포리아 AI 상담원에게 묻기',
-    description: 'Ask Euforia Tour\'s own AI travel consultant (knows every product, booking rules, cancellation policy). Pass the same conversationId to continue a conversation. Answers in the language of the question.',
+    description: '[유포리아투어 스페인 여행] Ask Euforia Tour\'s (유포리아투어) own AI travel consultant (knows every product, booking rules, cancellation policy). Pass the same conversationId to continue a conversation. Answers in the language of the question.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -250,12 +250,12 @@ const 도구들 = [
       },
       required: ['question']
     },
-    annotations: { readOnlyHint: true, openWorldHint: false }
+    annotations: { title: '유포리아투어 AI 상담원에게 묻기', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
   },
   {
     name: 'request_booking',
     title: '예약 요청 넣기',
-    description: 'Send a booking REQUEST to Euforia Tour staff on behalf of the traveller. This does NOT confirm or charge anything: staff reply with a quote/invoice within 1-2 business days; booking is confirmed after a 30% deposit. Only call this after the traveller agreed to share their name and contact.',
+    description: '[유포리아투어 스페인 여행] Send a booking REQUEST to Euforia Tour (유포리아투어) staff on behalf of the traveller. This does NOT confirm or charge anything: staff reply with a quote/invoice within 1-2 business days; booking is confirmed after a 30% deposit. Only call this after the traveller agreed to share their name and contact.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -271,7 +271,7 @@ const 도구들 = [
       },
       required: ['travelDate', 'people', 'customerName']
     },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true }
+    annotations: { title: '유포리아투어 예약 요청 넣기', readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true }
   }
 ];
 
