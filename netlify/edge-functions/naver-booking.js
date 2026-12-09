@@ -20,6 +20,11 @@ const 예약주소 = 'https://m.booking.naver.com/booking/5/bizes/1799939';
 const 네이버예약열림 = false;
 const 표시 = 'naver-booking-fab';
 
+/* 떠 있는 단추 문구 — 열림 여부에 따라 자동으로 바뀝니다 (2026-12-09) */
+const 단추글 = 네이버예약열림 ? '네이버 예약' : '네이버 예약 준비중';
+const 단추작은글 = 네이버예약열림 ? '스마트플레이스에서 예약 신청' : '곧 오픈 · 지금은 문의로 예약';
+const 단추설명 = 네이버예약열림 ? '네이버 예약으로 예약 신청하기' : '네이버 예약 준비중';
+
 const 조각 = String.raw`
 <!-- 네이버 예약 바로가기 — netlify/edge-functions/naver-booking.js 가 넣습니다 -->
 <style id="${표시}-css">
@@ -34,9 +39,9 @@ const 조각 = String.raw`
 @media (max-width:480px){#${표시}{left:12px;bottom:76px;height:44px;font-size:13px}#${표시} .nb-sub{display:none}}
 @media print{#${표시}{display:none}}
 </style>
-<a id="${표시}" href="${예약주소}" target="_blank" rel="noopener" aria-label="네이버 예약으로 예약 신청하기">
+<a id="${표시}" href="${예약주소}" target="_blank" rel="noopener" aria-label="${단추설명}">
   <span class="nb-n">N</span>
-  <span>네이버 예약<span class="nb-sub">스마트플레이스에서 예약 신청</span></span>
+  <span>${단추글}<span class="nb-sub">${단추작은글}</span></span>
 </a>
 `;
 
