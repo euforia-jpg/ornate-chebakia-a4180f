@@ -2302,7 +2302,8 @@ const PRODUCTS = [
     "downloadUrl": "",
     "카드사진": "/card-windmills.jpg",
     "isNew": false,
-    "제휴코드": "PRD3020737939"
+    "제휴코드": "PRD3020737939",
+    "GYG": "1356002"
   },
   {
     "id": "car-madrid-toledo-sevilla",

@@ -175,6 +175,13 @@
     background:rgba(255,255,255,.96); border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,.2); pointer-events:none; }
   .pc-line img{ height:22px; width:auto; max-width:96px; display:block; object-fit:contain; }
   .pc-line b{ font-size:11.5px; font-weight:800; letter-spacing:.08em; color:#1f2d3d; }
+  /* GetYourGuide 에 공개된 상품 표시 — products.js 의 "GYG" 칸(상품 번호)이 있으면 뜹니다 (2026-12) */
+  .pc-gyg{ position:absolute; left:15px; top:48px; z-index:4; display:inline-flex; align-items:center; gap:5px;
+    height:26px; padding:0 10px; background:rgba(255,255,255,.96); border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2); pointer-events:none;
+    font-size:11px; font-weight:800; color:#1f2d3d; white-space:nowrap; }
+  .pc-gyg::before{ content:""; width:9px; height:5px; margin-top:-3px; border-left:2.5px solid #C2410C;
+    border-bottom:2.5px solid #C2410C; transform:rotate(-45deg); }
   .pc-nw{ font-size:10px; font-weight:800; color:#fff; background:var(--teal);
     border-radius:7px; padding:5px 9px; white-space:nowrap; }
   /* 사진이 아직 없는 카드는 아래가 휑해 보입니다.
@@ -1128,6 +1135,10 @@ function 선사배지(p){
   var o = 선사정보(p);
   return o ? '<span class="pc-line" title="운항 선사 · ' + o['이름'] + '">' + 선사표지(o) + '</span>' : '';
 }
+function GYG배지(p){
+  /* GetYourGuide 에 공개(Bookable)된 상품만 — products.js 에 "GYG": "상품 번호" 를 적으면 뜹니다 */
+  return (p && p['GYG']) ? '<span class="pc-gyg" title="GetYourGuide 에서도 예약할 수 있는 상품">GetYourGuide 판매 중</span>' : '';
+}
 function 제휴배지(p){
   var v = p && p['제휴코드'];
   var 네 = 네이버줄(p && p.id);
@@ -1190,7 +1201,7 @@ const featured = shuffled(FEATURED_IDS.map(id => PRODUCTS.find(p => p.id === id)
 document.getElementById('tourGrid').innerHTML = featured.map(p => `
   <a class="tour-card pc ${p.topClass}${p['카드사진'] ? ' has-shot' : ''}" href="${productLink(p)}">
     <div class="pc-bg"${카드사진(p)}></div>
-    <div class="pc-sc"></div>${선사배지(p)}
+    <div class="pc-sc"></div>${선사배지(p)}${GYG배지(p)}
     <div class="pc-top">
       <span class="pc-rg">${p.region}</span>
       <span>${p.isNew ? '<span class="pc-nw">NEW</span> ' : ''}<span class="pc-dy">${p.days}</span></span>
