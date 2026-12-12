@@ -10,6 +10,7 @@
 const PRODUCTS = [
   {
     "id": "madrid-toledo-day",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -90,6 +91,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-madrid-toledo-segovia-day",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -868,6 +870,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-madrid-puertolapice-granada",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -955,6 +958,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-granada-cordoba-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -1042,6 +1046,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-bilbao-burgos-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -1130,6 +1135,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-madrid-burgos-bilbao",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -1213,6 +1219,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-lisbon-merida-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "portugal",
@@ -1302,6 +1309,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-madrid-merida-lisbon",
+    "GYG": "준비",
     "cats": [
       "spain",
       "portugal",
@@ -1391,6 +1399,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-madrid-zaragoza-barcelona",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -1479,6 +1488,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-barcelona-zaragoza-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -1566,6 +1576,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-porto-salamanca-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "portugal",
@@ -1655,6 +1666,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-madrid-salamanca-porto",
+    "GYG": "준비",
     "cats": [
       "spain",
       "portugal",
@@ -1744,6 +1756,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-lisbon-benagil-sevilla",
+    "GYG": "준비",
     "cats": [
       "spain",
       "portugal",
@@ -1833,6 +1846,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-sevilla-benagil-lisbon",
+    "GYG": "준비",
     "cats": [
       "spain",
       "portugal",
@@ -1922,6 +1936,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-granada-frigiliana-nerja-ronda-sevilla",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -2026,6 +2041,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-sevilla-ronda-nerja-granada",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -2131,6 +2147,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-sevilla-cordoba-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -2303,10 +2320,11 @@ const PRODUCTS = [
     "카드사진": "/card-windmills.jpg",
     "isNew": false,
     "제휴코드": "PRD3020737939",
-    "GYG": "1356002"
+    "GYG": "https://www.getyourguide.com/seville-l48/madrid-to-sevilla-one-day-trip-t1356002/"
   },
   {
     "id": "car-madrid-toledo-sevilla",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -2395,6 +2413,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-madrid-segovia-avila-salamanca",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -2491,6 +2510,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-sevilla-ronda-mijas-malaga",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -2587,6 +2607,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-valencia-cuenca-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -2675,6 +2696,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-lisbon-obidos-nazare-fatima-porto",
+    "GYG": "준비",
     "cats": [
       "portugal",
       "transfer"
@@ -2779,6 +2801,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-porto-braga-santiago",
+    "GYG": "준비",
     "cats": [
       "spain",
       "portugal",
@@ -2869,6 +2892,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-barcelona-tarragona-peniscola-valencia",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -2965,6 +2989,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-barcelona-montserrat-zaragoza-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -3061,6 +3086,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-barcelona-zaragoza-pamplona-sansebastian",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -3157,6 +3183,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-granada-ubeda-baeza-madrid",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -3253,6 +3280,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-malaga-antequera-granada",
+    "GYG": "준비",
     "cats": [
       "spain",
       "transfer"
@@ -3349,6 +3377,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-lisbon-evora-sevilla",
+    "GYG": "준비",
     "cats": [
       "spain",
       "portugal",
