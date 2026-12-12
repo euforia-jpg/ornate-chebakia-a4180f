@@ -105,7 +105,48 @@ async function 상담기록(event, 자료) {
   row.갱신 = 지금;
 
   await store.setJSON(key, row);
+
+  /* 손님이 연락처를 처음 남기면 담당자에게 카카오톡·메일로 한 번 알립니다.
+     (알림은 예약문의 접수 함수 send-inquiry 를 그대로 써서, 카카오 토큰 갱신·메일 설정을 한곳에서 관리합니다.
+      그 함수가 문의함에 「예약문의」 한 건도 남기므로, 알림이 어디까지 갔는지 문의함에서 바로 보입니다.) */
+  if ((c.연락처 || c.이메일) && !row.알림) {
+    const 결과 = await 담당자알림(row);
+    if (결과) {
+      row.알림 = 지금;
+      try { await store.setJSON(key, row); } catch (e) {}
+    }
+  }
   return key;
+}
+
+async function 담당자알림(row) {
+  const c = row.내용 || {};
+  const 잠깐 = new AbortController();
+  const 시계 = setTimeout(function () { 잠깐.abort(); }, 5000);
+  try {
+    const res = await fetch(SITE + '/.netlify/functions/send-inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: 잠깐.signal,
+      body: JSON.stringify({
+        name: c.이름 || '',
+        phone: c.연락처 || '',
+        email: c.이메일 || '',
+        interest: 'AI 상담' + (c.관심상품 ? ' · ' + c.관심상품 : ''),
+        people: c.인원 || '',
+        date: c.희망일 || '',
+        message: '홈페이지 AI 상담 중 손님이 남긴 연락처입니다. 첫 질문: ' + (row.첫질문 || '-') +
+          ' (대화 전체는 관리자 > 문의함 > AI 상담에 있습니다)'
+      })
+    });
+    const data = await res.json().catch(function () { return {}; });
+    return !!(data && data.ok);
+  } catch (e) {
+    console.error('AI 상담 알림 실패', String((e && e.message) || e).slice(0, 200));
+    return false;
+  } finally {
+    clearTimeout(시계);
+  }
 }
 
 function 글(x, n) {
@@ -170,12 +211,48 @@ const 회사정보 = `당신은 유포리아투어(Euforia Tour)의 AI 상담원
 
 [연락처]
 - 이메일 euforia@euforiatour.com , 카카오톡 ID losnuevos , 스페인 +34 611 209 095
-- 상담 시간 월~금 09:00~18:00 (스페인 현지 시각, 한국 시각 16:00~01:00)`;
+- 상담 시간 월~금 09:00~18:00 (스페인 현지 시각). 한국 시각으로는 스페인 겨울 시간(10월 마지막 일요일~3월 마지막 일요일) 17:00~02:00, 스페인 서머타임 기간(3월 마지막 일요일~10월 마지막 일요일) 16:00~01:00`;
+
+/* ---------- 지금 진행 중인 행사 ----------
+   홈페이지 팝업으로 알리는 행사를 상담원도 알고 안내하도록 여기에 적어 둡니다.
+   새 행사를 열면 이 목록에 한 줄 덧붙이고, 끝 날짜(그날 0시, 마드리드 시각)가 지나면 저절로 빠집니다. */
+const 행사목록 = [
+  {
+    이름: '1월 차량 & 기사 이용 고객 올리브유 선물',
+    끝: '2027-02-01',
+    내용: '2027년 1월 1일~31일에 차량 & 기사 상품을 이용하는 손님께 예약 1건당 스페인 현지 프리미엄 유기농 엑스트라 버진 올리브유 250ml 1개를 여행 중 현지에서 전해 드려요. 준비 수량이 다 떨어지면 행사가 일찍 끝날 수 있어요. 홈페이지 첫 화면 안내 팝업에 나와 있어요.'
+  }
+];
+
+function 마드리드날짜() {
+  try {
+    return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  } catch (e) { return new Date().toISOString().slice(0, 10); }
+}
+
+/* 스페인이 지금 서머타임인지 보고, 한국 시각 상담 시간을 맞게 알려 줍니다 (겨울 17:00~02:00, 여름 16:00~01:00) */
+function 지금상담시간() {
+  let 여름 = false;
+  try {
+    const 이름 = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', timeZoneName: 'short' })
+      .formatToParts(new Date()).find(function (x) { return x.type === 'timeZoneName'; });
+    여름 = !!(이름 && /CEST|GMT\+2/.test(이름.value));
+  } catch (e) {}
+  return 여름 ? '지금은 스페인 서머타임 기간이라 한국 시각 16:00~01:00' : '지금은 스페인 겨울 시간이라 한국 시각 17:00~02:00';
+}
+
+function 오늘안내() {
+  const 오늘 = 마드리드날짜();
+  const 행사 = 행사목록.filter(function (h) { return !h.끝 || 오늘 < h.끝; });
+  return `\n\n[오늘] ${오늘} (스페인 마드리드 기준). 상담 시간을 물으면 "${지금상담시간()}"로 안내해요.` +
+    `\n\n[진행 중인 행사]\n` + (행사.length ? 행사.map(function (h) { return '- ' + h.이름 + ': ' + h.내용; }).join('\n') : '- 지금 진행 중인 행사는 없어요.');
+}
 
 const 규칙 = `[상담 규칙]
 - 아래 [전체 상품 목록]이 유포리아투어가 파는 모든 상품이에요. 상품 질문은 반드시 이 목록에 근거해서 답해요.
 - 요금은 목록에 적힌 기준 요금 그대로만 말하고, 인원·날짜·시즌에 따라 달라질 수 있다고 덧붙여요. "가격 문의" 상품은 지어내지 말고 예약문의로 안내해요.
 - 목록에 없는 상품·요금·일정·위약금 비율은 절대 지어내지 말아요.
+- 행사·선물·할인을 물으면 [진행 중인 행사]에 있는 것만 안내해요. 손님이 말한 행사가 거기에 없더라도 "없다"고 단정하지 말고, "제가 확인할 수 있는 행사는 이것이고, 그 밖의 혜택은 담당자가 확인해 드릴게요"라고 안내해요. 목록에 없는 할인은 약속하지 말아요.
 - 손님 인원이 상품의 최소 인원이나 요금 기준 인원(예: 4인 이상 출발 기준)보다 적으면, 가능하다고 단정하거나 기준 요금으로 총액을 계산하지 말고, "기준 인원보다 적으면 1인 요금이 달라져서 담당자가 따로 견적을 드려요"라고 안내해요.
 - 이어지는 질문에서 "그거", "it"처럼 가리키면 바로 앞에서 이야기한 상품으로 알아듣고 다시 묻지 말아요. 모르면 예약문의나 카카오톡(losnuevos)으로 안내해요.
 - 손님 조건(도시, 날짜, 인원, 부모님·아이 동반, 관심사)을 물어보고 맞는 상품을 1~3개 골라 추천해요. 한 번에 질문은 하나만 해요.
@@ -238,7 +315,7 @@ exports.handler = async (event) => {
     if (m && 상품.ids.has(m[1])) 지금페이지 = `\n[지금 손님이 보고 있는 상품] id:${m[1]} — "이 상품"이라고 하면 이걸 말하는 거예요.`;
     else if (page) 지금페이지 = `\n[지금 손님이 보고 있는 페이지] ${글(page, 200)}`;
 
-    const 시스템 = `${회사정보}\n\n${규칙}${지금페이지}\n\n[전체 상품 목록 — 총 ${상품.count || 0}개]\n${상품.text || '(상품 목록을 불러오지 못했어요. 상품 질문은 예약문의로 안내해요.)'}`;
+    const 시스템 = `${회사정보}${오늘안내()}\n\n${규칙}${지금페이지}\n\n[전체 상품 목록 — 총 ${상품.count || 0}개]\n${상품.text || '(상품 목록을 불러오지 못했어요. 상품 질문은 예약문의로 안내해요.)'}`;
 
     const contents = (Array.isArray(history) ? history : []).slice(-16)
       .filter(h => h && h.text)
