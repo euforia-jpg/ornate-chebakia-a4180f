@@ -117,11 +117,11 @@
   .chips button.on{ background:#222; border-color:#222; color:#fff; }
   .chips button:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
   .search{ flex:1 1 220px; min-width:0; height:36px; border:1px solid #aaa; border-radius:3px; padding:0 10px; font:inherit; font-size:14px; background:#fff; }
-  .phead,.prow{ display:grid; grid-template-columns:84px minmax(0,1fr) 110px 110px 150px; gap:16px; align-items:center; }
+  .phead,.prow{ display:grid; grid-template-columns:84px minmax(0,1fr) 96px 80px 96px 138px; gap:14px; align-items:center; }
   .phead{ border-top:1px solid #222; border-bottom:1px solid var(--line); background:var(--soft); padding:8px 10px; font-size:13px; color:var(--sub); }
   .phead span:nth-child(n+3){ text-align:right; }
   .phead span:last-child{ text-align:left; }
-  .prow{ all:unset; cursor:pointer; box-sizing:border-box; display:grid; grid-template-columns:84px minmax(0,1fr) 110px 110px 150px; gap:16px; align-items:center;
+  .prow{ all:unset; cursor:pointer; box-sizing:border-box; display:grid; grid-template-columns:84px minmax(0,1fr) 96px 80px 96px 138px; gap:14px; align-items:center;
          width:100%; padding:10px; border-bottom:1px solid var(--line); }
   .prow:hover{ background:#fafafa; }
   .prow:hover h3{ text-decoration:underline; }
@@ -132,7 +132,8 @@
   .money{ text-align:right; }
   .money small{ display:none; font-size:12px; color:var(--sub); }
   .money b{ font-size:16px; font-weight:700; white-space:nowrap; }
-  .money.com b{ color:var(--red); }
+  .money.com b{ color:var(--red); font-weight:600; }
+  .money.net b{ color:var(--blue); }
   .money em{ font-style:normal; font-size:13.5px; color:var(--sub); }
   .prow .go{ font-size:13px; }
   .empty{ text-align:center; color:var(--sub); padding:36px 10px; }
@@ -162,12 +163,13 @@
   .two{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   .side{ align-self:start; position:sticky; top:12px; border:1px solid #bbb; padding:16px; }
   .side h4{ font-size:14.5px; margin-bottom:8px; }
-  .fare{ display:grid; grid-template-columns:1fr 1fr; margin-bottom:16px; border:1px solid var(--line); background:var(--soft); }
-  .fare div{ padding:9px 12px; }
+  .fare{ display:grid; grid-template-columns:1fr 1fr 1fr; margin-bottom:16px; border:1px solid var(--line); background:var(--soft); }
+  .fare div{ padding:9px 10px; }
   .fare div + div{ border-left:1px solid var(--line); }
   .fare small{ display:block; font-size:12.5px; color:var(--sub); }
-  .fare b{ font-size:19px; font-weight:700; }
+  .fare b{ font-size:17px; font-weight:700; }
   .fare .c b{ color:var(--red); }
+  .fare .n b{ color:var(--blue); }
   .cal-nav{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
   .cal-nav button{ all:unset; cursor:pointer; width:30px; height:28px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); font-size:15px; }
   .cal-nav button:hover{ background:var(--soft); }
@@ -251,6 +253,16 @@
           background:#FEE500; color:#191600; box-shadow:0 2px 8px rgba(0,0,0,.25); }
   .fab a:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
 
+  /* ---------- 로그인 (정식 페이지) ---------- */
+  .login{ display:none; max-width:380px; margin:70px auto; padding:0 20px; }
+  .login h1{ font-size:22px; }
+  .login p{ margin:6px 0 22px; color:var(--sub); font-size:14.5px; }
+  .login .btn{ width:100%; margin-top:4px; }
+  body.locked .login{ display:block; }
+  body.locked .tabs, body.locked main, body.locked .fab, body.locked .by span{ display:none; }
+  body.real .testbar, body.real [data-go="agree"], body.real .only-test{ display:none; }
+  body:not(.real) .only-real{ display:none; }
+
   /* ---------- 프로모션 알림 ---------- */
   .pop{ position:fixed; inset:0; z-index:70; background:rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; padding:16px; }
   .pop.on{ display:flex; }
@@ -275,7 +287,7 @@
     .side{ position:static; }
     .phead{ display:none; }
     .plist{ border-top:1px solid #222; }
-    .prow{ grid-template-columns:72px minmax(0,1fr) minmax(0,1fr); gap:6px 12px; }
+    .prow{ grid-template-columns:72px repeat(3,minmax(0,1fr)); gap:6px 10px; }
     .prow .ph{ width:72px; height:54px; grid-row:1 / span 2; }
     .prow .t{ grid-column:2 / -1; }
     .prow .money{ text-align:left; }
@@ -332,7 +344,7 @@
       <div class="ag-logo" id="agLogo"></div>
       <div>
         <div class="ag-name" id="agName"></div>
-        <div class="ag-sub">거래처 코드 <code id="agCode">TEST-0000</code> (테스트용)</div>
+        <div class="ag-sub">거래처 코드 <code id="agCode">TEST-0000</code> <span id="agCodeNote">(테스트용)</span></div>
       </div>
     </div>
     <div class="by"><span>서울 사무실 <a href="tel:07077058989">070-7705-8989</a><br>카카오톡 losnuevos</span><img src="/logo-euforia.png" alt="유포리아투어"></div>
@@ -354,6 +366,17 @@
   </div>
 </nav>
 
+<section class="login" id="login">
+  <h1>거래처 로그인</h1>
+  <p>거래처 코드 <b id="lgCode"></b> 의 비밀번호를 넣어 주십시오. 비밀번호를 잊으셨으면 유포리아로 연락 주시면 새로 정해 드립니다.</p>
+  <form id="lgForm">
+    <label class="fld"><span>비밀번호</span><input id="lgPw" type="password" autocomplete="current-password" maxlength="60" required></label>
+    <button type="submit" class="btn warm" id="lgBtn">로그인</button>
+    <div class="msg" id="lgMsg" role="alert"></div>
+  </form>
+  <p style="margin-top:26px">서울 사무실 070-7705-8989 · 카카오톡 losnuevos</p>
+</section>
+
 <main>
 
   <!-- ======================= 사용설명 ======================= -->
@@ -366,6 +389,7 @@
         <div class="row">
           <button type="button" class="btn" data-go="products">상품목록 보기</button>
           <button type="button" class="btn line" data-go="agree">계약 동의하기</button>
+          <button type="button" class="btn line only-real" data-go="board">모객 현황 보기</button>
         </div>
       </div>
       <img src="/card-sevilla-plaza.jpg" alt="세비야 스페인 광장">
@@ -374,15 +398,15 @@
     <div class="card">
       <h2>이용 방법</h2>
       <table class="how">
-        <tr><td>1</td><th>상품 확인</th><td>「상품목록」에서 상품을 누르면 일정과 홈페이지 요금, 1인당 커미션 금액이 나옵니다.</td></tr>
-        <tr><td>2</td><th>일정표 보내기</th><td>상품 화면의 「일정표 PDF」를 누르면 귀사 로고 · 주소 · 연락처가 들어간 일정표가 만들어집니다. 로고는 「내 정보」에서 올립니다.</td></tr>
+        <tr><td>1</td><th>상품 확인</th><td>「상품목록」에서 상품을 누르면 일정과 홈페이지 요금, 커미션, 입금가(홈페이지 요금에서 커미션을 뺀 금액)가 나옵니다.</td></tr>
+        <tr><td>2</td><th>일정표 보내기</th><td>상품 화면에서 손님께 받을 판매가를 넣고 「일정표 PDF」를 누르면 귀사 로고 · 주소 · 연락처와 판매가만 들어간 일정표가 만들어집니다. 커미션과 입금가는 손님용 일정표에 나오지 않습니다.</td></tr>
         <tr><td>3</td><th>모객 확인</th><td>달력과 「모객 현황」에서 날짜마다 몇 명이 모였는지, 출발이 확정됐는지 볼 수 있습니다.</td></tr>
         <tr><td>4</td><th>견적 · 예약 요청</th><td>날짜와 인원을 넣어 견적을 저장해 두고, 손님이 결정하면 「예약 요청」을 누릅니다. 유포리아에서 확인한 뒤 확정해 드립니다.</td></tr>
         <tr><td>5</td><th>여행티켓 전달</th><td>확정된 예약은 「손님 여행티켓」에 올라옵니다. 귀사 이름으로 인쇄하거나 PDF로 저장해 손님께 드리면 됩니다.</td></tr>
       </table>
     </div>
 
-    <div class="card">
+    <div class="card only-test">
       <h2>정식 거래처 등록 순서</h2>
       <table class="how">
         <tr><td>1</td><th>테스트 페이지 확인</th><td>지금 보시는 화면입니다. 눌러 보셔도 실제로 접수되는 것은 없습니다.</td></tr>
@@ -398,13 +422,13 @@
   <section class="view" id="v-products">
     <div class="head">
       <h1>상품목록</h1>
-      <p>유포리아 홈페이지와 같은 상품, 같은 요금입니다. 커미션은 1인 기준 금액입니다.</p>
+      <p>유포리아 홈페이지와 같은 상품, 같은 요금입니다. 금액은 모두 1인 기준이며, 입금가는 홈페이지 요금에서 커미션을 뺀 금액으로 유포리아에 보내실 금액입니다.</p>
     </div>
     <div class="tools">
       <div class="chips" id="pChips"></div>
       <input class="search" id="pSearch" type="search" placeholder="도시 · 상품 이름으로 찾기" aria-label="상품 찾기">
     </div>
-    <div class="phead"><span></span><span>상품</span><span>홈페이지 요금 (1인)</span><span>커미션 (1인)</span><span>모객</span></div>
+    <div class="phead"><span></span><span>상품</span><span>홈페이지 요금</span><span>커미션</span><span>입금가</span><span>모객</span></div>
     <div class="plist" id="pList"></div>
   </section>
 
@@ -412,7 +436,7 @@
   <section class="view" id="v-board">
     <div class="head">
       <h1>모객 현황</h1>
-      <p>유포리아와 전체 거래처의 문의 · 예약 손님을 상품별 · 출발일별로 합쳐서 보여 드립니다. 예약 손님이 4명 이상이면 출발이 확정됩니다. 다른 거래처의 이름과 손님 정보는 보이지 않습니다.</p>
+      <p>유포리아와 전체 거래처의 예약을 상품별 · 출발일별로 합쳐서 보여 드립니다. 확정 예약이 4명 이상이면 출발이 확정됩니다. 「확인 중」은 요청이 들어와 유포리아가 확인하고 있는 인원입니다. 다른 거래처의 이름과 손님 정보는 보이지 않습니다.</p>
     </div>
     <p class="sumline" id="bKpis"></p>
     <div class="card">
@@ -420,7 +444,7 @@
         <div class="chips" id="bChips"></div>
       </div>
       <div class="tbl-wrap"><table id="bTable"></table></div>
-      <p class="muted" style="margin:10px 0 0">「우리」는 귀사가 요청한 인원입니다. 테스트 페이지의 숫자는 예시이며, 이 화면에서 예약 요청을 해 보시면 귀사 인원이 바로 더해집니다.</p>
+      <p class="muted" style="margin:10px 0 0">「우리」는 귀사가 요청한 인원입니다. <span class="only-test">테스트 페이지의 숫자는 예시이며, 예약 요청을 해 보시면 귀사 인원이 「확인 중」에 더해집니다.</span></p>
     </div>
   </section>
 
@@ -459,7 +483,7 @@
       </table></div>
       <h3>입금 조건</h3>
       <ol class="ol">
-        <li>예약금은 총 요금의 30%이며, 예약금 입금이 확인된 시점에 예약이 확정됩니다. 입금 전에는 좌석 · 차량 · 객실이 확보되지 않습니다.</li>
+        <li>예약금은 입금가 합계의 30%이며, 예약금 입금이 확인된 시점에 예약이 확정됩니다. 입금 전에는 좌석 · 차량 · 객실이 확보되지 않습니다.</li>
         <li>잔금 70%는 여행 시작 14일 전까지 입금합니다. 출발 14일 이내 예약은 전액을 한 번에 입금합니다.</li>
         <li>잔금이 기한까지 입금되지 않으면 사전 통보 후 예약이 취소될 수 있으며, 이 경우 취소 수수료 규정이 그대로 적용됩니다.</li>
         <li>입금자명(메모)에 예약번호를 적고, 입금 후 확인 요청을 남겨 주십시오. 확인은 영업일 기준 1~2일이 걸립니다.</li>
@@ -491,7 +515,7 @@
         <li>출발 당일 미도착(노쇼)이나 여행 중 중도 포기는 당일 취소로 보며, 미사용 서비스는 환불하지 않습니다.</li>
         <li>날짜 · 인원 · 일정 변경은 기존 예약의 취소 후 재예약으로 처리할 수 있으며, 변경으로 생긴 추가 비용은 거래처가 부담합니다.</li>
         <li>손님에 대한 취소 규정 안내와 수수료 수납은 거래처의 책임이며, 유포리아는 거래처에 수수료를 청구합니다.</li>
-        <li>커미션은 행사 종료와 잔금 완납이 확인된 예약에만 지급하며, 취소된 예약에는 지급하지 않습니다.</li>
+        <li>거래처는 홈페이지 요금에서 커미션을 뺀 입금가를 유포리아에 입금하며, 예약금과 잔금도 입금가를 기준으로 계산합니다. 취소 수수료는 홈페이지 요금을 기준으로 하고, 취소된 예약에는 커미션이 없습니다.</li>
         <li>크루즈 · 경기 티켓 등 선사 · 공급사 규정이 따로 있는 상품은 그 규정이 우선합니다.</li>
       </ol>
       <p class="muted" style="margin:10px 0 0">출발 확정 인원(4명)이 모이지 않아 유포리아가 행사를 취소하는 경우에는 받은 금액을 전액 환불합니다.</p>
@@ -540,7 +564,7 @@
   <section class="view" id="v-me">
     <div class="head">
       <h1>내 정보</h1>
-      <p>여기에 넣은 상호 · 주소 · 연락처 · 로고가 일정표 PDF와 여행티켓에 들어갑니다. 테스트 페이지에서는 이 기기에만 저장됩니다.</p>
+      <p>여기에 넣은 상호 · 주소 · 연락처 · 로고가 일정표 PDF와 여행티켓에 들어갑니다. <span class="only-test">테스트 페이지에서는 이 기기에만 저장됩니다.</span><span class="only-real">상호를 바꾸시려면 유포리아로 알려 주십시오.</span></p>
     </div>
     <div class="card">
       <h2>일정표에 들어갈 거래처 정보</h2>
@@ -563,13 +587,26 @@
       <div class="tbl-wrap">
         <table>
           <tr><th>상품 구분</th><th class="r">커미션</th><th>비고</th></tr>
-          <tr><td>차량 &amp; 기사</td><td class="r"><b>10%</b></td><td class="muted">홈페이지 요금 기준, 상품목록에는 1인 금액으로 표시</td></tr>
-          <tr><td>일반 투어</td><td class="r"><b>8%</b></td><td class="muted">패키지 · 도슨트 · 골프 등</td></tr>
-          <tr><td>크루즈</td><td class="r"><b>5%</b></td><td class="muted">선실 요금 기준</td></tr>
+          <tr><td>차량 &amp; 기사</td><td class="r"><b id="rT">10%</b></td><td class="muted">홈페이지 요금 기준, 상품목록에는 1인 금액으로 표시</td></tr>
+          <tr><td>일반 투어</td><td class="r"><b id="rG">8%</b></td><td class="muted">패키지 · 도슨트 · 골프 등</td></tr>
+          <tr><td>크루즈</td><td class="r"><b id="rC">5%</b></td><td class="muted">선실 요금 기준</td></tr>
           <tr><td>기타 단체 · 가격 문의 상품</td><td class="r"><b>견적 문의</b></td><td class="muted">견적과 함께 안내</td></tr>
         </table>
       </div>
-      <p class="muted" style="margin:10px 0 0">처음 적용되는 기본 요율이며, 거래 실적에 따라 거래처별로 조정될 수 있습니다. 커미션은 행사 종료와 잔금 완납이 확인된 예약에 지급합니다.</p>
+      <p class="muted" style="margin:10px 0 0">거래 실적에 따라 거래처별로 조정될 수 있습니다. 홈페이지 요금에서 커미션을 뺀 입금가를 유포리아에 입금하시면 됩니다.</p>
+    </div>
+    <div class="card only-real">
+      <h2>비밀번호 바꾸기</h2>
+      <form id="pwForm">
+        <div class="grid2">
+          <label class="fld"><span>지금 비밀번호</span><input name="old" type="password" autocomplete="current-password" maxlength="60" required></label>
+          <label class="fld"><span>새 비밀번호 (8자 이상)</span><input name="pw" type="password" autocomplete="new-password" maxlength="60" required></label>
+          <label class="fld"><span>새 비밀번호 한 번 더</span><input name="pw2" type="password" autocomplete="new-password" maxlength="60" required></label>
+        </div>
+        <button type="submit" class="btn">비밀번호 바꾸기</button>
+        <button type="button" class="btn line" id="logoutBtn">로그아웃</button>
+        <div class="msg" id="pwMsg" role="status"></div>
+      </form>
     </div>
   </section>
 
@@ -589,11 +626,11 @@
         <h4>제3조 (상품과 요금)</h4>
         <p>상품 내용과 요금은 유포리아 홈페이지(www.toureplus.co.kr)에 게시된 내용을 기준으로 하며, 시즌 · 환율 · 공급사 사정에 따라 바뀔 수 있습니다. 확정 요금은 예약 확정 때 유포리아가 안내한 금액으로 합니다.</p>
         <h4>제4조 (커미션)</h4>
-        <p>커미션은 홈페이지 요금 기준으로 차량 &amp; 기사 10%, 일반 투어 8%, 크루즈 5%이며, 기타 단체와 가격 문의 상품은 견적과 함께 정합니다. 유포리아는 거래 실적에 따라 거래처별 요율을 조정할 수 있고, 조정 내용은 미리 알립니다. 커미션은 행사 종료와 잔금 완납이 확인된 예약에만 지급하며, 취소된 예약에는 지급하지 않습니다.</p>
+        <p>커미션은 홈페이지 요금 기준으로 차량 &amp; 기사 10%, 일반 투어 8%, 크루즈 5%이며, 기타 단체와 가격 문의 상품은 견적과 함께 정합니다. 유포리아는 거래 실적에 따라 거래처별 요율을 조정할 수 있고, 조정 내용은 미리 알립니다. 거래처는 홈페이지 요금에서 커미션을 뺀 입금가를 유포리아에 입금하고, 고객 판매가는 거래처가 정합니다. 취소된 예약에는 커미션이 없습니다.</p>
         <h4>제5조 (예약과 출발 확정)</h4>
         <p>거래처는 1명부터 예약을 요청할 수 있습니다. 유포리아는 자사와 전체 거래처의 예약 인원을 상품별 · 출발일별로 합산하며, 4명 이상이 되면 출발을 확정합니다. 합산 현황은 거래처 페이지의 「모객 현황」으로 공유합니다. 출발 확정 인원이 모이지 않아 유포리아가 행사를 취소하는 경우 받은 금액을 전액 환불합니다.</p>
         <h4>제6조 (입금)</h4>
-        <p>예약금은 총 요금의 30%이며 예약금 입금이 확인된 때 예약이 확정됩니다. 잔금 70%는 여행 시작 14일 전까지 입금합니다. 그 밖의 사항은 거래처 페이지 「입금 · 취소 조건」을 따릅니다.</p>
+        <p>예약금은 입금가 합계의 30%이며 예약금 입금이 확인된 때 예약이 확정됩니다. 잔금 70%는 여행 시작 14일 전까지 입금합니다. 그 밖의 사항은 거래처 페이지 「입금 · 취소 조건」을 따릅니다.</p>
         <h4>제7조 (취소와 환불)</h4>
         <p>취소 수수료와 적용 기준은 거래처 페이지 「입금 · 취소 조건」에 적힌 내용을 따르며, 이는 유포리아 홈페이지의 취소 · 환불 규정과 같은 기준입니다. 이미 발권 · 결제된 티켓과 공급사 위약금은 실비로 별도 청구합니다.</p>
         <h4>제8조 (일정표 등 자료의 사용)</h4>
@@ -601,7 +638,7 @@
         <h4>제9조 (고객 안내 책임)</h4>
         <p>고객에 대한 상품 설명, 입금 · 취소 규정 안내와 여행 계약 체결은 거래처가 맡습니다. 현지 행사 운영은 유포리아가 맡습니다.</p>
         <h4>제10조 (개인정보)</h4>
-        <p>거래처가 전달한 고객 정보는 예약 · 수배 · 현지 행사 진행 목적으로만 사용하며, 유포리아는 다른 거래처에 고객 정보와 거래처 이름을 공개하지 않습니다.</p>
+        <p>거래처가 전달한 고객 정보는 예약 · 수배 · 현지 행사 진행 목적으로만 사용하며, 유포리아는 다른 거래처에 고객 정보와 거래처별 예약 내용을 공개하지 않습니다. 거래처 지도에는 상호와 지역만 표시하며, 원하지 않으면 표시하지 않습니다.</p>
         <h4>제11조 (기간과 해지)</h4>
         <p>이 계약은 동의한 날부터 효력이 있으며, 어느 한쪽이 이메일로 알려 해지할 수 있습니다. 해지 전에 확정된 예약은 이 계약 조건대로 끝까지 진행합니다.</p>
         <h4>제12조 (그 밖의 사항)</h4>
@@ -652,24 +689,26 @@
       <div id="dMain"></div>
       <aside class="side">
         <div class="fare">
-          <div><small>홈페이지 요금 (1인)</small><b class="num" id="dPrice"></b></div>
-          <div class="c"><small>커미션 (1인)</small><b class="num" id="dCom"></b></div>
+          <div><small>홈페이지 요금</small><b class="num" id="dPrice"></b></div>
+          <div class="c"><small>커미션</small><b class="num" id="dCom"></b></div>
+          <div class="n"><small>입금가</small><b class="num" id="dNet"></b></div>
         </div>
         <h4>출발일 고르기</h4>
         <div class="cal-nav"><button type="button" id="calPrev" aria-label="이전 달">‹</button><span class="lbl" id="calLbl"></span><button type="button" id="calNext" aria-label="다음 달">›</button></div>
         <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
         <div class="cal-grid" id="calGrid"></div>
-        <p class="cal-key">날짜 아래 숫자는 지금까지 모인 예약 인원이며, 초록색은 출발이 확정된 날입니다.</p>
+        <p class="cal-key">날짜 아래 숫자는 지금까지 확정된 예약 인원이며, 초록색은 출발이 확정된 날입니다. 금액은 모두 1인 기준입니다.</p>
         <div class="picked" id="dPicked">날짜를 고르면 그날의 모객 현황이 보입니다.</div>
         <div class="fld"><span>인원</span>
           <div class="pax"><button type="button" id="paxMinus" aria-label="인원 줄이기">−</button><b class="num" id="paxN">2</b><button type="button" id="paxPlus" aria-label="인원 늘리기">+</button><em>1명부터 가능</em></div>
         </div>
         <label class="fld"><span>손님 이름 (선택)</span><input id="dCust" maxlength="30" placeholder="예: 홍길동 님 일행"></label>
+        <label class="fld"><span>손님 판매가 (1인, 유로) — 일정표 PDF에는 이 금액만 나갑니다</span><input id="dSell" type="number" min="0" step="1" inputmode="numeric"></label>
         <div class="sum" id="dSum"></div>
         <button type="button" class="btn ghost" id="dPdf">일정표 PDF 만들기</button>
         <button type="button" class="btn ghost" id="dQuote">견적 저장</button>
         <button type="button" class="btn warm" id="dBook">예약 요청</button>
-        <label class="chk"><input type="checkbox" id="dShowPrice" checked><span>일정표 PDF에 요금 표시</span></label>
+        <label class="chk"><input type="checkbox" id="dShowPrice" checked><span>일정표 PDF에 판매가 표시</span></label>
         <div class="msg" id="dMsg" role="status" style="font-size:13px"></div>
       </aside>
     </div>
@@ -680,7 +719,7 @@
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT">
   <div class="pop-in">
     <div class="pop-top"><small id="popM"></small><h2 id="popT">이달의 프로모션 (예시)</h2></div>
-    <div class="pop-body">
+    <div class="pop-body" id="popBody">
       <p style="margin:0">정식 거래처 페이지에서는 매달 유포리아의 프로모션(특가 상품, 추가 커미션, 출발 확정이 가까운 날짜)을 이 창으로 알려 드립니다.</p>
       <p class="muted" style="margin:8px 0 0">테스트 페이지에는 실제 프로모션이 들어 있지 않습니다.</p>
     </div>
@@ -700,12 +739,19 @@
   'use strict';
 
   /* =========================================================
-     설정 — 커미션 처음 값 (어드민 연동 뒤에는 거래처마다 내려옵니다)
+     두 가지 방식으로 열립니다
+       /partner            테스트 페이지 — 예시 숫자, 이 기기에만 저장
+       /partner/<거래처코드>  정식 페이지 — 비밀번호 로그인, 서버(partner 함수)에 저장
+     커미션 처음 값은 아래 RATE, 정식 페이지에서는 거래처마다 내려받은 값으로 바뀝니다.
      ========================================================= */
   var RATE = { transfer: 0.10, tour: 0.08, cruise: 0.05 };
   var KIND_NAME = { transfer: '차량 & 기사', tour: '일반 투어', cruise: '크루즈', quote: '견적 문의' };
-  var INQUIRY_URL = '/.netlify/functions/send-inquiry';
-  var KEY = 'eu-partner-test-v1';
+  var API = '/.netlify/functions/partner';
+  var CODE = ((location.pathname.match(/\/partner\/([A-Za-z0-9]{4,12})\/?$/) || [])[1] || '').toUpperCase();
+  var REAL = !!CODE;
+  var KEY = 'eu-partner-test-v1', TKEY = 'eu-partner-token-' + CODE, PKEY = 'eu-partner-pop-' + CODE;
+  var token = '';
+  var SERVER = { board: [], bookings: [], pins: [], promo: null };
 
   var LIST = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS : [];
 
@@ -720,29 +766,51 @@
   var DOW = ['일','월','화','수','목','금','토'];
   function nice(s){ var p = String(s).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return p[0] + '.' + p[1] + '.' + p[2] + ' (' + DOW[d.getDay()] + ')'; }
   var TODAY = new Date(); TODAY = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+  function say(el, kind, text){ el.className = 'msg ' + kind; el.textContent = text; }
 
-  /* ---------- 이 기기에 저장 (테스트판) ---------- */
+  /* ---------- 서버 (정식 페이지) ---------- */
+  function api(action, data){
+    var body = { action: action, token: token };
+    Object.keys(data || {}).forEach(function(k){ body[k] = data[k]; });
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(j){
+          if (r.status === 401 && action !== 'login') { showLogin('로그인 시간이 지났습니다. 다시 로그인해 주십시오.'); }
+          if (!r.ok) throw new Error(j.error || '처리하지 못했습니다. 잠시 뒤 다시 시도해 주십시오.');
+          return j;
+        });
+      });
+  }
+
+  /* ---------- 저장 ---------- */
   var mem = { me: null, quotes: [], popDay: '' };
   function load(){
+    if (REAL) { try { mem.popDay = localStorage.getItem(PKEY) || ''; } catch(e){} mem.me = { name: '', tel: '', addr: '', mail: '', logo: '' }; return; }
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object') mem = v; } catch(e){}
     if (!mem.me) mem.me = { name: '샘플여행사 (테스트)', tel: '02-000-0000', addr: '서울특별시 ○○구 ○○로 00', mail: 'sample@example.com', logo: '' };
     if (!Array.isArray(mem.quotes)) mem.quotes = [];
   }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(mem)); return true; } catch(e){ return false; } }
+  function save(){
+    if (REAL) {
+      try { localStorage.setItem(PKEY, mem.popDay || ''); } catch(e){}
+      api('quotesSave', { quotes: mem.quotes }).catch(function(){});
+      return true;
+    }
+    try { localStorage.setItem(KEY, JSON.stringify(mem)); return true; } catch(e){ return false; }
+  }
 
   /* ---------- 상품 풀이 ---------- */
-  function kindOf(p){
-    var c = p.cats || [];
-    var base = c.indexOf('cruise') !== -1 ? 'cruise' : (c.indexOf('transfer') !== -1 ? 'transfer' : 'tour');
-    return priceOf(p) == null ? 'quote' : base;
-  }
+  function baseKind(p){ var c = p.cats || []; return c.indexOf('cruise') !== -1 ? 'cruise' : (c.indexOf('transfer') !== -1 ? 'transfer' : 'tour'); }
+  function kindOf(p){ return priceOf(p) == null ? 'quote' : baseKind(p); }
   function priceOf(p){
     var m = String(p.price || '').match(/([0-9][0-9,]*)\s*(?:유로|EUR)/i);
     if (m) return Number(m[1].replace(/,/g, ''));
     if (p['요금'] && typeof p['요금']['값'] === 'number') return p['요금']['값'];
     return null;
   }
-  function comOf(p){ var k = kindOf(p), v = priceOf(p); return (k === 'quote' || v == null) ? null : Math.round(v * RATE[k]); }
+  /* 커미션(1인) = 홈페이지 요금 × 요율, 유로 단위 반올림 · 입금가 = 홈페이지 요금 − 커미션 */
+  function comOf(p){ var v = priceOf(p); return v == null ? null : Math.round(v * RATE[baseKind(p)]); }
+  function netOf(p){ var v = priceOf(p); return v == null ? null : v - comOf(p); }
   function minOf(p){ return p.minPeople || 4; }
   function photo(p){ var s = String(p['카드사진'] || '').trim(); return (s && !/["\s]/.test(s)) ? s : ''; }
   function byId(id){ for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
@@ -752,24 +820,20 @@
   function daysOf(p){
     var out = [];
     if (p['크루즈'] && Array.isArray(p['크루즈']['기항'])) {
-      p['크루즈']['기항'].forEach(function(d){
-        out.push({ d: d['일'] + '일차', t: d['곳'] + (d['꼬리'] ? ' · ' + d['꼬리'] : ''), s: d['말'] || '' });
-      });
+      p['크루즈']['기항'].forEach(function(d){ out.push({ d: d['일'] + '일차', t: d['곳'] + (d['꼬리'] ? ' · ' + d['꼬리'] : ''), s: d['말'] || '' }); });
     } else if (Array.isArray(p['경로']) && p['경로'].length) {
       p['경로'].forEach(function(d){
         var via = (d['들'] || []).join(' → ');
         out.push({ d: d['일'] + '일차', t: d['제목'] || via, s: [via, d['숙'] ? '숙박 ' + d['숙'] : ''].filter(Boolean).join(' · ') });
       });
     } else if (p['구간'] && Array.isArray(p['구간']['들'])) {
-      p['구간']['들'].forEach(function(d){
-        out.push({ d: d['때'] || '', t: d['곳'] || '', s: [d['말'], d['주행'] ? '이동 ' + d['주행'] : ''].filter(Boolean).join(' · ') });
-      });
+      p['구간']['들'].forEach(function(d){ out.push({ d: d['때'] || '', t: d['곳'] || '', s: [d['말'], d['주행'] ? '이동 ' + d['주행'] : ''].filter(Boolean).join(' · ') }); });
     }
     return out;
   }
 
   /* =========================================================
-     모객 현황 — 테스트판은 예시 숫자 + 이 기기에서 넣은 요청
+     모객 현황 — 정식: 서버 합계 / 테스트: 예시 숫자 + 이 기기에서 넣은 요청
      ========================================================= */
   var DEMO = [
     ['car-madrid-toledo-sevilla', 9, 2, 5], ['car-madrid-toledo-sevilla', 23, 1, 2],
@@ -780,29 +844,47 @@
     ['car-granada-cordoba-madrid', 18, 1, 4], ['car-malaga-antequera-granada', 31, 0, 1]
   ];
   function boardRows(){
-    var map = {};
-    DEMO.forEach(function(r){
-      var p = byId(r[0]); if (!p) return;
-      var date = ymd(addDays(TODAY, r[1]));
-      map[r[0] + '|' + date] = { pid: r[0], date: date, inq: r[2], bk: r[3], mine: 0, mineInq: 0 };
-    });
-    mem.quotes.forEach(function(q){
-      if (!q.date || !byId(q.pid) || q.date < ymd(TODAY)) return;
-      var k = q.pid + '|' + q.date;
-      if (!map[k]) map[k] = { pid: q.pid, date: q.date, inq: 0, bk: 0, mine: 0, mineInq: 0 };
-      if (q.status === '예약 요청') { map[k].bk += q.pax; map[k].mine += q.pax; }
-      else { map[k].inq += q.pax; map[k].mineInq += q.pax; }
-    });
-    return Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var rows;
+    if (REAL) {
+      rows = SERVER.board.filter(function(r){ return byId(r.pid); });
+    } else {
+      var map = {};
+      DEMO.forEach(function(r){
+        if (!byId(r[0])) return;
+        var date = ymd(addDays(TODAY, r[1]));
+        map[r[0] + '|' + date] = { pid: r[0], date: date, inq: r[2], bk: r[3], mine: 0, mineInq: 0 };
+      });
+      mem.quotes.forEach(function(q){
+        if (q.status !== '예약 요청' || !q.date || !byId(q.pid) || q.date < ymd(TODAY)) return;
+        var k = q.pid + '|' + q.date;
+        if (!map[k]) map[k] = { pid: q.pid, date: q.date, inq: 0, bk: 0, mine: 0, mineInq: 0 };
+        map[k].inq += q.pax; map[k].mineInq += q.pax;
+      });
+      rows = Object.keys(map).map(function(k){ return map[k]; });
+    }
+    return rows.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   }
   function boardFor(pid){ var o = {}; boardRows().forEach(function(r){ if (r.pid === pid) o[r.date] = r; }); return o; }
+  function reloadServer(){
+    return Promise.all([
+      api('board').then(function(j){ SERVER.board = j.rows || []; }),
+      api('bookings').then(function(j){ SERVER.bookings = j.items || []; })
+    ]).then(function(){ drawList(); redrawCurrent(); }).catch(function(){});
+  }
 
   /* =========================================================
      화면 바꾸기
      ========================================================= */
-  var VIEWS = ['guide','products','board','quotes','tickets','terms','map','contact','me','agree'];
+  var VIEWS = ['guide','products','board','quotes','tickets','terms','map','contact','me','agree'], curView = 'guide';
+  function redrawCurrent(){
+    if (curView === 'board') drawBoard();
+    if (curView === 'quotes') drawQuotes();
+    if (curView === 'tickets') drawTickets();
+    if (curView === 'map') drawMap();
+  }
   function go(name, push){
-    if (VIEWS.indexOf(name) === -1) name = 'guide';
+    if (VIEWS.indexOf(name) === -1 || (REAL && name === 'agree')) name = 'guide';
+    curView = name;
     VIEWS.forEach(function(v){ $('v-' + v).classList.toggle('on', v === name); });
     [].forEach.call(document.querySelectorAll('#tabs button'), function(b){
       var on = b.getAttribute('data-go') === name;
@@ -811,10 +893,7 @@
       else b.removeAttribute('aria-current');
     });
     if (push !== false) { try { history.replaceState(null, '', '#' + name); } catch(e){} }
-    if (name === 'board') drawBoard();
-    if (name === 'quotes') drawQuotes();
-    if (name === 'tickets') drawTickets();
-    if (name === 'map') drawMap();
+    redrawCurrent();
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', function(e){
@@ -822,9 +901,6 @@
     if (t) { e.preventDefault(); closeModal(); go(t.getAttribute('data-go')); }
   });
 
-  /* =========================================================
-     머리 — 거래처 이름 · 로고
-     ========================================================= */
   function drawHead(){
     $('agName').textContent = mem.me.name || '거래처';
     $('agLogo').innerHTML = mem.me.logo ? '<img alt="" src="' + esc(mem.me.logo) + '">' : esc((mem.me.name || '거').charAt(0));
@@ -851,15 +927,17 @@
     });
     if (!rows.length) { $('pList').innerHTML = '<div class="empty">' + (LIST.length ? '찾는 상품이 없습니다.' : '상품 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.') + '</div>'; return; }
     $('pList').innerHTML = rows.map(function(p){
-      var v = priceOf(p), c = comOf(p), k = kindOf(p), ph = photo(p);
+      var v = priceOf(p), c = comOf(p), ph = photo(p);
       var b = boardFor(p.id), dates = Object.keys(b), goN = dates.filter(function(d){ return b[d].bk >= minOf(p); }).length;
-      var tag = goN ? '<span class="tag ok">출발 확정 ' + goN + '일</span>' + (dates.length > goN ? ' <span class="muted">외 ' + (dates.length - goN) + '일 모객 중</span>' : '') : (dates.length ? '<span class="tag wait">' + dates.length + '일 모객 중</span>' : '');
+      var tag = goN ? '<span class="tag ok">출발 확정 ' + goN + '일</span>' + (dates.length > goN ? ' <span class="muted">외 ' + (dates.length - goN) + '일 모객 중</span>' : '')
+                    : (dates.length ? '<span class="tag wait">' + dates.length + '일 모객 중</span>' : '<span class="muted">예약 없음</span>');
       return '<button type="button" class="prow" data-pid="' + esc(p.id) + '">' +
         '<span class="ph" style="' + (ph ? 'background-image:url(&quot;' + esc(ph) + '&quot;)' : '') + '"></span>' +
-        '<span class="t"><h3>' + esc(p.title) + '</h3><span class="meta"><span class="tag blue">' + KIND_NAME[k === 'quote' ? ((p.cats || []).indexOf('cruise') !== -1 ? 'cruise' : (p.cats || []).indexOf('transfer') !== -1 ? 'transfer' : 'tour') : k] + '</span>' + esc(p.days || '') + '</span></span>' +
-        '<span class="money"><small>홈페이지 요금 · 1인</small>' + (v == null ? '<em>가격 문의</em>' : '<b class="num">' + eur(v) + '</b>') + '</span>' +
-        '<span class="money com"><small>커미션 · 1인</small>' + (c == null ? '<em>견적 문의</em>' : '<b class="num">' + eur(c) + '</b>') + '</span>' +
-        '<span class="go">' + (tag || '<span class="muted">예약 없음</span>') + '</span></button>';
+        '<span class="t"><h3>' + esc(p.title) + '</h3><span class="meta"><span class="tag blue">' + KIND_NAME[baseKind(p)] + '</span>' + esc(p.days || '') + '</span></span>' +
+        '<span class="money"><small>홈페이지 요금</small>' + (v == null ? '<em>가격 문의</em>' : '<b class="num">' + eur(v) + '</b>') + '</span>' +
+        '<span class="money com"><small>커미션</small>' + (c == null ? '<em>견적 문의</em>' : '<b class="num">' + eur(c) + '</b>') + '</span>' +
+        '<span class="money net"><small>입금가</small>' + (v == null ? '<em>견적 문의</em>' : '<b class="num">' + eur(v - c) + '</b>') + '</span>' +
+        '<span class="go">' + tag + '</span></button>';
     }).join('');
   }
   $('pChips').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; pFilter = b.getAttribute('data-f'); drawChips(); drawList(); });
@@ -871,10 +949,14 @@
      ========================================================= */
   var cur = null, curDate = '', curPax = 2, calY = TODAY.getFullYear(), calM = TODAY.getMonth(), lastFocus = null;
 
+  function sellNow(){ var n = Math.round(Number($('dSell').value)); return isFinite(n) && n > 0 ? n : 0; }
+
   function openProduct(pid, preset){
     var p = byId(pid); if (!p) return;
     cur = p; curDate = (preset && preset.date) || ''; curPax = (preset && preset.pax) || 2;
     $('dCust').value = (preset && preset.cust) || '';
+    var v = priceOf(p), c = comOf(p);
+    $('dSell').value = (preset && preset.sell) || (v == null ? '' : v);
     var first = Object.keys(boardFor(pid)).sort()[0];
     var base = curDate ? new Date(+curDate.slice(0,4), +curDate.slice(5,7) - 1, 1) : (first ? new Date(+first.slice(0,4), +first.slice(5,7) - 1, 1) : TODAY);
     calY = base.getFullYear(); calM = base.getMonth();
@@ -882,10 +964,10 @@
     var ph = photo(p);
     $('dCover').style.backgroundImage = ph ? 'url("' + ph.replace(/"/g, '') + '")' : '';
     $('dTitle').textContent = p.title;
-    $('dMeta').textContent = [KIND_NAME[kindOf(p)] || '', p.days || ''].filter(Boolean).join(' · ');
-    var v = priceOf(p), c = comOf(p);
+    $('dMeta').textContent = [KIND_NAME[baseKind(p)], p.days || ''].filter(Boolean).join(' · ');
     $('dPrice').textContent = v == null ? '가격 문의' : eur(v);
     $('dCom').textContent = c == null ? '견적 문의' : eur(c);
+    $('dNet').textContent = v == null ? '견적 문의' : eur(v - c);
 
     var d = p.detail || {}, days = daysOf(p), h = [];
     if (d.lead) h.push('<p class="lead">' + esc(plain(d.lead)).replace(/\n/g, '<br>') + '</p>');
@@ -936,37 +1018,56 @@
   function drawPicked(){
     if (!curDate) { $('dPicked').innerHTML = '날짜를 고르면 그날의 모객 현황이 보입니다.'; return; }
     var r = boardFor(cur.id)[curDate], bk = r ? r.bk : 0, min = minOf(cur);
-    var st = kindOf(cur) === 'cruise' ? '크루즈는 출항일 기준으로 진행됩니다.' :
+    var st = baseKind(cur) === 'cruise' ? '크루즈는 출항일 기준으로 진행됩니다.' :
              bk >= min ? '<span class="tag ok">출발 확정</span> 지금 예약하시면 바로 합류합니다.' :
-             bk > 0 ? '현재 예약 ' + bk + '명 · ' + (min - bk) + '명 더 모이면 출발 확정' : '아직 예약이 없는 날짜입니다. ' + min + '명이 모이면 출발 확정';
-    $('dPicked').innerHTML = '<b>' + nice(curDate) + '</b>' + st + (r && r.inq ? ' · 문의 ' + r.inq + '명' : '');
+             bk > 0 ? '현재 예약 ' + bk + '명, ' + (min - bk) + '명 더 모이면 출발 확정' : '아직 확정된 예약이 없습니다. ' + min + '명이 모이면 출발 확정';
+    $('dPicked').innerHTML = '<b>' + nice(curDate) + '</b>' + st + (r && r.inq ? ' (확인 중인 요청 ' + r.inq + '명)' : '');
   }
   function drawSum(){
     $('paxN').textContent = curPax;
-    var v = priceOf(cur), c = comOf(cur);
-    $('dSum').innerHTML = v == null ? '<span>가격 문의 상품</span><b>견적으로 안내</b>' :
-      '<span>요금 합계 (' + curPax + '명)</span><b class="num">' + eur(v * curPax) + '</b>' +
-      '<span>커미션 합계</span><b class="num">' + eur(c * curPax) + '</b>';
+    var v = priceOf(cur), net = netOf(cur), sell = sellNow();
+    if (v == null) { $('dSum').innerHTML = '<span>가격 문의 상품</span><b>견적으로 안내</b>'; return; }
+    $('dSum').innerHTML =
+      '<span>손님 판매가 합계 (' + curPax + '명)</span><b class="num">' + (sell ? eur(sell * curPax) : '–') + '</b>' +
+      '<span>유포리아 입금가 합계</span><b class="num">' + eur(net * curPax) + '</b>' +
+      '<span>우리 수익</span><b class="num" style="color:var(--red)">' + (sell ? eur((sell - net) * curPax) : '–') + '</b>';
   }
+  $('dSell').addEventListener('input', drawSum);
   $('paxMinus').addEventListener('click', function(){ if (curPax > 1) { curPax--; drawSum(); } });
   $('paxPlus').addEventListener('click', function(){ if (curPax < 60) { curPax++; drawSum(); } });
 
-  function say(el, kind, text){ el.className = 'msg ' + kind; el.textContent = text; }
-  function keep(status){
-    if (!curDate) { say($('dMsg'), 'err', '먼저 달력에서 출발일을 골라 주십시오.'); return null; }
-    var q = { id: 'Q' + Date.now().toString(36).toUpperCase(), pid: cur.id, date: curDate, pax: curPax, cust: $('dCust').value.trim(), status: status, at: ymd(new Date()) };
-    mem.quotes.unshift(q); mem.quotes = mem.quotes.slice(0, 60); save();
-    drawCal(); drawPicked(); drawList();
-    return q;
+  function newQuote(status){
+    return { id: 'Q' + Date.now().toString(36).toUpperCase(), pid: cur.id, date: curDate, pax: curPax, cust: $('dCust').value.trim(), sell: sellNow(), status: status, at: ymd(new Date()) };
   }
-  $('dQuote').addEventListener('click', function(){ if (keep('견적')) say($('dMsg'), 'ok', '견적을 저장했습니다. 「내 견적」에서 다시 보실 수 있습니다.'); });
-  $('dBook').addEventListener('click', function(){
-    if (keep('예약 요청')) say($('dMsg'), 'ok', '테스트 페이지라 실제로 접수되지는 않았습니다. 정식 페이지에서는 이 요청이 유포리아로 바로 전달되고, 확정되면 「손님 여행티켓」에 올라옵니다.');
+  $('dQuote').addEventListener('click', function(){
+    if (!curDate) { say($('dMsg'), 'err', '먼저 달력에서 출발일을 골라 주십시오.'); return; }
+    mem.quotes.unshift(newQuote('견적')); mem.quotes = mem.quotes.slice(0, 60); save();
+    say($('dMsg'), 'ok', '견적을 저장했습니다. 「내 견적」에서 다시 보실 수 있습니다.');
   });
-  $('dPdf').addEventListener('click', function(){ printItinerary(cur, { date: curDate, pax: curPax, cust: $('dCust').value.trim(), price: $('dShowPrice').checked }); });
+  $('dBook').addEventListener('click', function(){
+    var btn = this;
+    if (!curDate) { say($('dMsg'), 'err', '먼저 달력에서 출발일을 골라 주십시오.'); return; }
+    if (!REAL) {
+      mem.quotes.unshift(newQuote('예약 요청')); mem.quotes = mem.quotes.slice(0, 60); save();
+      drawCal(); drawPicked(); drawList();
+      say($('dMsg'), 'ok', '테스트 페이지라 실제로 접수되지는 않았습니다. 정식 페이지에서는 이 요청이 유포리아로 바로 전달되고, 확정되면 「손님 여행티켓」에 올라옵니다.');
+      return;
+    }
+    if (!confirm(nice(curDate) + ' 출발, ' + curPax + '명으로 예약을 요청합니다. 유포리아로 바로 전달됩니다.')) return;
+    btn.disabled = true; say($('dMsg'), 'ok', '요청을 보내는 중입니다…');
+    api('book', { pid: cur.id, date: curDate, pax: curPax, cust: $('dCust').value.trim(), sell: sellNow() })
+      .then(function(j){
+        say($('dMsg'), 'ok', '예약 요청이 유포리아로 전달되었습니다 (예약번호 ' + j.no + '). 확정되면 「손님 여행티켓」에 올라옵니다.');
+        return reloadServer().then(function(){ drawCal(); drawPicked(); });
+      })
+      .catch(function(e){ say($('dMsg'), 'err', e.message); })
+      .then(function(){ btn.disabled = false; });
+  });
+  $('dPdf').addEventListener('click', function(){ printItinerary(cur, { date: curDate, pax: curPax, cust: $('dCust').value.trim(), sell: $('dShowPrice').checked ? sellNow() : 0 }); });
 
   /* =========================================================
-     일정표 PDF — 거래처 로고 · 주소로 (인쇄 창에서 「PDF로 저장」)
+     일정표 PDF — 거래처 로고 · 주소 · 판매가로 (인쇄 창에서 「PDF로 저장」)
+     손님용이라 홈페이지 요금 · 커미션 · 입금가는 넣지 않습니다.
      ========================================================= */
   function agHead(){
     var m = mem.me;
@@ -976,13 +1077,13 @@
   }
   function printItinerary(p, o){
     o = o || {};
-    var d = p.detail || {}, days = daysOf(p), v = priceOf(p), info = [];
+    var d = p.detail || {}, days = daysOf(p), info = [];
     info.push(['여행 기간', esc(d.duration || p.days || '')]);
     if (o.date) info.push(['출발일', nice(o.date)]);
     if (o.cust) info.push(['손님', esc(o.cust)]);
     if (o.pax && o.date) info.push(['인원', o.pax + '명']);
-    if (o.price && v != null) info.push(['요금', '1인 ' + eur(v) + (priceNote(p) ? ' (' + esc(priceNote(p)) + ')' : '') + (o.pax && o.date ? ' · ' + o.pax + '명 합계 ' + eur(v * o.pax) : '')]);
-    if (kindOf(p) !== 'cruise') info.push(['출발 확정', minOf(p) + '명 이상 모이면 출발이 확정됩니다']);
+    if (o.sell) info.push(['요금', '1인 ' + eur(o.sell) + (o.pax && o.date ? ' · ' + o.pax + '명 합계 ' + eur(o.sell * o.pax) : '')]);
+    if (baseKind(p) !== 'cruise') info.push(['출발 확정', minOf(p) + '명 이상 모이면 출발이 확정됩니다']);
     var h = [agHead(), '<div class="p-kind">여행 일정표</div>', '<div class="p-title">' + esc(p.title) + '</div>'];
     if (d.lead || p.summary) h.push('<p class="p-lead">' + esc(plain(d.lead || p.summary)).replace(/\n/g, '<br>') + '</p>');
     h.push('<table class="p-info">' + info.map(function(r){ return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</table>');
@@ -1011,11 +1112,13 @@
      ========================================================= */
   var bFilter = 'all';
   function drawBoard(){
-    var rows = boardRows().filter(function(r){ return kindOf(byId(r.pid)) !== 'cruise'; });
+    var rows = boardRows().filter(function(r){ return baseKind(byId(r.pid)) !== 'cruise'; });
     var go = rows.filter(function(r){ return r.bk >= minOf(byId(r.pid)); });
-    var mine = rows.reduce(function(s, r){ return s + r.mine; }, 0);
-    $('bKpis').innerHTML = '모객 중인 출발일 <b class="num">' + rows.length + '</b>일 가운데 <b class="num" style="color:var(--green)">' + go.length + '</b>일이 출발 확정입니다. ' +
-      '전체 예약 <b class="num">' + rows.reduce(function(s, r){ return s + r.bk; }, 0) + '</b>명, 그중 우리 거래처 손님은 <b class="num">' + mine + '</b>명입니다.';
+    var mine = rows.reduce(function(s, r){ return s + r.mine + r.mineInq; }, 0);
+    $('bKpis').innerHTML = rows.length
+      ? '모객 중인 출발일 <b class="num">' + rows.length + '</b>일 가운데 <b class="num" style="color:var(--green)">' + go.length + '</b>일이 출발 확정입니다. ' +
+        '확정 예약 <b class="num">' + rows.reduce(function(s, r){ return s + r.bk; }, 0) + '</b>명, 우리 거래처 손님은 요청 포함 <b class="num">' + mine + '</b>명입니다.'
+      : '아직 모객 중인 출발일이 없습니다. 상품목록에서 첫 예약을 요청해 보십시오.';
     $('bChips').innerHTML = [['all','전체'],['go','출발 확정만'],['near','1~2명 남은 날짜'],['mine','우리 손님이 있는 날짜']].map(function(x){
       return '<button type="button" data-f="' + x[0] + '" class="' + (bFilter === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
     var show = rows.filter(function(r){
@@ -1026,13 +1129,13 @@
       return true;
     });
     var by = {}; show.forEach(function(r){ (by[r.pid] = by[r.pid] || []).push(r); });
-    var h = ['<tr><th>출발일</th><th class="c">문의</th><th class="c">예약</th><th class="c">우리</th><th>모객 (최소 인원)</th><th>상태</th><th></th></tr>'];
+    var h = ['<tr><th>출발일</th><th class="c">확인 중</th><th class="c">확정 예약</th><th class="c">우리</th><th>모객 (최소 인원)</th><th>상태</th><th></th></tr>'];
     Object.keys(by).forEach(function(pid){
       var p = byId(pid), min = minOf(p);
       h.push('<tr class="grp"><td colspan="7">' + esc(p.title) + '</td></tr>');
       by[pid].forEach(function(r){
-        var full = r.bk >= min, pct = Math.min(100, Math.round(r.bk / min * 100));
-        h.push('<tr><td class="num">' + nice(r.date) + '</td><td class="c num">' + r.inq + '</td><td class="c num"><b>' + r.bk + '</b></td><td class="c num">' + (r.mine || '–') + '</td>' +
+        var full = r.bk >= min;
+        h.push('<tr><td class="num">' + nice(r.date) + '</td><td class="c num">' + r.inq + '</td><td class="c num"><b>' + r.bk + '</b></td><td class="c num">' + ((r.mine + r.mineInq) || '–') + '</td>' +
           '<td class="num">' + r.bk + ' / ' + min + '명</td>' +
           '<td>' + (full ? '<span class="tag ok">출발 확정</span>' : '<span class="tag wait">' + (min - r.bk) + '명 더 모이면 확정</span>') + '</td>' +
           '<td class="r"><button type="button" class="btn line sm" data-pid="' + esc(pid) + '" data-date="' + r.date + '">이 날짜로 예약</button></td></tr>');
@@ -1045,55 +1148,68 @@
   $('bTable').addEventListener('click', function(e){ var b = e.target.closest('button[data-pid]'); if (b) openProduct(b.getAttribute('data-pid'), { date: b.getAttribute('data-date') }); });
 
   /* =========================================================
-     내 견적
+     내 견적 — 저장한 견적 + (정식) 보낸 예약 요청
      ========================================================= */
+  function allQuotes(){
+    var q = mem.quotes.filter(function(x){ return byId(x.pid); }).map(function(x){ return { id: x.id, pid: x.pid, date: x.date, pax: x.pax, cust: x.cust, sell: x.sell || 0, status: x.status, mine: true }; });
+    if (REAL) SERVER.bookings.forEach(function(b){ if (byId(b.pid)) q.unshift({ id: b.no, pid: b.pid, date: b.date, pax: b.pax, cust: b.cust, sell: b.sell || 0, status: b.status, mine: false }); });
+    return q;
+  }
   function drawQuotes(){
-    var q = mem.quotes.filter(function(x){ return byId(x.pid); });
+    var q = allQuotes();
     $('qEmpty').style.display = q.length ? 'none' : '';
     $('qTable').style.display = q.length ? '' : 'none';
-    $('qTable').innerHTML = '<tr><th>번호</th><th>상품</th><th>출발일</th><th class="c">인원</th><th class="r">요금 합계</th><th class="r">커미션</th><th>상태</th><th></th></tr>' +
+    $('qTable').innerHTML = '<tr><th>번호</th><th>상품</th><th>출발일</th><th class="c">인원</th><th class="r">판매가 합계</th><th class="r">입금가 합계</th><th class="r">수익</th><th>상태</th><th></th></tr>' +
       q.map(function(x){
-        var p = byId(x.pid), v = priceOf(p), c = comOf(p);
+        var p = byId(x.pid), net = netOf(p);
+        var st = x.status === '견적' ? '견적' : x.status === '확정' ? '<span class="tag ok">확정</span>' : x.status === '취소' ? '<span class="muted">취소</span>' :
+                 '<span class="tag wait">' + (REAL ? '확인 중' : '예약 요청 (테스트)') + '</span>';
         return '<tr><td class="num">' + esc(x.id) + '</td><td><b>' + esc(p.title) + '</b>' + (x.cust ? '<br><span class="muted">' + esc(x.cust) + '</span>' : '') + '</td>' +
           '<td class="num">' + nice(x.date) + '</td><td class="c num">' + x.pax + '</td>' +
-          '<td class="r num">' + (v == null ? '문의' : eur(v * x.pax)) + '</td><td class="r num" style="color:var(--red);font-weight:600">' + (c == null ? '문의' : eur(c * x.pax)) + '</td>' +
-          '<td>' + (x.status === '예약 요청' ? '<span class="tag wait">예약 요청 (테스트)</span>' : '견적') + '</td>' +
+          '<td class="r num">' + (x.sell ? eur(x.sell * x.pax) : '–') + '</td><td class="r num">' + (net == null ? '문의' : eur(net * x.pax)) + '</td>' +
+          '<td class="r num" style="color:var(--red);font-weight:600">' + (net == null || !x.sell ? '–' : eur((x.sell - net) * x.pax)) + '</td>' +
+          '<td>' + st + '</td>' +
           '<td class="r" style="white-space:nowrap"><button type="button" class="btn line sm" data-a="pdf" data-id="' + esc(x.id) + '">일정표</button> ' +
-          '<button type="button" class="btn line sm" data-a="open" data-id="' + esc(x.id) + '">열기</button> ' +
-          '<button type="button" class="btn line sm" data-a="del" data-id="' + esc(x.id) + '" aria-label="견적 지우기">지우기</button></td></tr>';
+          (x.mine ? '<button type="button" class="btn line sm" data-a="open" data-id="' + esc(x.id) + '">열기</button> ' +
+                    '<button type="button" class="btn line sm" data-a="del" data-id="' + esc(x.id) + '" aria-label="견적 지우기">지우기</button>' : '') + '</td></tr>';
       }).join('');
   }
   $('qTable').addEventListener('click', function(e){
     var b = e.target.closest('button[data-a]'); if (!b) return;
-    var id = b.getAttribute('data-id'), q = mem.quotes.filter(function(x){ return x.id === id; })[0]; if (!q) return;
+    var id = b.getAttribute('data-id'), q = allQuotes().filter(function(x){ return x.id === id; })[0]; if (!q) return;
     var a = b.getAttribute('data-a');
-    if (a === 'pdf') printItinerary(byId(q.pid), { date: q.date, pax: q.pax, cust: q.cust, price: true });
+    if (a === 'pdf') printItinerary(byId(q.pid), { date: q.date, pax: q.pax, cust: q.cust, sell: q.sell });
     if (a === 'open') openProduct(q.pid, q);
     if (a === 'del') { mem.quotes = mem.quotes.filter(function(x){ return x.id !== id; }); save(); drawQuotes(); drawList(); }
   });
 
   /* =========================================================
-     손님 여행티켓 — 테스트판은 예시 한 장
+     손님 여행티켓 — 정식: 확정된 예약 / 테스트: 예시 한 장
      ========================================================= */
-  function demoTicket(){
+  function ticketList(){
+    if (REAL) return SERVER.bookings.filter(function(b){ return b.status === '확정' && byId(b.pid); });
     var p = byId('car-madrid-toledo-sevilla') || LIST[0];
-    return p ? { no: 'EU-TEST-0001', pid: p.id, date: ymd(addDays(TODAY, 9)), pax: 2, cust: '홍길동 님 일행' } : null;
+    return p ? [{ no: 'EU-TEST-0001', pid: p.id, date: ymd(addDays(TODAY, 9)), pax: 2, cust: '홍길동 님 일행', demo: true }] : [];
   }
   function drawTickets(){
-    var t = demoTicket();
-    if (!t) { $('tTable').innerHTML = '<tr><td class="empty">상품 목록을 불러오지 못했습니다.</td></tr>'; return; }
-    var p = byId(t.pid);
-    $('tTable').innerHTML = '<tr><th>예약번호</th><th>상품</th><th>출발일</th><th class="c">인원</th><th>상태</th><th></th></tr>' +
-      '<tr><td class="num">' + t.no + ' <span class="tag ex">예시</span></td><td><b>' + esc(p.title) + '</b><br><span class="muted">' + esc(t.cust) + '</span></td>' +
-      '<td class="num">' + nice(t.date) + '</td><td class="c num">' + t.pax + '</td><td><span class="tag ok">출발 확정</span></td>' +
-      '<td class="r"><button type="button" class="btn sm" id="tPrint">여행티켓 인쇄 · PDF</button></td></tr>';
-    $('tPrint').addEventListener('click', function(){ printTicket(t); });
+    var list = ticketList();
+    if (!list.length) { $('tTable').innerHTML = '<tr><td class="empty">아직 확정된 예약이 없습니다. 예약 요청을 유포리아가 확정하면 여기에 여행티켓이 올라옵니다.</td></tr>'; return; }
+    $('tTable').innerHTML = '<tr><th>예약번호</th><th>상품</th><th>출발일</th><th class="c">인원</th><th>상태</th><th></th></tr>' + list.map(function(t){
+      var p = byId(t.pid);
+      return '<tr><td class="num">' + esc(t.no) + (t.demo ? ' <span class="tag ex">예시</span>' : '') + '</td><td><b>' + esc(p.title) + '</b>' + (t.cust ? '<br><span class="muted">' + esc(t.cust) + '</span>' : '') + '</td>' +
+        '<td class="num">' + nice(t.date) + '</td><td class="c num">' + t.pax + '</td><td><span class="tag ok">출발 확정</span></td>' +
+        '<td class="r"><button type="button" class="btn sm" data-no="' + esc(t.no) + '">여행티켓 인쇄 · PDF</button></td></tr>';
+    }).join('');
   }
+  $('tTable').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-no]'); if (!b) return;
+    var t = ticketList().filter(function(x){ return x.no === b.getAttribute('data-no'); })[0]; if (t) printTicket(t);
+  });
   function printTicket(t){
     var p = byId(t.pid), d = p.detail || {}, days = daysOf(p);
-    var h = [agHead(), '<div class="p-kind">여행티켓 · TRAVEL VOUCHER</div>', '<div class="p-title">' + esc(p.title) + '</div>',
+    var h = [agHead(), '<div class="p-kind">여행티켓 (Travel Voucher)</div>', '<div class="p-title">' + esc(p.title) + '</div>',
       '<div class="p-ticket"><table class="p-info" style="margin:0">' +
-      '<tr><th>예약번호</th><td>' + esc(t.no) + '</td></tr><tr><th>손님</th><td>' + esc(t.cust) + ' · ' + t.pax + '명</td></tr>' +
+      '<tr><th>예약번호</th><td>' + esc(t.no) + '</td></tr><tr><th>손님</th><td>' + esc(t.cust || '') + ' · ' + t.pax + '명</td></tr>' +
       '<tr><th>이용일</th><td>' + nice(t.date) + '</td></tr><tr><th>이용 시간</th><td>' + esc(d.duration || p.days || '') + '</td></tr>' +
       '<tr><th>상태</th><td>출발 확정</td></tr></table></div>'];
     if (days.length) h.push('<div class="p-h">일정</div>' + days.map(function(x){
@@ -1106,41 +1222,62 @@
   }
 
   /* =========================================================
-     거래처 지도 — 서울 사무실은 실제, 나머지는 예시
+     거래처 지도 — 지역 단위로 표시 (정식: 등록된 거래처 / 테스트: 예시)
      ========================================================= */
-  var PINS = [
-    { n: '유포리아투어 서울 사무실', a: '서울 강서구 마곡중앙로 161-17', lat: 37.5605, lng: 126.8263, real: true },
-    { n: '거래처 A (예시)', a: '서울', lat: 37.5665, lng: 126.9780 },
-    { n: '거래처 B (예시)', a: '경기 성남', lat: 37.4200, lng: 127.1265 },
-    { n: '거래처 C (예시)', a: '부산', lat: 35.1796, lng: 129.0756 },
-    { n: '거래처 D (예시)', a: '대구', lat: 35.8714, lng: 128.6014 },
-    { n: '거래처 E (예시)', a: '대전', lat: 36.3504, lng: 127.3845 },
-    { n: '거래처 F (예시)', a: '광주', lat: 35.1595, lng: 126.8526 },
-    { n: '거래처 G (예시)', a: '제주', lat: 33.4996, lng: 126.5312 }
-  ];
-  var mapMade = null;
+  var REGION = { '서울':[37.5665,126.9780], '경기':[37.2750,127.0095], '인천':[37.4563,126.7052], '부산':[35.1796,129.0756], '대구':[35.8714,128.6014],
+    '대전':[36.3504,127.3845], '광주':[35.1595,126.8526], '울산':[35.5384,129.3114], '세종':[36.4800,127.2890], '강원':[37.8228,128.1555],
+    '충북':[36.6357,127.4917], '충남':[36.6588,126.6728], '전북':[35.8242,127.1480], '전남':[34.8161,126.4629], '경북':[36.5760,128.5056],
+    '경남':[35.2383,128.6924], '제주':[33.4996,126.5312] };
+  function pinList(){
+    var out = [{ n: '유포리아투어 서울 사무실', a: '서울 강서구 마곡중앙로 161-17', lat: 37.5605, lng: 126.8263, real: true }];
+    if (REAL) {
+      var seen = {};
+      SERVER.pins.forEach(function(p){
+        var c = REGION[p.region]; if (!c) return;
+        var k = seen[p.region] = (seen[p.region] || 0) + 1;       /* 같은 지역은 조금씩 비켜 찍습니다 */
+        out.push({ n: p.name + (p.me ? ' (우리)' : ''), a: p.region, lat: c[0] + 0.035 * Math.sin(k * 2.4) * Math.sqrt(k), lng: c[1] + 0.045 * Math.cos(k * 2.4) * Math.sqrt(k) });
+      });
+    } else {
+      [['거래처 A (예시)','서울'],['거래처 B (예시)','경기'],['거래처 C (예시)','부산'],['거래처 D (예시)','대구'],['거래처 E (예시)','대전'],['거래처 F (예시)','광주'],['거래처 G (예시)','제주']]
+        .forEach(function(x){ out.push({ n: x[0], a: x[1], lat: REGION[x[1]][0], lng: REGION[x[1]][1] }); });
+    }
+    return out;
+  }
+  var mapMade = null, mapLayer = null, pinsLoaded = false;
   function drawMap(){
-    $('mapList').innerHTML = PINS.map(function(p){ return '<div><b>' + esc(p.n) + '</b><span class="muted">' + esc(p.a) + '</span></div>'; }).join('');
-    if (mapMade) { setTimeout(function(){ mapMade.invalidateSize(); }, 50); return; }
+    if (REAL && !pinsLoaded) { pinsLoaded = true; api('pins').then(function(j){ SERVER.pins = j.pins || []; drawMap(); }).catch(function(){}); }
+    var pins = pinList();
+    $('mapList').innerHTML = pins.map(function(p){ return '<div><b>' + esc(p.n) + '</b><span class="muted">' + esc(p.a) + '</span></div>'; }).join('');
     if (typeof L === 'undefined') { $('map').innerHTML = '<div class="empty">지도를 불러오지 못했습니다. 아래 목록을 참고해 주십시오.</div>'; return; }
-    mapMade = L.map('map', { scrollWheelZoom: false }).setView([36.2, 127.8], 7);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(mapMade);
-    PINS.forEach(function(p){
-      L.circleMarker([p.lat, p.lng], { radius: p.real ? 11 : 8, color: '#fff', weight: 2, fillColor: p.real ? '#222222' : '#1a4f9c', fillOpacity: 1 })
-        .addTo(mapMade).bindPopup('<b>' + esc(p.n) + '</b><br>' + esc(p.a));
-    });
-    setTimeout(function(){ mapMade.invalidateSize(); }, 80);
+    if (!mapMade) {
+      mapMade = L.map('map', { scrollWheelZoom: false }).setView([36.2, 127.8], 7);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(mapMade);
+    }
+    if (mapLayer) mapMade.removeLayer(mapLayer);
+    mapLayer = L.layerGroup(pins.map(function(p){
+      return L.circleMarker([p.lat, p.lng], { radius: p.real ? 10 : 7, color: '#fff', weight: 2, fillColor: p.real ? '#222222' : '#1a4f9c', fillOpacity: 1 })
+        .bindPopup('<b>' + esc(p.n) + '</b><br>' + esc(p.a));
+    })).addTo(mapMade);
+    setTimeout(function(){ mapMade.invalidateSize(); }, 60);
   }
 
   /* =========================================================
      내 정보
      ========================================================= */
   function fillMe(){ $('meName').value = mem.me.name; $('meTel').value = mem.me.tel; $('meAddr').value = mem.me.addr; $('meMail').value = mem.me.mail; }
+  function pushProfile(withLogo){
+    if (!REAL) { var ok = save(); return Promise.resolve(ok); }
+    var p = { addr: mem.me.addr, tel: mem.me.tel, mail: mem.me.mail };
+    if (withLogo) p.logo = mem.me.logo;
+    return api('profile', { profile: p }).then(function(){ return true; });
+  }
   $('meSave').addEventListener('click', function(){
-    mem.me.name = $('meName').value.trim() || '거래처'; mem.me.tel = $('meTel').value.trim();
-    mem.me.addr = $('meAddr').value.trim(); mem.me.mail = $('meMail').value.trim();
-    var ok = save(); drawHead();
-    say($('meMsg'), ok ? 'ok' : 'err', ok ? '저장했습니다. 일정표 PDF에 바로 반영됩니다.' : '이 브라우저에서는 저장할 수 없어, 창을 닫으면 사라집니다.');
+    if (!REAL) mem.me.name = $('meName').value.trim() || '거래처';
+    mem.me.tel = $('meTel').value.trim(); mem.me.addr = $('meAddr').value.trim(); mem.me.mail = $('meMail').value.trim();
+    pushProfile(false).then(function(ok){
+      drawHead();
+      say($('meMsg'), ok ? 'ok' : 'err', ok ? '저장했습니다. 일정표 PDF에 바로 반영됩니다.' : '이 브라우저에서는 저장할 수 없어, 창을 닫으면 사라집니다.');
+    }).catch(function(e){ say($('meMsg'), 'err', e.message); });
   });
   $('meLogo').addEventListener('change', function(){
     var f = this.files && this.files[0]; if (!f) return;
@@ -1152,16 +1289,31 @@
         var k = Math.min(1, 480 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
         cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
         cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
-        mem.me.logo = cv.toDataURL('image/png'); save(); drawHead();
-        say($('meMsg'), 'ok', '로고를 넣었습니다.');
+        mem.me.logo = cv.toDataURL('image/png'); drawHead();
+        pushProfile(true).then(function(){ say($('meMsg'), 'ok', '로고를 넣었습니다.'); }).catch(function(e){ say($('meMsg'), 'err', e.message); });
       };
       im.onerror = function(){ say($('meMsg'), 'err', '그림을 읽지 못했습니다. 다른 파일로 다시 올려 주십시오.'); };
       im.src = rd.result;
     };
     rd.readAsDataURL(f);
   });
-  $('meLogoDel').addEventListener('click', function(){ mem.me.logo = ''; $('meLogo').value = ''; save(); drawHead(); say($('meMsg'), 'ok', '로고를 지웠습니다.'); });
-  $('meSample').addEventListener('click', function(){ var p = byId('spain-8days-barcelona') || LIST[0]; if (p) printItinerary(p, { price: true }); });
+  $('meLogoDel').addEventListener('click', function(){
+    mem.me.logo = ''; $('meLogo').value = ''; drawHead();
+    pushProfile(true).then(function(){ say($('meMsg'), 'ok', '로고를 지웠습니다.'); }).catch(function(e){ say($('meMsg'), 'err', e.message); });
+  });
+  $('meSample').addEventListener('click', function(){ var p = byId('spain-8days-barcelona') || LIST[0]; if (p) printItinerary(p, { sell: priceOf(p) || 0 }); });
+
+  $('pwForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = this, a = f.elements.old.value, b = f.elements.pw.value, c = f.elements.pw2.value, m = $('pwMsg');
+    if (b.length < 8) { say(m, 'err', '새 비밀번호는 8자 이상으로 정해 주십시오.'); return; }
+    if (b !== c) { say(m, 'err', '새 비밀번호 두 칸이 서로 다릅니다.'); return; }
+    api('pw', { old: a, pw: b }).then(function(j){
+      token = j.token; try { sessionStorage.setItem(TKEY, token); } catch(e){}
+      f.reset(); say(m, 'ok', '비밀번호를 바꿨습니다.');
+    }).catch(function(err){ say(m, 'err', err.message); });
+  });
+  $('logoutBtn').addEventListener('click', function(){ token = ''; try { sessionStorage.removeItem(TKEY); } catch(e){} showLogin(''); });
 
   $('copyKakao').addEventListener('click', function(){
     var b = this, done = function(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = 'ID 복사'; }, 1500); };
@@ -1169,7 +1321,7 @@
   });
 
   /* =========================================================
-     계약 동의 → 유포리아 (문의함 + 메일 + 카카오톡 알림)
+     계약 동의 (테스트 페이지) → 어드민 「거래처」 신청 목록 + 문의함 · 메일 · 카카오톡 알림
      ========================================================= */
   $('agForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -1178,52 +1330,87 @@
     for (var i = 0; i < need.length; i++) if (!v(need[i][0])) { say(msg, 'err', need[i][1] + '을(를) 적어 주십시오.'); f.elements[need[i][0]].focus(); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { say(msg, 'err', '이메일 주소를 다시 확인해 주십시오.'); f.elements.email.focus(); return; }
     if (!f.elements.ok1.checked || !f.elements.ok2.checked) { say(msg, 'err', '두 가지 동의 항목에 모두 표시해 주십시오.'); return; }
-    var when = new Date();
-    var body = {
-      name: '[거래처 계약 동의] ' + v('company') + ' / ' + v('person'),
-      phone: v('phone'), email: v('email'),
-      interest: '거래처 계약 동의 (거래처 코드 발급 요청)', people: '', date: '',
-      message: [
-        '■ 거래처 계약 조건 · 입금/취소 조건에 동의함',
-        '동의 일시: ' + ymd(when) + ' ' + pad(when.getHours()) + ':' + pad(when.getMinutes()),
-        '상호: ' + v('company'), '대표자: ' + v('ceo'),
-        '사업자등록번호: ' + (v('bizno') || '-'), '관광사업 등록번호: ' + (v('tourno') || '-'),
-        '주소: ' + v('addr'), '지역(지도): ' + (v('region') || '-'),
-        '담당자: ' + v('person'), '카카오톡: ' + (v('kakao') || '-'),
-        '전하는 말: ' + (v('memo') || '-'),
-        '→ 어드민에서 거래처 코드를 만들어 보내 주세요.'
-      ].join('\n')
-    };
+    var form = { ok1: true, ok2: true };
+    ['company','ceo','bizno','tourno','addr','region','person','phone','email','kakao','memo'].forEach(function(k){ form[k] = v(k); });
     btn.disabled = true; say(msg, 'ok', '보내는 중입니다…');
-    fetch(INQUIRY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok && j.ok !== false }; }); })
-      .then(function(r){
-        if (!r.ok) throw new Error('fail');
-        say(msg, 'ok', '동의 내용이 유포리아로 전달되었습니다. 확인 후 거래처 코드와 정식 페이지 주소를 ' + v('email') + ' (으)로 보내 드리겠습니다.');
+    api('apply', { form: form })
+      .then(function(){
+        say(msg, 'ok', '동의 내용이 유포리아로 전달되었습니다. 확인 후 거래처 코드와 정식 페이지 주소를 ' + form.email + ' (으)로 보내 드리겠습니다.');
         f.reset();
       })
-      .catch(function(){
+      .catch(function(err){
         btn.disabled = false;
-        say(msg, 'err', '전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 카카오톡 losnuevos · euforia@euforiatour.com 으로 알려 주십시오.');
+        say(msg, 'err', (err && err.message ? err.message + ' ' : '') + '계속 안 되면 카카오톡 losnuevos 또는 euforia@euforiatour.com 으로 알려 주십시오.');
       });
   });
 
   /* =========================================================
-     월별 프로모션 팝업
+     이달의 프로모션 알림
      ========================================================= */
   function closePop(){ $('pop').classList.remove('on'); }
   $('popClose').addEventListener('click', closePop);
   $('pop').addEventListener('click', function(e){ if (e.target === this) closePop(); });
-  $('popToday').addEventListener('click', function(){ mem.popDay = ymd(TODAY); save(); closePop(); });
+  $('popToday').addEventListener('click', function(){ mem.popDay = ymd(TODAY); if (REAL) { try { localStorage.setItem(PKEY, mem.popDay); } catch(e){} } else save(); closePop(); });
+  function maybePop(){
+    if (mem.popDay === ymd(TODAY)) return;
+    if (REAL) {
+      if (!SERVER.promo) return;
+      $('popT').textContent = SERVER.promo.title || '이달의 프로모션';
+      $('popBody').innerHTML = '<p style="margin:0;white-space:pre-line">' + esc(SERVER.promo.body) + '</p>';
+    }
+    $('popM').textContent = TODAY.getFullYear() + '년 ' + (TODAY.getMonth() + 1) + '월';
+    setTimeout(function(){ $('pop').classList.add('on'); $('popClose').focus(); }, 500);
+  }
+
+  /* =========================================================
+     로그인 (정식 페이지)
+     ========================================================= */
+  function showLogin(text){
+    document.body.classList.add('locked');
+    $('lgCode').textContent = CODE;
+    if (text) say($('lgMsg'), 'err', text); else $('lgMsg').className = 'msg';
+    setTimeout(function(){ $('lgPw').focus(); }, 50);
+  }
+  function enter(j){
+    SERVER.promo = j.promo || null;
+    var a = j.agency;
+    mem.me = { name: a.name, tel: a.tel, addr: a.addr, mail: a.mail, logo: a.logo };
+    RATE = { transfer: a.rates.transfer / 100, tour: a.rates.tour / 100, cruise: a.rates.cruise / 100 };
+    $('rT').textContent = a.rates.transfer + '%'; $('rG').textContent = a.rates.tour + '%'; $('rC').textContent = a.rates.cruise + '%';
+    document.body.classList.remove('locked');
+    drawHead(); fillMe(); drawChips(); drawList();
+    go((location.hash || '').replace('#', '') || 'guide', false);
+    api('quotes').then(function(q){ mem.quotes = q.quotes || []; redrawCurrent(); }).catch(function(){});
+    reloadServer();
+    maybePop();
+  }
+  $('lgForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = $('lgBtn'); btn.disabled = true;
+    api('login', { code: CODE, pw: $('lgPw').value })
+      .then(function(j){ token = j.token; try { sessionStorage.setItem(TKEY, token); } catch(e){} $('lgPw').value = ''; enter(j); })
+      .catch(function(err){ say($('lgMsg'), 'err', err.message); })
+      .then(function(){ btn.disabled = false; });
+  });
 
   /* =========================================================
      시작
      ========================================================= */
-  load(); drawHead(); fillMe(); drawChips(); drawList();
-  $('popM').textContent = TODAY.getFullYear() + '년 ' + (TODAY.getMonth() + 1) + '월';
-  go((location.hash || '').replace('#', '') || 'guide', false);
+  load();
   window.addEventListener('hashchange', function(){ go((location.hash || '').replace('#', ''), false); });
-  if (mem.popDay !== ymd(TODAY)) setTimeout(function(){ $('pop').classList.add('on'); $('popClose').focus(); }, 600);
+  if (REAL) {
+    document.body.classList.add('real');
+    document.title = '거래처 페이지 — 유포리아투어';
+    $('agCode').textContent = CODE; $('agCodeNote').textContent = '';
+    $('meName').readOnly = true;
+    try { token = sessionStorage.getItem(TKEY) || ''; } catch(e){}
+    if (token) api('me').then(enter).catch(function(){ showLogin(''); });
+    else showLogin('');
+  } else {
+    drawHead(); fillMe(); drawChips(); drawList();
+    go((location.hash || '').replace('#', '') || 'guide', false);
+    maybePop();
+  }
 })();
 </script>
 </body>

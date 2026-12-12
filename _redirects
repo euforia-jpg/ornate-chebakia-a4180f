@@ -116,3 +116,11 @@
 /logo/cruise/celebrity.svg         https://upload.wikimedia.org/wikipedia/commons/e/ec/Celebrity-Cruises-Logo.svg  200
 
 /my/*                                          /my.html  200
+
+# ─────────────────────────────────────────────────────────────
+# 거래처(대리점) 정식 페이지 — /partner/<거래처코드>   (2026-12)
+#   /partner 는 테스트 페이지(partner.html) 그대로이고,
+#   /partner/<코드> 로 들어오면 같은 파일이 비밀번호 로그인 화면으로 열립니다.
+#   거래처 코드와 비밀번호는 관리자 「거래처」 탭에서 만듭니다.
+# ─────────────────────────────────────────────────────────────
+/partner/*                                     /partner.html  200

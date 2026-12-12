@@ -757,6 +757,7 @@
     <button type="button" data-tab="pages">페이지 갱신</button>
     <button type="button" data-tab="inbox">문의함<span class="tab-badge" id="ibBadge" hidden>0</span></button>
     <a class="tab-link" href="https://script.google.com/a/macros/euforiatour.com/s/AKfycbyLga5fMxedO8cYZnEgS08lbSH5FJYlAQKxafHCReXoleZi2wqBXvc9E2zBBxcuC92p9Q/exec" target="_blank" rel="noopener" title="예약 관리는 통합앱 「🌐 웹 예약」에서 합니다 (같은 예약)">예약 관리 ↗<span class="tab-badge" id="bkBadge" hidden>0</span></a>
+    <button type="button" data-tab="partners">거래처</button>
     <button type="button" data-tab="stats">방문 통계</button>
     <button type="button" data-tab="deploy">배포 · 이력</button>
   </div>
@@ -1215,6 +1216,11 @@
       </div>
     </div>
 
+    <!-- ---------- 거래처 (대리점) — 화면은 partner-admin.html, 자료는 partner 함수 ---------- -->
+    <div class="panel" id="p-partners">
+      <iframe id="ptFrame" title="거래처 관리" style="width:100%;height:calc(100vh - 150px);min-height:640px;border:0;display:block;"></iframe>
+    </div>
+
     <!-- ---------- 방문 통계 ---------- -->
     <div class="panel" id="p-stats">
 
@@ -1531,6 +1537,7 @@
     if(name === 'inbox') renderInbox();
     if(name === 'bookings') bkLoad();
     if(name === 'stats') renderStats();
+    if(name === 'partners'){ var pf = $('ptFrame'); if(!pf.getAttribute('src')) pf.setAttribute('src', '/partner-admin.html'); }
   }
 
   function renderProducts(){
