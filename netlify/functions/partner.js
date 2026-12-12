@@ -235,8 +235,8 @@ async function 전체예약(s, 새로) {
 
 /* 문의함(홈페이지 예약문의)에서 모객 현황에 셀 것만 골라냅니다 */
 async function 문의함(s, today, 짝) {
-  const 상품표 = {};
-  (await 상품()).forEach(function (p) { 상품표[String(p.title).trim()] = p.id; });
+  const 상품표 = {}, 상품id = {};
+  (await 상품()).forEach(function (p) { 상품표[String(p.title).trim()] = p.id; 상품id[p.id] = true; });
   const 기준 = 하루더(today, -문의기간);
   const { blobs } = await s.ib.list({ prefix: 'inquiry/' });
   const keys = blobs.map(function (x) { return x.key; }).filter(function (k) {
@@ -250,11 +250,14 @@ async function 문의함(s, today, 짝) {
     const 이름 = String(n.이름 || '');
     if (/^\s*\[거래처/.test(이름)) continue;
     if (/테스트|test/i.test(이름 + ' ' + String(n.메시지 || ''))) continue;
-    const pid = 상품표[String(n.관심상품 || '').trim()], date = 날짜(n.희망일), pax = 인원수(n.인원);
+    /* 관심 상품: 홈페이지 상품 이름 그대로, 또는 「이름 (…/p/상품id)」 꼴(유포리아 연동 도구 · 메일 자동 반영) */
+    const 관심 = String(n.관심상품 || '').trim(), 주소 = 관심.match(/\/p\/([A-Za-z0-9-]+)/);
+    const pid = 상품표[관심] || (주소 && 상품id[주소[1]] ? 주소[1] : '') || 상품표[관심.replace(/\s*\([^()]*\)\s*$/, '')];
+    const date = 날짜(n.희망일), pax = 인원수(n.인원);
     if (!pid || !date || date < today || !pax) continue;
     const 같은손님 = [연락(n.이메일), 전화끝(n.연락처)].some(function (c) { return c && 짝[pid + '|' + date + '|' + c]; });
     if (같은손님) continue;
-    out.push({ code: 'inbox:' + k, pid: pid, date: date, pax: Math.min(pax, 60), status: 0, from: 'inbox', at: String(v.at || ''), first: 이름.trim().charAt(0), title: String(n.관심상품 || '').trim() });
+    out.push({ code: 'inbox:' + k, pid: pid, date: date, pax: Math.min(pax, 60), status: 0, from: 'inbox', at: String(v.at || ''), first: 이름.trim().charAt(0), title: 관심.replace(/\s*\([^()]*\)\s*$/, '') });
   }
   return out;
 }
