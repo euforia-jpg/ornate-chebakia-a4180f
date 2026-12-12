@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>거래처 페이지 (테스트) — 유포리아투어</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--
+  ===========================================================
+  거래처(대리점) 페이지 — 테스트판   https://toureplus.co.kr/partner
+  -----------------------------------------------------------
+  · 메뉴 · 사이트맵 어디에도 걸지 않고, 검색엔진에도 올리지 않습니다(noindex).
+  · 상품은 products.js 를 그대로 읽습니다. 홈페이지 상품·요금을 고치면 여기도 같이 바뀝니다.
+  · 테스트판에서 실제로 서버에 가는 것은 「계약 동의」 한 가지뿐입니다.
+      → /.netlify/functions/send-inquiry (예약문의와 같은 길: 문의함 + 메일 + 카카오톡 알림)
+    견적 저장 · 예약 요청 · 내 정보 · 로고는 이 기기(브라우저)에만 남습니다.
+  · 모객 현황 · 거래처 지도의 다른 거래처는 「예시」입니다.
+
+  커미션 처음 값 (어드민에서 거래처마다 조절 예정)
+      차량 & 기사 10% · 일반 투어 8% · 크루즈 5% · 가격 문의 상품은 견적 문의
+  ===========================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style id="eu-hangul">html{font-synthesis:none}</style>
+<style>
+  :root{
+    --violet:#4A6E86; --pink:#94634A; --orange:#8E6139; --teal:#52786C;
+    --navy:#24303A; --paper:#FFFFFF; --ink:#24303A; --muted:#64707A; --line:#E4E6E8;
+    --wash-violet:#EEF1F3; --wash-pink:#F4EFEA; --wash-orange:#F5F1EB; --wash-teal:#EDF1EF;
+    --radius:16px;
+    --head:'Kanit','Pretendard Variable',Pretendard,sans-serif;
+    --body:'Work Sans','Pretendard Variable',Pretendard,sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ background:#F6F6F6; color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.65;
+        -webkit-font-smoothing:antialiased; min-height:100vh; word-break:keep-all; }
+  a{ color:inherit; }
+  button{ font-family:inherit; }
+  h1,h2,h3,h4{ font-family:var(--head); font-weight:800; color:var(--navy); margin:0; line-height:1.25; }
+  .num{ font-variant-numeric:tabular-nums; }
+
+  /* ---------- 테스트 띠 ---------- */
+  .testbar{ background:var(--navy); color:#fff; font-size:13px; font-weight:600; padding:9px clamp(16px,4vw,48px);
+            display:flex; gap:10px 16px; align-items:center; flex-wrap:wrap; }
+  .testbar b{ background:var(--orange); border-radius:999px; padding:2px 10px; font-size:11.5px; letter-spacing:.04em; white-space:nowrap; }
+  .testbar a{ margin-left:auto; color:#fff; font-weight:800; white-space:nowrap; }
+
+  /* ---------- 머리 ---------- */
+  .top{ background:#fff; border-bottom:1px solid var(--line); }
+  .top-in{ max-width:1180px; margin:0 auto; padding:16px clamp(16px,4vw,32px); display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .ag{ display:flex; align-items:center; gap:13px; min-width:0; }
+  .ag-logo{ width:54px; height:54px; border-radius:14px; background:var(--wash-violet); border:1px solid var(--line);
+            display:flex; align-items:center; justify-content:center; overflow:hidden; flex:0 0 auto;
+            font-family:var(--head); font-weight:800; font-size:22px; color:var(--violet); }
+  .ag-logo img{ width:100%; height:100%; object-fit:contain; background:#fff; }
+  .ag-name{ font-family:var(--head); font-weight:800; font-size:21px; color:var(--navy); line-height:1.2; }
+  .ag-sub{ font-size:12.5px; color:var(--muted); font-weight:600; }
+  .ag-sub code{ font-family:inherit; background:var(--wash-orange); color:var(--orange); font-weight:800; border-radius:6px; padding:1px 7px; }
+  .by{ margin-left:auto; display:flex; align-items:center; gap:9px; font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .by img{ height:34px; width:auto; display:block; }
+
+  .tabs{ background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30; }
+  .tabs-in{ max-width:1180px; margin:0 auto; padding:0 clamp(8px,3vw,24px); display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  .tabs-in::-webkit-scrollbar{ display:none; }
+  .tabs button{ all:unset; cursor:pointer; white-space:nowrap; padding:13px 13px 11px; font-size:14px; font-weight:700; color:var(--muted);
+                border-bottom:3px solid transparent; }
+  .tabs button:hover{ color:var(--navy); }
+  .tabs button.on{ color:var(--navy); border-bottom-color:var(--orange); }
+  .tabs button.cta{ color:var(--orange); }
+  .tabs button:focus-visible{ outline:2px solid var(--violet); outline-offset:-2px; border-radius:6px; }
+
+  main{ max-width:1180px; margin:0 auto; padding:26px clamp(16px,4vw,32px) 120px; }
+  .view{ display:none; }
+  .view.on{ display:block; }
+  .head{ margin-bottom:18px; }
+  .head h1{ font-size:clamp(23px,3vw,30px); }
+  .head p{ margin:7px 0 0; color:var(--muted); max-width:760px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .card + .card{ margin-top:14px; }
+  .card h2{ font-size:18px; margin-bottom:10px; }
+  .card h3{ font-size:15.5px; margin:16px 0 6px; }
+  .muted{ color:var(--muted); font-size:13.5px; }
+  .tag{ display:inline-block; font-size:11.5px; font-weight:800; border-radius:999px; padding:2px 9px; white-space:nowrap; }
+  .tag.ok{ background:var(--wash-teal); color:#2F5C4E; }
+  .tag.wait{ background:var(--wash-orange); color:var(--orange); }
+  .tag.ex{ background:#EFEFEF; color:#6b7280; }
+  .tag.blue{ background:var(--wash-violet); color:var(--violet); }
+  .btn{ all:unset; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px; box-sizing:border-box;
+        min-height:42px; padding:0 17px; border-radius:11px; font-size:14px; font-weight:800; background:var(--navy); color:#fff; text-align:center; }
+  .btn:hover{ background:#111a21; }
+  .btn.line{ background:#fff; color:var(--navy); box-shadow:inset 0 0 0 1.5px var(--line); }
+  .btn.line:hover{ background:var(--wash-violet); }
+  .btn.warm{ background:var(--orange); }
+  .btn.warm:hover{ background:#74502f; }
+  .btn.sm{ min-height:34px; padding:0 12px; font-size:13px; border-radius:9px; }
+  .btn:focus-visible{ outline:2px solid var(--violet); outline-offset:2px; }
+  .btn[disabled]{ opacity:.5; cursor:default; }
+  .note{ background:var(--wash-orange); border-radius:12px; padding:12px 14px; font-size:13.5px; color:#5d4326; }
+  .note b{ color:var(--orange); }
+
+  /* ---------- 사용설명 ---------- */
+  .hero{ background:var(--navy); color:#fff; border-radius:20px; padding:clamp(22px,4vw,36px); margin-bottom:16px; }
+  .hero h1{ color:#fff; font-size:clamp(24px,3.4vw,34px); }
+  .hero p{ margin:10px 0 0; color:rgba(255,255,255,.82); max-width:720px; }
+  .hero .row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .hero .btn{ background:#fff; color:var(--navy); }
+  .hero .btn.warm{ background:var(--orange); color:#fff; }
+  .steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+  .step{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:17px; }
+  .step i{ font-style:normal; display:inline-flex; width:30px; height:30px; border-radius:50%; background:var(--wash-orange); color:var(--orange);
+           align-items:center; justify-content:center; font-family:var(--head); font-weight:800; margin-bottom:9px; }
+  .step h3{ font-size:15.5px; margin:0 0 5px; }
+  .step p{ margin:0; font-size:13.5px; color:var(--muted); }
+  .flow{ list-style:none; margin:0; padding:0; counter-reset:f; }
+  .flow li{ counter-increment:f; position:relative; padding:0 0 14px 40px; }
+  .flow li::before{ content:counter(f); position:absolute; left:0; top:0; width:27px; height:27px; border-radius:50%; background:var(--navy); color:#fff;
+                    font-family:var(--head); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .flow li:not(:last-child)::after{ content:''; position:absolute; left:13px; top:29px; bottom:2px; width:1.5px; background:var(--line); }
+  .flow b{ display:block; }
+  .flow span{ color:var(--muted); font-size:13.5px; }
+
+  /* ---------- 상품목록 ---------- */
+  .tools{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .chips button{ all:unset; cursor:pointer; padding:7px 13px; border-radius:999px; font-size:13px; font-weight:700; background:#fff; color:var(--muted);
+                 box-shadow:inset 0 0 0 1.5px var(--line); }
+  .chips button.on{ background:var(--navy); color:#fff; box-shadow:none; }
+  .chips button:focus-visible{ outline:2px solid var(--violet); outline-offset:2px; }
+  .search{ flex:1 1 200px; min-width:0; height:38px; border:1.5px solid var(--line); border-radius:10px; padding:0 12px; font:inherit; font-size:14px; background:#fff; }
+  .plist{ display:grid; gap:10px; }
+  .prow{ all:unset; cursor:pointer; box-sizing:border-box; display:grid; grid-template-columns:92px minmax(0,1fr) auto auto auto; gap:14px; align-items:center;
+         background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px 10px 10px; width:100%; }
+  .prow:hover{ border-color:var(--violet); box-shadow:0 6px 18px -12px rgba(36,48,58,.5); }
+  .prow:focus-visible{ outline:2px solid var(--violet); outline-offset:2px; }
+  .prow .ph{ width:92px; height:68px; border-radius:10px; background:var(--wash-violet) center/cover no-repeat; }
+  .prow h3{ font-family:var(--body); font-weight:800; font-size:14.5px; line-height:1.4; }
+  .prow .meta{ font-size:12.5px; color:var(--muted); margin-top:3px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .money{ text-align:right; min-width:104px; }
+  .money small{ display:block; font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
+  .money b{ font-family:var(--head); font-size:18px; font-weight:800; color:var(--navy); white-space:nowrap; }
+  .money.com b{ color:var(--orange); }
+  .money em{ font-style:normal; font-size:13px; font-weight:800; color:var(--muted); }
+  .prow .go{ font-size:12.5px; font-weight:800; color:var(--violet); white-space:nowrap; }
+  .empty{ text-align:center; color:var(--muted); padding:36px 10px; }
+
+  /* ---------- 상품 상세 (창) ---------- */
+  .modal{ position:fixed; inset:0; z-index:60; background:rgba(20,26,32,.55); display:none; align-items:flex-start; justify-content:center; padding:24px 12px; overflow-y:auto; }
+  .modal.on{ display:flex; }
+  .sheet{ background:#fff; border-radius:20px; width:100%; max-width:1040px; position:relative; }
+  .sheet .x{ all:unset; cursor:pointer; position:absolute; top:12px; right:12px; z-index:3; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.92);
+             display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:var(--navy); box-shadow:0 2px 8px rgba(0,0,0,.18); }
+  .sheet .x:focus-visible{ outline:2px solid var(--violet); }
+  .d-cover{ height:200px; border-radius:20px 20px 0 0; background:var(--violet) center/cover no-repeat; position:relative; }
+  .d-cover::after{ content:''; position:absolute; inset:0; border-radius:20px 20px 0 0; background:linear-gradient(to top,rgba(20,26,32,.82),rgba(20,26,32,.05) 70%); }
+  .d-cover div{ position:absolute; left:22px; right:60px; bottom:16px; z-index:2; color:#fff; }
+  .d-cover h2{ color:#fff; font-size:clamp(19px,2.6vw,25px); }
+  .d-cover span{ font-size:12.5px; font-weight:700; opacity:.85; }
+  .d-body{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr); gap:22px; padding:22px; }
+  .d-body h3{ font-size:15.5px; margin:18px 0 8px; }
+  .d-body h3:first-child{ margin-top:0; }
+  .lead{ margin:0; color:#3c4852; font-size:14px; }
+  .days{ list-style:none; margin:0; padding:0; }
+  .days li{ display:grid; grid-template-columns:58px minmax(0,1fr); gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .days li:last-child{ border-bottom:0; }
+  .days .d{ font-family:var(--head); font-weight:800; font-size:13px; color:var(--orange); padding-top:1px; }
+  .days b{ display:block; font-size:14.5px; }
+  .days span{ display:block; font-size:13px; color:var(--muted); }
+  .ul{ margin:0; padding-left:18px; font-size:13.5px; color:#3c4852; }
+  .ul li{ margin:2px 0; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .side{ align-self:start; position:sticky; top:12px; background:var(--navy); color:#fff; border-radius:16px; padding:17px; }
+  .side h4{ color:#fff; font-size:14px; margin-bottom:9px; }
+  .fare{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+  .fare div{ background:rgba(255,255,255,.08); border-radius:11px; padding:10px 11px; }
+  .fare small{ display:block; font-size:11px; font-weight:700; color:rgba(255,255,255,.6); }
+  .fare b{ font-family:var(--head); font-size:20px; font-weight:800; }
+  .fare .c b{ color:#F2C9A8; }
+  .cal-nav{ display:flex; align-items:center; justify-content:space-between; margin-bottom:7px; }
+  .cal-nav button{ all:unset; cursor:pointer; width:28px; height:28px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; border-radius:8px; }
+  .cal-nav button:hover{ background:rgba(255,255,255,.14); }
+  .cal-nav button:focus-visible{ outline:2px solid #fff; }
+  .cal-nav .lbl{ font-size:13px; font-weight:800; }
+  .cal-dow,.cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); text-align:center; }
+  .cal-dow{ font-size:10px; color:rgba(255,255,255,.45); font-weight:800; margin-bottom:4px; }
+  .cal-grid{ gap:3px; }
+  .cal-day{ all:unset; cursor:pointer; position:relative; height:36px; border-radius:8px; font-size:12px; font-weight:700; color:rgba(255,255,255,.88);
+            display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(82,120,108,.2); }
+  .cal-day:hover{ background:rgba(82,120,108,.42); }
+  .cal-day:focus-visible{ outline:2px solid #fff; }
+  .cal-day.empty{ visibility:hidden; }
+  .cal-day.past{ background:none; color:rgba(255,255,255,.22); cursor:default; }
+  .cal-day i{ font-style:normal; font-size:8.5px; font-weight:800; line-height:1; color:#F2C9A8; }
+  .cal-day.go i{ color:#A9E0C6; }
+  .cal-day.sel{ background:linear-gradient(90deg,var(--pink),var(--orange)); color:#fff; }
+  .cal-day.sel i{ color:#fff; }
+  .cal-key{ font-size:10.5px; color:rgba(255,255,255,.55); margin:7px 0 0; }
+  .picked{ margin:10px 0; padding:10px 11px; border-radius:11px; background:rgba(255,255,255,.08); font-size:13px; min-height:44px; }
+  .picked b{ display:block; font-size:14px; }
+  .fld{ display:block; margin-bottom:9px; }
+  .fld span{ display:block; font-size:12px; font-weight:700; margin-bottom:4px; color:var(--muted); }
+  .side .fld span{ color:rgba(255,255,255,.65); }
+  .fld input,.fld select,.fld textarea{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:9px 11px; font:inherit; font-size:14px; background:#fff; color:var(--ink); }
+  .fld textarea{ min-height:74px; resize:vertical; }
+  .fld input:focus,.fld select:focus,.fld textarea:focus,.search:focus{ outline:2px solid var(--violet); outline-offset:1px; }
+  .pax{ display:flex; align-items:center; gap:8px; }
+  .pax button{ all:unset; cursor:pointer; width:34px; height:34px; border-radius:9px; background:rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; }
+  .pax button:focus-visible{ outline:2px solid #fff; }
+  .pax b{ min-width:44px; text-align:center; font-family:var(--head); font-size:18px; }
+  .sum{ font-size:13px; color:rgba(255,255,255,.8); margin:10px 0; display:grid; grid-template-columns:1fr auto; gap:3px 10px; }
+  .sum b{ text-align:right; color:#fff; }
+  .side .btn{ width:100%; margin-top:7px; background:#fff; color:var(--navy); }
+  .side .btn.warm{ background:var(--orange); color:#fff; }
+  .side .btn.ghost{ background:rgba(255,255,255,.12); color:#fff; }
+  .chk{ display:flex; gap:7px; align-items:flex-start; font-size:12.5px; color:rgba(255,255,255,.75); margin-top:9px; cursor:pointer; }
+  .chk input{ margin-top:3px; }
+
+  /* ---------- 표 ---------- */
+  .tbl-wrap{ overflow-x:auto; }
+  table{ border-collapse:collapse; width:100%; font-size:14px; }
+  th,td{ text-align:left; padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ font-size:12px; font-weight:800; color:var(--muted); white-space:nowrap; background:#FAFAFA; }
+  td.r,th.r{ text-align:right; white-space:nowrap; }
+  td.c,th.c{ text-align:center; white-space:nowrap; }
+  tr.grp td{ background:var(--wash-violet); font-weight:800; font-size:13.5px; }
+  .kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
+  .kpi small{ display:block; font-size:12px; font-weight:700; color:var(--muted); }
+  .kpi b{ font-family:var(--head); font-size:24px; font-weight:800; }
+  .bar{ height:7px; border-radius:99px; background:#ECECEC; overflow:hidden; min-width:70px; }
+  .bar i{ display:block; height:100%; background:var(--orange); }
+  .bar.full i{ background:var(--teal); }
+
+  /* ---------- 지도 ---------- */
+  #map{ height:440px; border-radius:14px; border:1px solid var(--line); background:var(--wash-violet); z-index:1; }
+  .maplist{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-top:12px; }
+  .maplist div{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13.5px; }
+  .maplist b{ display:block; }
+
+  /* ---------- 조건 · 계약 ---------- */
+  .acct{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+  .acct div{ border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .acct small{ display:block; font-size:12px; font-weight:700; color:var(--muted); }
+  .acct b{ display:block; font-size:16px; font-variant-numeric:tabular-nums; letter-spacing:.01em; }
+  .ol{ margin:0; padding-left:20px; }
+  .ol li{ margin:5px 0; }
+  .contract{ max-height:380px; overflow-y:auto; border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#FCFCFC; font-size:13.5px; }
+  .contract h4{ font-family:var(--body); font-size:14px; margin:14px 0 4px; }
+  .contract h4:first-child{ margin-top:0; }
+  .contract p{ margin:0 0 4px; }
+  .grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0 14px; }
+  .agree{ display:flex; gap:9px; align-items:flex-start; font-size:14px; margin:8px 0; cursor:pointer; }
+  .agree input{ margin-top:4px; width:17px; height:17px; flex:0 0 auto; }
+  .msg{ margin-top:12px; border-radius:12px; padding:12px 14px; font-size:14px; font-weight:600; display:none; }
+  .msg.ok{ display:block; background:var(--wash-teal); color:#2F5C4E; }
+  .msg.err{ display:block; background:#FBEDEB; color:#A23A3A; }
+
+  /* ---------- 연락 ---------- */
+  .sos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; }
+  .sos .card{ margin:0; }
+  .sos dl{ margin:8px 0 0; display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:14px; }
+  .sos dt{ color:var(--muted); font-weight:700; font-size:13px; white-space:nowrap; }
+  .sos dd{ margin:0; font-weight:600; overflow-wrap:anywhere; }
+  .fab{ position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:40; display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+  .fab a,.fab button{ all:unset; cursor:pointer; display:flex; align-items:center; gap:8px; height:46px; padding:0 16px; border-radius:999px; font-size:14px; font-weight:800;
+                      box-shadow:0 8px 22px -8px rgba(0,0,0,.45); }
+  .fab .kk{ background:#FEE500; color:#191600; }
+  .fab .em{ background:var(--navy); color:#fff; }
+  .fab a:focus-visible,.fab button:focus-visible{ outline:2px solid var(--violet); outline-offset:2px; }
+
+  /* ---------- 프로모션 팝업 ---------- */
+  .pop{ position:fixed; inset:0; z-index:70; background:rgba(20,26,32,.55); display:none; align-items:center; justify-content:center; padding:16px; }
+  .pop.on{ display:flex; }
+  .pop-in{ background:#fff; border-radius:20px; max-width:420px; width:100%; overflow:hidden; }
+  .pop-top{ background:linear-gradient(135deg,var(--pink),var(--orange)); color:#fff; padding:22px 22px 18px; }
+  .pop-top small{ font-weight:800; letter-spacing:.1em; font-size:11.5px; opacity:.9; }
+  .pop-top h2{ color:#fff; font-size:22px; margin-top:4px; }
+  .pop-body{ padding:18px 22px 6px; font-size:14px; }
+  .pop-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 22px 18px; }
+  .pop-foot button{ all:unset; cursor:pointer; font-size:13px; font-weight:700; color:var(--muted); padding:8px 2px; }
+  .pop-foot button.close{ background:var(--navy); color:#fff; border-radius:10px; padding:9px 18px; font-weight:800; }
+  .pop-foot button:focus-visible{ outline:2px solid var(--violet); outline-offset:2px; }
+
+  footer{ border-top:1px solid var(--line); background:#fff; padding:20px clamp(16px,4vw,32px) 90px; font-size:12.5px; color:var(--muted); text-align:center; }
+
+  @media (max-width:860px){
+    .d-body{ grid-template-columns:1fr; }
+    .side{ position:static; }
+    .prow{ grid-template-columns:72px minmax(0,1fr) auto; row-gap:8px; }
+    .prow .ph{ width:72px; height:58px; grid-row:1 / span 2; }
+    .prow .t{ grid-column:2 / -1; }
+    .prow .money{ text-align:left; min-width:0; }
+    .prow .go{ display:none; }
+    .two{ grid-template-columns:1fr; }
+    .by span{ display:none; }
+    .fab .em span{ display:none; }
+  }
+
+  /* ---------- 인쇄 (일정표 · 여행티켓 PDF) ---------- */
+  #print{ display:none; }
+  @media print{
+    @page{ size:A4; margin:14mm 14mm 16mm; }
+    body{ background:#fff; font-size:11pt; }
+    body > *:not(#print){ display:none !important; }
+    #print{ display:block; color:#1c242b; }
+    .p-head{ display:flex; align-items:center; gap:14px; border-bottom:2px solid #24303A; padding-bottom:10px; margin-bottom:16px; }
+    .p-head img{ max-height:54px; max-width:150px; object-fit:contain; }
+    .p-head .n{ font-family:var(--head); font-weight:800; font-size:17pt; color:#24303A; }
+    .p-head .a{ font-size:9pt; color:#55606a; margin-left:auto; text-align:right; line-height:1.5; }
+    .p-kind{ font-size:9pt; font-weight:800; letter-spacing:.14em; color:#8E6139; }
+    .p-title{ font-family:var(--head); font-weight:800; font-size:19pt; color:#24303A; margin:2px 0 6px; line-height:1.25; }
+    .p-lead{ font-size:10.5pt; color:#3c4852; margin:0 0 12px; }
+    .p-info{ width:100%; border-collapse:collapse; margin:0 0 14px; font-size:10.5pt; }
+    .p-info th,.p-info td{ border:1px solid #d9dde0; padding:6px 9px; background:none; }
+    .p-info th{ width:22%; background:#F3F4F5; font-size:10pt; color:#24303A; }
+    .p-h{ font-family:var(--head); font-weight:800; font-size:12.5pt; color:#24303A; margin:16px 0 6px; border-left:4px solid #8E6139; padding-left:8px; }
+    .p-day{ display:grid; grid-template-columns:23mm 1fr; gap:10px; padding:7px 0; border-bottom:1px solid #e2e5e7; break-inside:avoid; }
+    .p-day .d{ font-weight:800; color:#8E6139; font-size:10.5pt; }
+    .p-day b{ display:block; font-size:11pt; }
+    .p-day span{ display:block; font-size:10pt; color:#55606a; }
+    .p-two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; break-inside:avoid; }
+    .p-two ul,.p-ul{ margin:0; padding-left:16px; font-size:10pt; }
+    .p-foot{ margin-top:18px; border-top:1px solid #24303A; padding-top:8px; font-size:9.5pt; color:#55606a; break-inside:avoid; }
+    .p-foot b{ color:#24303A; }
+    .p-ticket{ border:2px solid #24303A; border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="testbar">
+  <b>테스트 페이지</b>
+  <span>거래처 페이지를 미리 보시는 화면입니다. 계약 조건에 동의하시면 유포리아에서 거래처 코드를 만들어 정식 페이지를 보내 드립니다.</span>
+  <a href="#agree" data-go="agree">계약 동의하기 →</a>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="ag">
+      <div class="ag-logo" id="agLogo"></div>
+      <div>
+        <div class="ag-name" id="agName"></div>
+        <div class="ag-sub">거래처 코드 <code id="agCode">TEST-0000</code> · 테스트용</div>
+      </div>
+    </div>
+    <div class="by"><span>Operated by</span><img src="/logo-euforia.png" alt="유포리아투어"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="거래처 메뉴">
+  <div class="tabs-in" id="tabs">
+    <button type="button" data-go="guide">사용설명</button>
+    <button type="button" data-go="products">상품목록</button>
+    <button type="button" data-go="board">모객 현황</button>
+    <button type="button" data-go="quotes">내 견적</button>
+    <button type="button" data-go="tickets">손님 여행티켓</button>
+    <button type="button" data-go="terms">입금 · 취소 조건</button>
+    <button type="button" data-go="map">거래처 지도</button>
+    <button type="button" data-go="contact">비상연락망</button>
+    <button type="button" data-go="me">내 정보</button>
+    <button type="button" data-go="agree" class="cta">계약 동의</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ======================= 사용설명 ======================= -->
+  <section class="view" id="v-guide">
+    <div class="hero">
+      <h1>유포리아 상품을 귀사 이름으로 판매하세요</h1>
+      <p>스페인 · 포르투갈 현지에서 직접 운영하는 유포리아투어의 상품을, 귀사 로고와 주소가 들어간 일정표로 손님께 바로 보내실 수 있습니다. 한 명, 두 명 손님도 받으세요. 전체 거래처의 손님을 합쳐 4명이 되면 출발이 확정됩니다.</p>
+      <div class="row">
+        <button type="button" class="btn warm" data-go="products">상품 보러 가기</button>
+        <button type="button" class="btn" data-go="agree">계약 동의하고 코드 받기</button>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><i>1</i><h3>상품 고르기</h3><p>「상품목록」에서 상품을 누르면 일정, 홈페이지 요금, 커미션 금액이 함께 보입니다.</p></div>
+      <div class="step"><i>2</i><h3>일정표 PDF 보내기</h3><p>「일정표 PDF」를 누르면 귀사 로고 · 주소 · 연락처가 들어간 일정표가 만들어집니다. 로고는 「내 정보」에서 올립니다.</p></div>
+      <div class="step"><i>3</i><h3>날짜별 모객 확인</h3><p>달력과 「모객 현황」에서 날짜별로 지금 몇 명이 모였는지, 출발이 확정됐는지 확인합니다.</p></div>
+      <div class="step"><i>4</i><h3>견적 저장 · 예약 요청</h3><p>날짜와 인원을 넣어 견적을 저장하고, 손님이 결정하면 「예약 요청」을 누릅니다. 유포리아가 확인해 확정합니다.</p></div>
+      <div class="step"><i>5</i><h3>여행티켓 전달</h3><p>확정된 예약은 「손님 여행티켓」에 올라오며, 귀사 이름으로 인쇄하거나 PDF로 손님께 보냅니다.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>정식 거래처가 되는 순서</h2>
+      <ol class="flow">
+        <li><b>테스트 페이지 둘러보기</b><span>지금 보시는 화면입니다. 모든 기능을 눌러 보실 수 있고, 실제로 접수되는 것은 없습니다.</span></li>
+        <li><b>계약 조건 동의</b><span>「계약 동의」에서 조건을 확인하고 동의하시면 유포리아로 자동 전달됩니다.</span></li>
+        <li><b>거래처 코드 발급</b><span>유포리아가 확인한 뒤 귀사 전용 거래처 코드와 정식 페이지 주소를 보내 드립니다.</span></li>
+        <li><b>판매 시작</b><span>정식 페이지에서 예약을 요청하시면 유포리아가 바로 알림을 받고 확정해 드립니다.</span></li>
+      </ol>
+      <div class="note"><b>테스트 페이지 안내</b> · 이 화면의 견적 · 예약 요청 · 내 정보는 지금 쓰시는 기기에만 저장됩니다. 모객 현황의 숫자와 지도의 다른 거래처는 화면 이해를 돕는 예시입니다.</div>
+    </div>
+  </section>
+
+  <!-- ======================= 상품목록 ======================= -->
+  <section class="view" id="v-products">
+    <div class="head">
+      <h1>상품목록</h1>
+      <p>유포리아 홈페이지와 같은 상품 · 같은 요금입니다. 요금 옆에 1인 기준 커미션 금액을 함께 표시합니다.</p>
+    </div>
+    <div class="tools">
+      <div class="chips" id="pChips"></div>
+      <input class="search" id="pSearch" type="search" placeholder="도시 · 상품 이름으로 찾기" aria-label="상품 찾기">
+    </div>
+    <div class="plist" id="pList"></div>
+  </section>
+
+  <!-- ======================= 모객 현황 ======================= -->
+  <section class="view" id="v-board">
+    <div class="head">
+      <h1>모객 현황</h1>
+      <p>유포리아와 전체 거래처의 문의 · 예약 손님을 상품별 · 출발일별로 합쳐서 보여 드립니다. 예약 손님이 4명 이상이면 출발이 확정됩니다. 다른 거래처의 이름과 손님 정보는 보이지 않습니다.</p>
+    </div>
+    <div class="kpis" id="bKpis"></div>
+    <div class="card">
+      <div class="tools" style="margin-bottom:8px">
+        <div class="chips" id="bChips"></div>
+      </div>
+      <div class="tbl-wrap"><table id="bTable"></table></div>
+      <p class="muted" style="margin:10px 0 0">「우리」는 귀사가 요청한 인원입니다. 테스트 페이지의 숫자는 예시이며, 이 화면에서 예약 요청을 해 보시면 귀사 인원이 바로 더해집니다.</p>
+    </div>
+  </section>
+
+  <!-- ======================= 내 견적 ======================= -->
+  <section class="view" id="v-quotes">
+    <div class="head">
+      <h1>내 견적</h1>
+      <p>상품 화면에서 저장한 견적과 예약 요청이 모입니다. 견적마다 귀사 이름의 일정표 PDF를 다시 만들 수 있습니다.</p>
+    </div>
+    <div class="card"><div class="tbl-wrap"><table id="qTable"></table></div><div class="empty" id="qEmpty">아직 저장한 견적이 없습니다. 「상품목록」에서 상품을 고르고 날짜 · 인원을 넣어 「견적 저장」을 눌러 보세요.</div></div>
+  </section>
+
+  <!-- ======================= 손님 여행티켓 ======================= -->
+  <section class="view" id="v-tickets">
+    <div class="head">
+      <h1>손님 여행티켓</h1>
+      <p>유포리아가 확정한 예약은 여행티켓으로 올라옵니다. 귀사 이름과 연락처, 현지 비상연락처가 함께 들어가며 인쇄하거나 PDF로 저장해 손님께 전달합니다.</p>
+    </div>
+    <div class="card"><div class="tbl-wrap"><table id="tTable"></table></div></div>
+  </section>
+
+  <!-- ======================= 입금 · 취소 조건 ======================= -->
+  <section class="view" id="v-terms">
+    <div class="head">
+      <h1>입금 · 취소 조건</h1>
+      <p>유포리아 홈페이지의 입금 안내 · 취소 환불 규정과 같은 기준입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>입금 계좌</h2>
+      <div class="acct">
+        <div><small>우리은행 · 한국 원화</small><b>1005-104-339104</b>예금주 유포리아투어</div>
+        <div><small>우리은행 · 한국 유로 계좌</small><b>1081-100-985359</b>예금주 유포리아투어</div>
+        <div><small>La Caixa Bank · 스페인 유로</small><b>ES77 2100 1441 6002 0052 4954</b>SWIFT CAIXESBBXXX · Euforia Das Nuvens S.L</div>
+      </div>
+      <h3>입금 조건</h3>
+      <ol class="ol">
+        <li>예약금은 총 요금의 30%이며, 예약금 입금이 확인된 시점에 예약이 확정됩니다. 입금 전에는 좌석 · 차량 · 객실이 확보되지 않습니다.</li>
+        <li>잔금 70%는 여행 시작 14일 전까지 입금합니다. 출발 14일 이내 예약은 전액을 한 번에 입금합니다.</li>
+        <li>잔금이 기한까지 입금되지 않으면 사전 통보 후 예약이 취소될 수 있으며, 이 경우 취소 수수료 규정이 그대로 적용됩니다.</li>
+        <li>입금자명(메모)에 예약번호를 적고, 입금 후 확인 요청을 남겨 주십시오. 확인은 영업일 기준 1~2일이 걸립니다.</li>
+        <li>송금 · 환전 수수료는 송금인이 부담하며, 유포리아 계좌에 실제 입금된 금액을 기준으로 합니다.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>취소 수수료</h2>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>취소 통보 시점 (여행 개시일 기준)</th><th class="r">수수료</th></tr>
+          <tr><td>30일 전까지</td><td class="r">계약금 환급 (선발권 티켓 등 실비 제외)</td></tr>
+          <tr><td>29~20일 전</td><td class="r">여행요금의 10%</td></tr>
+          <tr><td>19~10일 전</td><td class="r">여행요금의 15%</td></tr>
+          <tr><td>9~8일 전</td><td class="r">여행요금의 20%</td></tr>
+          <tr><td>7~1일 전</td><td class="r">여행요금의 30%</td></tr>
+          <tr><td>당일</td><td class="r">여행요금의 50%</td></tr>
+        </table>
+      </div>
+      <h3>적용 기준</h3>
+      <ol class="ol">
+        <li>본 상품은 해외여행 특별약관이 적용됩니다.</li>
+        <li>취소일은 영업일 기준으로 계산하며, 토 · 일요일과 공휴일은 일수에서 제외합니다.</li>
+        <li>영업일 17시 이후 또는 주말 · 공휴일에 접수된 취소는 다음 영업일에 접수된 것으로 봅니다.</li>
+        <li>수수료는 총 결제금액 기준이며, 할인 상품은 할인 적용 전 금액을 기준으로 합니다.</li>
+        <li>취소는 이메일 또는 카카오톡 서면 접수만 인정하며, 전화 · 구두 통보는 접수로 보지 않습니다.</li>
+        <li>이미 발권 · 결제된 입장권, 기차 · 항공권, 공연 · 경기 티켓, 호텔 · 차량 위약금은 취소 시점과 관계없이 실비로 별도 청구합니다.</li>
+        <li>출발 당일 미도착(노쇼)이나 여행 중 중도 포기는 당일 취소로 보며, 미사용 서비스는 환불하지 않습니다.</li>
+        <li>날짜 · 인원 · 일정 변경은 기존 예약의 취소 후 재예약으로 처리할 수 있으며, 변경으로 생긴 추가 비용은 거래처가 부담합니다.</li>
+        <li>손님에 대한 취소 규정 안내와 수수료 수납은 거래처의 책임이며, 유포리아는 거래처에 수수료를 청구합니다.</li>
+        <li>커미션은 행사 종료와 잔금 완납이 확인된 예약에만 지급하며, 취소된 예약에는 지급하지 않습니다.</li>
+        <li>크루즈 · 경기 티켓 등 선사 · 공급사 규정이 따로 있는 상품은 그 규정이 우선합니다.</li>
+      </ol>
+      <p class="muted" style="margin:10px 0 0">출발 확정 인원(4명)이 모이지 않아 유포리아가 행사를 취소하는 경우에는 받은 금액을 전액 환불합니다.</p>
+    </div>
+  </section>
+
+  <!-- ======================= 거래처 지도 ======================= -->
+  <section class="view" id="v-map">
+    <div class="head">
+      <h1>거래처 지도</h1>
+      <p>유포리아 상품을 함께 판매하는 거래처를 지도에서 보실 수 있습니다. 정식 거래처가 되시면 귀사도 지도에 표시됩니다.</p>
+    </div>
+    <div id="map" role="img" aria-label="거래처 위치 지도"></div>
+    <div class="maplist" id="mapList"></div>
+  </section>
+
+  <!-- ======================= 비상연락망 ======================= -->
+  <section class="view" id="v-contact">
+    <div class="head">
+      <h1>비상연락망</h1>
+      <p>한국 낮 시간은 서울 사무실로, 그 밖의 시간과 여행 중 급한 일은 현지로 연락 주십시오. 두 곳을 합쳐 24시간 연락이 됩니다.</p>
+    </div>
+    <div class="sos">
+      <div class="card">
+        <span class="tag blue">서울 사무실</span>
+        <h2 style="margin-top:8px">김동욱 소장</h2>
+        <dl>
+          <dt>전화</dt><dd><a href="tel:07077058989">070-7705-8989</a></dd>
+          <dt>이메일</dt><dd><a href="mailto:ice147@naver.com">ice147@naver.com</a></dd>
+          <dt>주소</dt><dd>서울특별시 강서구 마곡중앙로 161-17 보타닉파크타워1차 1017호</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <span class="tag wait">스페인 현지</span>
+        <h2 style="margin-top:8px">김이현 소장</h2>
+        <dl>
+          <dt>카카오톡</dt><dd>losnuevos <button type="button" class="btn line sm" id="copyKakao" style="margin-left:6px">ID 복사</button></dd>
+          <dt>전화</dt><dd><a href="tel:+34611209095">+34 611 209 095</a></dd>
+          <dt>이메일</dt><dd><a href="mailto:euforia@euforiatour.com">euforia@euforiatour.com</a></dd>
+          <dt>연락 방법</dt><dd>현지는 카카오톡 또는 이메일이 가장 빠릅니다.</dd>
+        </dl>
+        <a class="btn" style="margin-top:14px;background:#FEE500;color:#191600" href="https://pf.kakao.com/_BSxggn/chat" target="_blank" rel="noopener">카카오톡으로 바로 문의</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 내 정보 ======================= -->
+  <section class="view" id="v-me">
+    <div class="head">
+      <h1>내 정보</h1>
+      <p>여기에 넣은 상호 · 주소 · 연락처 · 로고가 일정표 PDF와 여행티켓에 들어갑니다. 테스트 페이지에서는 이 기기에만 저장됩니다.</p>
+    </div>
+    <div class="card">
+      <h2>일정표에 들어갈 거래처 정보</h2>
+      <div class="grid2">
+        <label class="fld"><span>상호</span><input id="meName" maxlength="40"></label>
+        <label class="fld"><span>전화</span><input id="meTel" maxlength="30" inputmode="tel"></label>
+        <label class="fld"><span>주소</span><input id="meAddr" maxlength="90"></label>
+        <label class="fld"><span>이메일</span><input id="meMail" maxlength="60" inputmode="email"></label>
+      </div>
+      <label class="fld"><span>로고 (PNG · JPG, 가로형 권장)</span><input id="meLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="meSave">저장</button>
+        <button type="button" class="btn line" id="meLogoDel">로고 지우기</button>
+        <button type="button" class="btn line" id="meSample">일정표 PDF 미리 보기</button>
+      </div>
+      <div class="msg" id="meMsg" role="status"></div>
+    </div>
+    <div class="card">
+      <h2>커미션</h2>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>상품 구분</th><th class="r">커미션</th><th>비고</th></tr>
+          <tr><td>차량 &amp; 기사</td><td class="r"><b>10%</b></td><td class="muted">홈페이지 요금 기준, 상품목록에는 1인 금액으로 표시</td></tr>
+          <tr><td>일반 투어</td><td class="r"><b>8%</b></td><td class="muted">패키지 · 도슨트 · 골프 등</td></tr>
+          <tr><td>크루즈</td><td class="r"><b>5%</b></td><td class="muted">선실 요금 기준</td></tr>
+          <tr><td>기타 단체 · 가격 문의 상품</td><td class="r"><b>견적 문의</b></td><td class="muted">견적과 함께 안내</td></tr>
+        </table>
+      </div>
+      <p class="muted" style="margin:10px 0 0">처음 적용되는 기본 요율이며, 거래 실적에 따라 거래처별로 조정될 수 있습니다. 커미션은 행사 종료와 잔금 완납이 확인된 예약에 지급합니다.</p>
+    </div>
+  </section>
+
+  <!-- ======================= 계약 동의 ======================= -->
+  <section class="view" id="v-agree">
+    <div class="head">
+      <h1>거래처 계약 동의</h1>
+      <p>아래 조건을 확인하고 동의하시면 내용이 유포리아로 자동 전달됩니다. 유포리아에서 확인한 뒤 거래처 코드와 정식 페이지 주소를 보내 드립니다.</p>
+    </div>
+    <div class="card">
+      <h2>유포리아투어 거래처 계약 조건</h2>
+      <div class="contract" tabindex="0" aria-label="계약 조건 본문">
+        <h4>제1조 (목적)</h4>
+        <p>유포리아투어(EUFORIA DAS NUVENS, S.L., 이하 「유포리아」)가 운영하는 스페인 · 포르투갈 여행상품을 거래처가 자기 고객에게 판매하는 데 필요한 사항을 정합니다.</p>
+        <h4>제2조 (거래처 코드와 거래처 페이지)</h4>
+        <p>유포리아는 계약에 동의한 거래처에 거래처 코드와 전용 페이지를 제공합니다. 거래처는 코드를 다른 회사에 넘기거나 함께 쓰지 않습니다.</p>
+        <h4>제3조 (상품과 요금)</h4>
+        <p>상품 내용과 요금은 유포리아 홈페이지(www.toureplus.co.kr)에 게시된 내용을 기준으로 하며, 시즌 · 환율 · 공급사 사정에 따라 바뀔 수 있습니다. 확정 요금은 예약 확정 때 유포리아가 안내한 금액으로 합니다.</p>
+        <h4>제4조 (커미션)</h4>
+        <p>커미션은 홈페이지 요금 기준으로 차량 &amp; 기사 10%, 일반 투어 8%, 크루즈 5%이며, 기타 단체와 가격 문의 상품은 견적과 함께 정합니다. 유포리아는 거래 실적에 따라 거래처별 요율을 조정할 수 있고, 조정 내용은 미리 알립니다. 커미션은 행사 종료와 잔금 완납이 확인된 예약에만 지급하며, 취소된 예약에는 지급하지 않습니다.</p>
+        <h4>제5조 (예약과 출발 확정)</h4>
+        <p>거래처는 1명부터 예약을 요청할 수 있습니다. 유포리아는 자사와 전체 거래처의 예약 인원을 상품별 · 출발일별로 합산하며, 4명 이상이 되면 출발을 확정합니다. 합산 현황은 거래처 페이지의 「모객 현황」으로 공유합니다. 출발 확정 인원이 모이지 않아 유포리아가 행사를 취소하는 경우 받은 금액을 전액 환불합니다.</p>
+        <h4>제6조 (입금)</h4>
+        <p>예약금은 총 요금의 30%이며 예약금 입금이 확인된 때 예약이 확정됩니다. 잔금 70%는 여행 시작 14일 전까지 입금합니다. 그 밖의 사항은 거래처 페이지 「입금 · 취소 조건」을 따릅니다.</p>
+        <h4>제7조 (취소와 환불)</h4>
+        <p>취소 수수료와 적용 기준은 거래처 페이지 「입금 · 취소 조건」에 적힌 내용을 따르며, 이는 유포리아 홈페이지의 취소 · 환불 규정과 같은 기준입니다. 이미 발권 · 결제된 티켓과 공급사 위약금은 실비로 별도 청구합니다.</p>
+        <h4>제8조 (일정표 등 자료의 사용)</h4>
+        <p>거래처는 거래처 페이지에서 만든 일정표와 여행티켓을 자기 상호 · 로고로 고객에게 제공할 수 있습니다. 일정 · 포함 사항 · 요금 등 상품 내용을 유포리아와 협의 없이 바꾸어 안내하지 않습니다.</p>
+        <h4>제9조 (고객 안내 책임)</h4>
+        <p>고객에 대한 상품 설명, 입금 · 취소 규정 안내와 여행 계약 체결은 거래처가 맡습니다. 현지 행사 운영은 유포리아가 맡습니다.</p>
+        <h4>제10조 (개인정보)</h4>
+        <p>거래처가 전달한 고객 정보는 예약 · 수배 · 현지 행사 진행 목적으로만 사용하며, 유포리아는 다른 거래처에 고객 정보와 거래처 이름을 공개하지 않습니다.</p>
+        <h4>제11조 (기간과 해지)</h4>
+        <p>이 계약은 동의한 날부터 효력이 있으며, 어느 한쪽이 이메일로 알려 해지할 수 있습니다. 해지 전에 확정된 예약은 이 계약 조건대로 끝까지 진행합니다.</p>
+        <h4>제12조 (그 밖의 사항)</h4>
+        <p>이 계약에서 정하지 않은 사항은 두 회사가 협의하여 정합니다.</p>
+      </div>
+
+      <h3>거래처 정보</h3>
+      <form id="agForm" novalidate>
+        <div class="grid2">
+          <label class="fld"><span>상호 *</span><input name="company" maxlength="60" required></label>
+          <label class="fld"><span>대표자 *</span><input name="ceo" maxlength="40" required></label>
+          <label class="fld"><span>사업자등록번호</span><input name="bizno" maxlength="20" inputmode="numeric" placeholder="000-00-00000"></label>
+          <label class="fld"><span>관광사업 등록번호</span><input name="tourno" maxlength="40"></label>
+          <label class="fld"><span>주소 *</span><input name="addr" maxlength="120" required></label>
+          <label class="fld"><span>지역 (지도 표시용)</span>
+            <select name="region">
+              <option value="">선택</option><option>서울</option><option>경기</option><option>인천</option><option>부산</option><option>대구</option><option>대전</option><option>광주</option><option>울산</option><option>세종</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option><option>해외</option>
+            </select></label>
+          <label class="fld"><span>담당자 · 직함 *</span><input name="person" maxlength="40" required></label>
+          <label class="fld"><span>전화 *</span><input name="phone" maxlength="30" inputmode="tel" required></label>
+          <label class="fld"><span>이메일 *</span><input name="email" type="email" maxlength="80" required></label>
+          <label class="fld"><span>카카오톡 ID</span><input name="kakao" maxlength="40"></label>
+        </div>
+        <label class="fld"><span>전하실 말씀</span><textarea name="memo" maxlength="600"></textarea></label>
+        <label class="agree"><input type="checkbox" name="ok1" required><span>위 「유포리아투어 거래처 계약 조건」과 「입금 · 취소 조건」을 모두 읽었고, 이에 동의합니다. *</span></label>
+        <label class="agree"><input type="checkbox" name="ok2" required><span>거래처 등록과 연락을 위해 위 정보를 유포리아투어가 수집 · 이용하는 데 동의합니다. *</span></label>
+        <button type="submit" class="btn warm" id="agBtn" style="margin-top:8px">동의하고 유포리아로 보내기</button>
+        <div class="msg" id="agMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  유포리아투어 (EUFORIA DAS NUVENS, S.L.) · Spain · Portugal Land Operator · Calle Gran Via 69, 8-10, 28013 Madrid, Spain<br>
+  euforia@euforiatour.com · www.toureplus.co.kr · NIF B44605574 · Licencia CICMA 4443
+</footer>
+
+<div class="fab">
+  <button type="button" class="em" data-go="contact" aria-label="비상연락망 보기">☎ <span>비상연락망</span></button>
+  <a class="kk" href="https://pf.kakao.com/_BSxggn/chat" target="_blank" rel="noopener">카카오톡 문의</a>
+</div>
+
+<!-- 상품 상세 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sheet">
+    <button type="button" class="x" id="dClose" aria-label="닫기">×</button>
+    <div class="d-cover" id="dCover"><div><span id="dMeta"></span><h2 id="dTitle"></h2></div></div>
+    <div class="d-body">
+      <div id="dMain"></div>
+      <aside class="side">
+        <div class="fare">
+          <div><small>홈페이지 요금 (1인)</small><b class="num" id="dPrice"></b></div>
+          <div class="c"><small>커미션 (1인)</small><b class="num" id="dCom"></b></div>
+        </div>
+        <h4>출발일 고르기</h4>
+        <div class="cal-nav"><button type="button" id="calPrev" aria-label="이전 달">‹</button><span class="lbl" id="calLbl"></span><button type="button" id="calNext" aria-label="다음 달">›</button></div>
+        <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="cal-key">날짜 아래 숫자 = 지금까지 모인 예약 인원 · 초록색은 출발 확정</p>
+        <div class="picked" id="dPicked">날짜를 고르면 그날의 모객 현황이 보입니다.</div>
+        <div class="fld"><span>인원</span>
+          <div class="pax"><button type="button" id="paxMinus" aria-label="인원 줄이기">−</button><b class="num" id="paxN">2</b><button type="button" id="paxPlus" aria-label="인원 늘리기">+</button><span style="font-size:12.5px;color:rgba(255,255,255,.6)">1명부터 가능</span></div>
+        </div>
+        <label class="fld"><span>손님 이름 (선택)</span><input id="dCust" maxlength="30" placeholder="예: 홍길동 님 일행"></label>
+        <div class="sum" id="dSum"></div>
+        <button type="button" class="btn" id="dPdf">일정표 PDF (우리 로고)</button>
+        <button type="button" class="btn ghost" id="dQuote">견적 저장</button>
+        <button type="button" class="btn warm" id="dBook">예약 요청</button>
+        <label class="chk"><input type="checkbox" id="dShowPrice" checked><span>일정표 PDF에 요금 표시</span></label>
+        <div class="msg" id="dMsg" role="status" style="font-size:13px"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- 월별 프로모션 팝업 -->
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT">
+  <div class="pop-in">
+    <div class="pop-top"><small id="popM"></small><h2 id="popT">이달의 프로모션</h2></div>
+    <div class="pop-body">
+      <p style="margin:0 0 8px"><span class="tag ex">예시</span></p>
+      <p style="margin:0">정식 거래처 페이지에서는 매달 유포리아의 프로모션(특가 상품 · 추가 커미션 · 출발 확정 임박 날짜)이 이 창으로 안내됩니다.</p>
+      <p class="muted" style="margin:8px 0 0">테스트 페이지에는 실제 프로모션이 들어 있지 않습니다.</p>
+    </div>
+    <div class="pop-foot">
+      <button type="button" id="popToday">오늘 하루 보지 않기</button>
+      <button type="button" class="close" id="popClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="print"></div>
+
+<script src="/products.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script>
+(function(){
+  'use strict';
+
+  /* =========================================================
+     설정 — 커미션 처음 값 (어드민 연동 뒤에는 거래처마다 내려옵니다)
+     ========================================================= */
+  var RATE = { transfer: 0.10, tour: 0.08, cruise: 0.05 };
+  var KIND_NAME = { transfer: '차량 & 기사', tour: '일반 투어', cruise: '크루즈', quote: '견적 문의' };
+  var INQUIRY_URL = '/.netlify/functions/send-inquiry';
+  var KEY = 'eu-partner-test-v1';
+
+  var LIST = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS : [];
+
+  /* ---------- 작은 도구 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function plain(s){ return String(s == null ? '' : s).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim(); }
+  function eur(n){ return '€' + Math.round(n).toLocaleString('en-US'); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function ymd(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  var DOW = ['일','월','화','수','목','금','토'];
+  function nice(s){ var p = String(s).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return p[0] + '.' + p[1] + '.' + p[2] + ' (' + DOW[d.getDay()] + ')'; }
+  var TODAY = new Date(); TODAY = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+
+  /* ---------- 이 기기에 저장 (테스트판) ---------- */
+  var mem = { me: null, quotes: [], popDay: '' };
+  function load(){
+    try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object') mem = v; } catch(e){}
+    if (!mem.me) mem.me = { name: '샘플여행사 (테스트)', tel: '02-000-0000', addr: '서울특별시 ○○구 ○○로 00', mail: 'sample@example.com', logo: '' };
+    if (!Array.isArray(mem.quotes)) mem.quotes = [];
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(mem)); return true; } catch(e){ return false; } }
+
+  /* ---------- 상품 풀이 ---------- */
+  function kindOf(p){
+    var c = p.cats || [];
+    var base = c.indexOf('cruise') !== -1 ? 'cruise' : (c.indexOf('transfer') !== -1 ? 'transfer' : 'tour');
+    return priceOf(p) == null ? 'quote' : base;
+  }
+  function priceOf(p){
+    var m = String(p.price || '').match(/([0-9][0-9,]*)\s*(?:유로|EUR)/i);
+    if (m) return Number(m[1].replace(/,/g, ''));
+    if (p['요금'] && typeof p['요금']['값'] === 'number') return p['요금']['값'];
+    return null;
+  }
+  function comOf(p){ var k = kindOf(p), v = priceOf(p); return (k === 'quote' || v == null) ? null : Math.round(v * RATE[k]); }
+  function minOf(p){ return p.minPeople || 4; }
+  function photo(p){ var s = String(p['카드사진'] || '').trim(); return (s && !/["\s]/.test(s)) ? s : ''; }
+  function byId(id){ for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
+  function priceNote(p){ var s = String(p.price || ''); var i = s.indexOf('('); return i === -1 ? '' : s.slice(i + 1).replace(/\)\s*$/, ''); }
+
+  /* 일자별 일정 — 여러 날 상품은 '경로', 차량 상품은 '구간', 크루즈는 '기항' */
+  function daysOf(p){
+    var out = [];
+    if (p['크루즈'] && Array.isArray(p['크루즈']['기항'])) {
+      p['크루즈']['기항'].forEach(function(d){
+        out.push({ d: d['일'] + '일차', t: d['곳'] + (d['꼬리'] ? ' · ' + d['꼬리'] : ''), s: d['말'] || '' });
+      });
+    } else if (Array.isArray(p['경로']) && p['경로'].length) {
+      p['경로'].forEach(function(d){
+        var via = (d['들'] || []).join(' → ');
+        out.push({ d: d['일'] + '일차', t: d['제목'] || via, s: [via, d['숙'] ? '숙박 ' + d['숙'] : ''].filter(Boolean).join(' · ') });
+      });
+    } else if (p['구간'] && Array.isArray(p['구간']['들'])) {
+      p['구간']['들'].forEach(function(d){
+        out.push({ d: d['때'] || '', t: d['곳'] || '', s: [d['말'], d['주행'] ? '이동 ' + d['주행'] : ''].filter(Boolean).join(' · ') });
+      });
+    }
+    return out;
+  }
+
+  /* =========================================================
+     모객 현황 — 테스트판은 예시 숫자 + 이 기기에서 넣은 요청
+     ========================================================= */
+  var DEMO = [
+    ['car-madrid-toledo-sevilla', 9, 2, 5], ['car-madrid-toledo-sevilla', 23, 1, 2],
+    ['madrid-toledo-day', 6, 0, 4], ['madrid-toledo-day', 13, 3, 1], ['madrid-toledo-day', 20, 2, 3],
+    ['car-barcelona-zaragoza-madrid', 16, 2, 3], ['car-sevilla-ronda-nerja-granada', 11, 0, 6],
+    ['car-lisbon-obidos-nazare-fatima-porto', 27, 4, 2], ['spain-8days-barcelona', 45, 2, 2],
+    ['spain-8days-barcelona', 73, 0, 4], ['portugal-round', 52, 3, 3], ['north-spain-7days-madrid', 88, 2, 1],
+    ['car-granada-cordoba-madrid', 18, 1, 4], ['car-malaga-antequera-granada', 31, 0, 1]
+  ];
+  function boardRows(){
+    var map = {};
+    DEMO.forEach(function(r){
+      var p = byId(r[0]); if (!p) return;
+      var date = ymd(addDays(TODAY, r[1]));
+      map[r[0] + '|' + date] = { pid: r[0], date: date, inq: r[2], bk: r[3], mine: 0, mineInq: 0 };
+    });
+    mem.quotes.forEach(function(q){
+      if (!q.date || !byId(q.pid) || q.date < ymd(TODAY)) return;
+      var k = q.pid + '|' + q.date;
+      if (!map[k]) map[k] = { pid: q.pid, date: q.date, inq: 0, bk: 0, mine: 0, mineInq: 0 };
+      if (q.status === '예약 요청') { map[k].bk += q.pax; map[k].mine += q.pax; }
+      else { map[k].inq += q.pax; map[k].mineInq += q.pax; }
+    });
+    return Object.keys(map).map(function(k){ return map[k]; }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  function boardFor(pid){ var o = {}; boardRows().forEach(function(r){ if (r.pid === pid) o[r.date] = r; }); return o; }
+
+  /* =========================================================
+     화면 바꾸기
+     ========================================================= */
+  var VIEWS = ['guide','products','board','quotes','tickets','terms','map','contact','me','agree'];
+  function go(name, push){
+    if (VIEWS.indexOf(name) === -1) name = 'guide';
+    VIEWS.forEach(function(v){ $('v-' + v).classList.toggle('on', v === name); });
+    [].forEach.call(document.querySelectorAll('#tabs button'), function(b){
+      var on = b.getAttribute('data-go') === name;
+      b.classList.toggle('on', on);
+      if (on) { b.setAttribute('aria-current', 'page'); try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch(e){} }
+      else b.removeAttribute('aria-current');
+    });
+    if (push !== false) { try { history.replaceState(null, '', '#' + name); } catch(e){} }
+    if (name === 'board') drawBoard();
+    if (name === 'quotes') drawQuotes();
+    if (name === 'tickets') drawTickets();
+    if (name === 'map') drawMap();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (t) { e.preventDefault(); closeModal(); go(t.getAttribute('data-go')); }
+  });
+
+  /* =========================================================
+     머리 — 거래처 이름 · 로고
+     ========================================================= */
+  function drawHead(){
+    $('agName').textContent = mem.me.name || '거래처';
+    $('agLogo').innerHTML = mem.me.logo ? '<img alt="" src="' + esc(mem.me.logo) + '">' : esc((mem.me.name || '거').charAt(0));
+  }
+
+  /* =========================================================
+     상품목록
+     ========================================================= */
+  var pFilter = 'all', pWord = '';
+  function drawChips(){
+    var n = { all: LIST.length, transfer: 0, tour: 0, cruise: 0, quote: 0 };
+    LIST.forEach(function(p){ n[kindOf(p)]++; });
+    var names = [['all','전체'],['transfer','차량 & 기사'],['tour','일반 투어'],['cruise','크루즈'],['quote','견적 문의']];
+    $('pChips').innerHTML = names.map(function(x){
+      return '<button type="button" data-f="' + x[0] + '" class="' + (pFilter === x[0] ? 'on' : '') + '">' + x[1] + ' ' + n[x[0]] + '</button>';
+    }).join('');
+  }
+  function drawList(){
+    var w = pWord.trim().toLowerCase();
+    var rows = LIST.filter(function(p){
+      if (pFilter !== 'all' && kindOf(p) !== pFilter) return false;
+      if (!w) return true;
+      return (p.title + ' ' + (p.summary || '') + ' ' + (p.tags || []).join(' ')).toLowerCase().indexOf(w) !== -1;
+    });
+    if (!rows.length) { $('pList').innerHTML = '<div class="empty">' + (LIST.length ? '찾는 상품이 없습니다.' : '상품 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.') + '</div>'; return; }
+    $('pList').innerHTML = rows.map(function(p){
+      var v = priceOf(p), c = comOf(p), k = kindOf(p), ph = photo(p);
+      var b = boardFor(p.id), dates = Object.keys(b), goN = dates.filter(function(d){ return b[d].bk >= minOf(p); }).length;
+      var tag = goN ? '<span class="tag ok">출발 확정 ' + goN + '일</span>' : (dates.length ? '<span class="tag wait">모객 중 ' + dates.length + '일</span>' : '');
+      return '<button type="button" class="prow" data-pid="' + esc(p.id) + '">' +
+        '<span class="ph" style="' + (ph ? 'background-image:url(&quot;' + esc(ph) + '&quot;)' : '') + '"></span>' +
+        '<span class="t"><h3>' + esc(p.title) + '</h3><span class="meta"><span class="tag blue">' + KIND_NAME[k === 'quote' ? ((p.cats || []).indexOf('cruise') !== -1 ? 'cruise' : (p.cats || []).indexOf('transfer') !== -1 ? 'transfer' : 'tour') : k] + '</span>' + esc(p.days || '') + ' ' + tag + '</span></span>' +
+        '<span class="money"><small>홈페이지 요금 · 1인</small>' + (v == null ? '<em>가격 문의</em>' : '<b class="num">' + eur(v) + '</b>') + '</span>' +
+        '<span class="money com"><small>커미션 · 1인</small>' + (c == null ? '<em>견적 문의</em>' : '<b class="num">' + eur(c) + '</b>') + '</span>' +
+        '<span class="go">일정 보기 →</span></button>';
+    }).join('');
+  }
+  $('pChips').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; pFilter = b.getAttribute('data-f'); drawChips(); drawList(); });
+  $('pSearch').addEventListener('input', function(){ pWord = this.value; drawList(); });
+  $('pList').addEventListener('click', function(e){ var b = e.target.closest('.prow'); if (b) openProduct(b.getAttribute('data-pid')); });
+
+  /* =========================================================
+     상품 상세 + 달력
+     ========================================================= */
+  var cur = null, curDate = '', curPax = 2, calY = TODAY.getFullYear(), calM = TODAY.getMonth(), lastFocus = null;
+
+  function openProduct(pid, preset){
+    var p = byId(pid); if (!p) return;
+    cur = p; curDate = (preset && preset.date) || ''; curPax = (preset && preset.pax) || 2;
+    $('dCust').value = (preset && preset.cust) || '';
+    var first = Object.keys(boardFor(pid)).sort()[0];
+    var base = curDate ? new Date(+curDate.slice(0,4), +curDate.slice(5,7) - 1, 1) : (first ? new Date(+first.slice(0,4), +first.slice(5,7) - 1, 1) : TODAY);
+    calY = base.getFullYear(); calM = base.getMonth();
+
+    var ph = photo(p);
+    $('dCover').style.backgroundImage = ph ? 'url("' + ph.replace(/"/g, '') + '")' : '';
+    $('dTitle').textContent = p.title;
+    $('dMeta').textContent = [KIND_NAME[kindOf(p)] || '', p.days || ''].filter(Boolean).join(' · ');
+    var v = priceOf(p), c = comOf(p);
+    $('dPrice').textContent = v == null ? '가격 문의' : eur(v);
+    $('dCom').textContent = c == null ? '견적 문의' : eur(c);
+
+    var d = p.detail || {}, days = daysOf(p), h = [];
+    if (d.lead) h.push('<p class="lead">' + esc(plain(d.lead)).replace(/\n/g, '<br>') + '</p>');
+    else if (p.summary) h.push('<p class="lead">' + esc(p.summary) + '</p>');
+    if (priceNote(p)) h.push('<p class="muted" style="margin:8px 0 0">요금 기준 · ' + esc(priceNote(p)) + '</p>');
+    if (days.length) {
+      h.push('<h3>일정</h3><ol class="days">' + days.map(function(x){
+        return '<li><span class="d">' + esc(x.d) + '</span><span><b>' + esc(x.t) + '</b>' + (x.s ? '<span>' + esc(x.s) + '</span>' : '') + '</span></li>';
+      }).join('') + '</ol>');
+    }
+    if ((d.highlights || []).length) h.push('<h3>이런 경험을 할 수 있어요</h3><ul class="ul">' + d.highlights.map(function(x){ return '<li>' + esc(plain(x)) + '</li>'; }).join('') + '</ul>');
+    if ((d.includes || []).length || (d.excludes || []).length) {
+      h.push('<div class="two"><div><h3>포함</h3><ul class="ul">' + (d.includes || []).map(function(x){ return '<li>' + esc(plain(x)) + '</li>'; }).join('') +
+             '</ul></div><div><h3>불포함</h3><ul class="ul">' + (d.excludes || []).map(function(x){ return '<li>' + esc(plain(x)) + '</li>'; }).join('') + '</ul></div></div>');
+    }
+    $('dMain').innerHTML = h.join('');
+    $('dMsg').className = 'msg';
+    drawCal(); drawPicked(); drawSum();
+    lastFocus = document.activeElement;
+    $('modal').classList.add('on'); document.body.style.overflow = 'hidden';
+    $('modal').scrollTop = 0; $('dClose').focus();
+  }
+  function closeModal(){
+    if (!$('modal').classList.contains('on')) return;
+    $('modal').classList.remove('on'); document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+  }
+  $('dClose').addEventListener('click', closeModal);
+  $('modal').addEventListener('click', function(e){ if (e.target === this) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeModal(); closePop(); } });
+
+  function drawCal(){
+    $('calLbl').textContent = calY + '년 ' + (calM + 1) + '월';
+    var first = new Date(calY, calM, 1), n = new Date(calY, calM + 1, 0).getDate(), b = boardFor(cur.id), h = [];
+    for (var i = 0; i < first.getDay(); i++) h.push('<span class="cal-day empty"></span>');
+    for (var d = 1; d <= n; d++) {
+      var s = calY + '-' + pad(calM + 1) + '-' + pad(d), dt = new Date(calY, calM, d), r = b[s];
+      if (dt < TODAY) { h.push('<span class="cal-day past">' + d + '</span>'); continue; }
+      var cls = 'cal-day' + (s === curDate ? ' sel' : '') + (r && r.bk >= minOf(cur) ? ' go' : '');
+      h.push('<button type="button" class="' + cls + '" data-d="' + s + '" aria-label="' + s + (r ? ' 예약 ' + r.bk + '명' : '') + '">' + d + (r && r.bk ? '<i>' + r.bk + '명</i>' : '') + '</button>');
+    }
+    $('calGrid').innerHTML = h.join('');
+  }
+  $('calGrid').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; curDate = b.getAttribute('data-d'); drawCal(); drawPicked(); drawSum(); });
+  $('calPrev').addEventListener('click', function(){ if (calY === TODAY.getFullYear() && calM === TODAY.getMonth()) return; calM--; if (calM < 0) { calM = 11; calY--; } drawCal(); });
+  $('calNext').addEventListener('click', function(){ calM++; if (calM > 11) { calM = 0; calY++; } drawCal(); });
+
+  function drawPicked(){
+    if (!curDate) { $('dPicked').innerHTML = '날짜를 고르면 그날의 모객 현황이 보입니다.'; return; }
+    var r = boardFor(cur.id)[curDate], bk = r ? r.bk : 0, min = minOf(cur);
+    var st = kindOf(cur) === 'cruise' ? '크루즈는 출항일 기준으로 진행됩니다.' :
+             bk >= min ? '<span class="tag ok">출발 확정</span> 지금 예약하시면 바로 합류합니다.' :
+             bk > 0 ? '현재 예약 ' + bk + '명 · ' + (min - bk) + '명 더 모이면 출발 확정' : '아직 예약이 없는 날짜입니다. ' + min + '명이 모이면 출발 확정';
+    $('dPicked').innerHTML = '<b>' + nice(curDate) + '</b>' + st + (r && r.inq ? ' · 문의 ' + r.inq + '명' : '');
+  }
+  function drawSum(){
+    $('paxN').textContent = curPax;
+    var v = priceOf(cur), c = comOf(cur);
+    $('dSum').innerHTML = v == null ? '<span>가격 문의 상품</span><b>견적으로 안내</b>' :
+      '<span>요금 합계 (' + curPax + '명)</span><b class="num">' + eur(v * curPax) + '</b>' +
+      '<span>커미션 합계</span><b class="num">' + eur(c * curPax) + '</b>';
+  }
+  $('paxMinus').addEventListener('click', function(){ if (curPax > 1) { curPax--; drawSum(); } });
+  $('paxPlus').addEventListener('click', function(){ if (curPax < 60) { curPax++; drawSum(); } });
+
+  function say(el, kind, text){ el.className = 'msg ' + kind; el.textContent = text; }
+  function keep(status){
+    if (!curDate) { say($('dMsg'), 'err', '먼저 달력에서 출발일을 골라 주십시오.'); return null; }
+    var q = { id: 'Q' + Date.now().toString(36).toUpperCase(), pid: cur.id, date: curDate, pax: curPax, cust: $('dCust').value.trim(), status: status, at: ymd(new Date()) };
+    mem.quotes.unshift(q); mem.quotes = mem.quotes.slice(0, 60); save();
+    drawCal(); drawPicked(); drawList();
+    return q;
+  }
+  $('dQuote').addEventListener('click', function(){ if (keep('견적')) say($('dMsg'), 'ok', '견적을 저장했습니다. 「내 견적」에서 다시 보실 수 있습니다.'); });
+  $('dBook').addEventListener('click', function(){
+    if (keep('예약 요청')) say($('dMsg'), 'ok', '테스트 페이지라 실제로 접수되지는 않았습니다. 정식 페이지에서는 이 요청이 유포리아로 바로 전달되고, 확정되면 「손님 여행티켓」에 올라옵니다.');
+  });
+  $('dPdf').addEventListener('click', function(){ printItinerary(cur, { date: curDate, pax: curPax, cust: $('dCust').value.trim(), price: $('dShowPrice').checked }); });
+
+  /* =========================================================
+     일정표 PDF — 거래처 로고 · 주소로 (인쇄 창에서 「PDF로 저장」)
+     ========================================================= */
+  function agHead(){
+    var m = mem.me;
+    return '<div class="p-head">' + (m.logo ? '<img alt="" src="' + esc(m.logo) + '">' : '') +
+      '<div class="n">' + esc(m.name) + '</div>' +
+      '<div class="a">' + [m.addr, [m.tel, m.mail].filter(Boolean).join(' · ')].filter(Boolean).map(esc).join('<br>') + '</div></div>';
+  }
+  function printItinerary(p, o){
+    o = o || {};
+    var d = p.detail || {}, days = daysOf(p), v = priceOf(p), info = [];
+    info.push(['여행 기간', esc(d.duration || p.days || '')]);
+    if (o.date) info.push(['출발일', nice(o.date)]);
+    if (o.cust) info.push(['손님', esc(o.cust)]);
+    if (o.pax && o.date) info.push(['인원', o.pax + '명']);
+    if (o.price && v != null) info.push(['요금', '1인 ' + eur(v) + (priceNote(p) ? ' (' + esc(priceNote(p)) + ')' : '') + (o.pax && o.date ? ' · ' + o.pax + '명 합계 ' + eur(v * o.pax) : '')]);
+    if (kindOf(p) !== 'cruise') info.push(['출발 확정', minOf(p) + '명 이상 모이면 출발이 확정됩니다']);
+    var h = [agHead(), '<div class="p-kind">여행 일정표</div>', '<div class="p-title">' + esc(p.title) + '</div>'];
+    if (d.lead || p.summary) h.push('<p class="p-lead">' + esc(plain(d.lead || p.summary)).replace(/\n/g, '<br>') + '</p>');
+    h.push('<table class="p-info">' + info.map(function(r){ return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</table>');
+    if (days.length) h.push('<div class="p-h">일정</div>' + days.map(function(x){
+      return '<div class="p-day"><span class="d">' + esc(x.d) + '</span><span><b>' + esc(x.t) + '</b>' + (x.s ? '<span>' + esc(x.s) + '</span>' : '') + '</span></div>'; }).join(''));
+    if ((d.highlights || []).length) h.push('<div class="p-h">주요 일정</div><ul class="p-ul">' + d.highlights.map(function(x){ return '<li>' + esc(plain(x)) + '</li>'; }).join('') + '</ul>');
+    if ((d.includes || []).length || (d.excludes || []).length) h.push('<div class="p-two"><div><div class="p-h">포함</div><ul>' + (d.includes || []).map(function(x){ return '<li>' + esc(plain(x)) + '</li>'; }).join('') +
+      '</ul></div><div><div class="p-h">불포함</div><ul>' + (d.excludes || []).map(function(x){ return '<li>' + esc(plain(x)) + '</li>'; }).join('') + '</ul></div></div>');
+    h.push('<div class="p-foot"><b>예약 · 문의</b> ' + esc(mem.me.name) + ' · ' + esc([mem.me.tel, mem.me.mail].filter(Boolean).join(' · ')) +
+      '<br>일정과 요금은 현지 사정 · 시즌에 따라 바뀔 수 있으며, 확정 내용은 예약 확정 때 다시 안내해 드립니다.</div>');
+    doPrint(h.join(''));
+  }
+  function doPrint(html){
+    $('print').innerHTML = html;
+    var imgs = $('print').querySelectorAll('img'), left = imgs.length;
+    var fire = function(){ setTimeout(function(){ window.print(); }, 60); };
+    if (!left) return fire();
+    [].forEach.call(imgs, function(im){
+      if (im.complete) { if (--left === 0) fire(); }
+      else im.onload = im.onerror = function(){ if (--left === 0) fire(); };
+    });
+  }
+
+  /* =========================================================
+     모객 현황 표
+     ========================================================= */
+  var bFilter = 'all';
+  function drawBoard(){
+    var rows = boardRows().filter(function(r){ return kindOf(byId(r.pid)) !== 'cruise'; });
+    var go = rows.filter(function(r){ return r.bk >= minOf(byId(r.pid)); });
+    var mine = rows.reduce(function(s, r){ return s + r.mine; }, 0);
+    $('bKpis').innerHTML =
+      '<div class="kpi"><small>모객 중인 출발일</small><b class="num">' + rows.length + '</b></div>' +
+      '<div class="kpi"><small>출발 확정</small><b class="num" style="color:var(--teal)">' + go.length + '</b></div>' +
+      '<div class="kpi"><small>전체 예약 인원</small><b class="num">' + rows.reduce(function(s, r){ return s + r.bk; }, 0) + '명</b></div>' +
+      '<div class="kpi"><small>우리 거래처 예약</small><b class="num" style="color:var(--orange)">' + mine + '명</b></div>';
+    $('bChips').innerHTML = [['all','전체'],['go','출발 확정만'],['near','1~2명 남은 날짜'],['mine','우리 손님이 있는 날짜']].map(function(x){
+      return '<button type="button" data-f="' + x[0] + '" class="' + (bFilter === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+    var show = rows.filter(function(r){
+      var min = minOf(byId(r.pid));
+      if (bFilter === 'go') return r.bk >= min;
+      if (bFilter === 'near') return r.bk < min && min - r.bk <= 2;
+      if (bFilter === 'mine') return r.mine + r.mineInq > 0;
+      return true;
+    });
+    var by = {}; show.forEach(function(r){ (by[r.pid] = by[r.pid] || []).push(r); });
+    var h = ['<tr><th>출발일</th><th class="c">문의</th><th class="c">예약</th><th class="c">우리</th><th>모객</th><th>상태</th><th></th></tr>'];
+    Object.keys(by).forEach(function(pid){
+      var p = byId(pid), min = minOf(p);
+      h.push('<tr class="grp"><td colspan="7">' + esc(p.title) + '</td></tr>');
+      by[pid].forEach(function(r){
+        var full = r.bk >= min, pct = Math.min(100, Math.round(r.bk / min * 100));
+        h.push('<tr><td class="num">' + nice(r.date) + '</td><td class="c num">' + r.inq + '</td><td class="c num"><b>' + r.bk + '</b></td><td class="c num">' + (r.mine || '–') + '</td>' +
+          '<td><div class="bar' + (full ? ' full' : '') + '"><i style="width:' + pct + '%"></i></div><span class="muted num">' + r.bk + ' / ' + min + '명</span></td>' +
+          '<td>' + (full ? '<span class="tag ok">출발 확정</span>' : '<span class="tag wait">' + (min - r.bk) + '명 더 필요</span>') + '</td>' +
+          '<td class="r"><button type="button" class="btn line sm" data-pid="' + esc(pid) + '" data-date="' + r.date + '">이 날짜로 예약</button></td></tr>');
+      });
+    });
+    if (!show.length) h.push('<tr><td colspan="7" class="empty">해당하는 날짜가 없습니다.</td></tr>');
+    $('bTable').innerHTML = h.join('');
+  }
+  $('bChips').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; bFilter = b.getAttribute('data-f'); drawBoard(); });
+  $('bTable').addEventListener('click', function(e){ var b = e.target.closest('button[data-pid]'); if (b) openProduct(b.getAttribute('data-pid'), { date: b.getAttribute('data-date') }); });
+
+  /* =========================================================
+     내 견적
+     ========================================================= */
+  function drawQuotes(){
+    var q = mem.quotes.filter(function(x){ return byId(x.pid); });
+    $('qEmpty').style.display = q.length ? 'none' : '';
+    $('qTable').style.display = q.length ? '' : 'none';
+    $('qTable').innerHTML = '<tr><th>번호</th><th>상품</th><th>출발일</th><th class="c">인원</th><th class="r">요금 합계</th><th class="r">커미션</th><th>상태</th><th></th></tr>' +
+      q.map(function(x){
+        var p = byId(x.pid), v = priceOf(p), c = comOf(p);
+        return '<tr><td class="num">' + esc(x.id) + '</td><td><b>' + esc(p.title) + '</b>' + (x.cust ? '<br><span class="muted">' + esc(x.cust) + '</span>' : '') + '</td>' +
+          '<td class="num">' + nice(x.date) + '</td><td class="c num">' + x.pax + '</td>' +
+          '<td class="r num">' + (v == null ? '문의' : eur(v * x.pax)) + '</td><td class="r num" style="color:var(--orange);font-weight:800">' + (c == null ? '문의' : eur(c * x.pax)) + '</td>' +
+          '<td>' + (x.status === '예약 요청' ? '<span class="tag wait">예약 요청 (테스트)</span>' : '<span class="tag blue">견적</span>') + '</td>' +
+          '<td class="r" style="white-space:nowrap"><button type="button" class="btn line sm" data-a="pdf" data-id="' + esc(x.id) + '">일정표</button> ' +
+          '<button type="button" class="btn line sm" data-a="open" data-id="' + esc(x.id) + '">열기</button> ' +
+          '<button type="button" class="btn line sm" data-a="del" data-id="' + esc(x.id) + '" aria-label="견적 지우기">지우기</button></td></tr>';
+      }).join('');
+  }
+  $('qTable').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-a]'); if (!b) return;
+    var id = b.getAttribute('data-id'), q = mem.quotes.filter(function(x){ return x.id === id; })[0]; if (!q) return;
+    var a = b.getAttribute('data-a');
+    if (a === 'pdf') printItinerary(byId(q.pid), { date: q.date, pax: q.pax, cust: q.cust, price: true });
+    if (a === 'open') openProduct(q.pid, q);
+    if (a === 'del') { mem.quotes = mem.quotes.filter(function(x){ return x.id !== id; }); save(); drawQuotes(); drawList(); }
+  });
+
+  /* =========================================================
+     손님 여행티켓 — 테스트판은 예시 한 장
+     ========================================================= */
+  function demoTicket(){
+    var p = byId('car-madrid-toledo-sevilla') || LIST[0];
+    return p ? { no: 'EU-TEST-0001', pid: p.id, date: ymd(addDays(TODAY, 9)), pax: 2, cust: '홍길동 님 일행' } : null;
+  }
+  function drawTickets(){
+    var t = demoTicket();
+    if (!t) { $('tTable').innerHTML = '<tr><td class="empty">상품 목록을 불러오지 못했습니다.</td></tr>'; return; }
+    var p = byId(t.pid);
+    $('tTable').innerHTML = '<tr><th>예약번호</th><th>상품</th><th>출발일</th><th class="c">인원</th><th>상태</th><th></th></tr>' +
+      '<tr><td class="num">' + t.no + ' <span class="tag ex">예시</span></td><td><b>' + esc(p.title) + '</b><br><span class="muted">' + esc(t.cust) + '</span></td>' +
+      '<td class="num">' + nice(t.date) + '</td><td class="c num">' + t.pax + '</td><td><span class="tag ok">출발 확정</span></td>' +
+      '<td class="r"><button type="button" class="btn sm" id="tPrint">여행티켓 인쇄 · PDF</button></td></tr>';
+    $('tPrint').addEventListener('click', function(){ printTicket(t); });
+  }
+  function printTicket(t){
+    var p = byId(t.pid), d = p.detail || {}, days = daysOf(p);
+    var h = [agHead(), '<div class="p-kind">여행티켓 · TRAVEL VOUCHER</div>', '<div class="p-title">' + esc(p.title) + '</div>',
+      '<div class="p-ticket"><table class="p-info" style="margin:0">' +
+      '<tr><th>예약번호</th><td>' + esc(t.no) + '</td></tr><tr><th>손님</th><td>' + esc(t.cust) + ' · ' + t.pax + '명</td></tr>' +
+      '<tr><th>이용일</th><td>' + nice(t.date) + '</td></tr><tr><th>이용 시간</th><td>' + esc(d.duration || p.days || '') + '</td></tr>' +
+      '<tr><th>상태</th><td>출발 확정</td></tr></table></div>'];
+    if (days.length) h.push('<div class="p-h">일정</div>' + days.map(function(x){
+      return '<div class="p-day"><span class="d">' + esc(x.d) + '</span><span><b>' + esc(x.t) + '</b>' + (x.s ? '<span>' + esc(x.s) + '</span>' : '') + '</span></div>'; }).join(''));
+    if ((d.includes || []).length) h.push('<div class="p-two"><div><div class="p-h">포함</div><ul>' + d.includes.map(function(x){ return '<li>' + esc(plain(x)) + '</li>'; }).join('') +
+      '</ul></div><div><div class="p-h">불포함</div><ul>' + (d.excludes || []).map(function(x){ return '<li>' + esc(plain(x)) + '</li>'; }).join('') + '</ul></div></div>');
+    h.push('<div class="p-h">여행 중 비상연락</div><ul class="p-ul"><li>현지 (스페인) · 카카오톡 losnuevos · +34 611 209 095</li><li>한국 · ' + esc(mem.me.name) + ' ' + esc(mem.me.tel || '') + '</li></ul>');
+    h.push('<div class="p-foot"><b>발행</b> ' + esc(mem.me.name) + ' · ' + esc([mem.me.tel, mem.me.mail].filter(Boolean).join(' · ')) + '<br>이 티켓을 현지 기사 · 가이드에게 보여 주십시오.</div>');
+    doPrint(h.join(''));
+  }
+
+  /* =========================================================
+     거래처 지도 — 서울 사무실은 실제, 나머지는 예시
+     ========================================================= */
+  var PINS = [
+    { n: '유포리아투어 서울 사무실', a: '서울 강서구 마곡중앙로 161-17', lat: 37.5605, lng: 126.8263, real: true },
+    { n: '거래처 A (예시)', a: '서울', lat: 37.5665, lng: 126.9780 },
+    { n: '거래처 B (예시)', a: '경기 성남', lat: 37.4200, lng: 127.1265 },
+    { n: '거래처 C (예시)', a: '부산', lat: 35.1796, lng: 129.0756 },
+    { n: '거래처 D (예시)', a: '대구', lat: 35.8714, lng: 128.6014 },
+    { n: '거래처 E (예시)', a: '대전', lat: 36.3504, lng: 127.3845 },
+    { n: '거래처 F (예시)', a: '광주', lat: 35.1595, lng: 126.8526 },
+    { n: '거래처 G (예시)', a: '제주', lat: 33.4996, lng: 126.5312 }
+  ];
+  var mapMade = null;
+  function drawMap(){
+    $('mapList').innerHTML = PINS.map(function(p){ return '<div><b>' + esc(p.n) + '</b><span class="muted">' + esc(p.a) + '</span></div>'; }).join('');
+    if (mapMade) { setTimeout(function(){ mapMade.invalidateSize(); }, 50); return; }
+    if (typeof L === 'undefined') { $('map').innerHTML = '<div class="empty">지도를 불러오지 못했습니다. 아래 목록을 참고해 주십시오.</div>'; return; }
+    mapMade = L.map('map', { scrollWheelZoom: false }).setView([36.2, 127.8], 7);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(mapMade);
+    PINS.forEach(function(p){
+      L.circleMarker([p.lat, p.lng], { radius: p.real ? 11 : 8, color: '#fff', weight: 2, fillColor: p.real ? '#24303A' : '#8E6139', fillOpacity: 1 })
+        .addTo(mapMade).bindPopup('<b>' + esc(p.n) + '</b><br>' + esc(p.a));
+    });
+    setTimeout(function(){ mapMade.invalidateSize(); }, 80);
+  }
+
+  /* =========================================================
+     내 정보
+     ========================================================= */
+  function fillMe(){ $('meName').value = mem.me.name; $('meTel').value = mem.me.tel; $('meAddr').value = mem.me.addr; $('meMail').value = mem.me.mail; }
+  $('meSave').addEventListener('click', function(){
+    mem.me.name = $('meName').value.trim() || '거래처'; mem.me.tel = $('meTel').value.trim();
+    mem.me.addr = $('meAddr').value.trim(); mem.me.mail = $('meMail').value.trim();
+    var ok = save(); drawHead();
+    say($('meMsg'), ok ? 'ok' : 'err', ok ? '저장했습니다. 일정표 PDF에 바로 반영됩니다.' : '이 브라우저에서는 저장할 수 없어, 창을 닫으면 사라집니다.');
+  });
+  $('meLogo').addEventListener('change', function(){
+    var f = this.files && this.files[0]; if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { say($('meMsg'), 'err', 'PNG 또는 JPG 그림 파일을 올려 주십시오.'); return; }
+    var rd = new FileReader();
+    rd.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var k = Math.min(1, 480 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+        cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        mem.me.logo = cv.toDataURL('image/png'); save(); drawHead();
+        say($('meMsg'), 'ok', '로고를 넣었습니다.');
+      };
+      im.onerror = function(){ say($('meMsg'), 'err', '그림을 읽지 못했습니다. 다른 파일로 다시 올려 주십시오.'); };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+  $('meLogoDel').addEventListener('click', function(){ mem.me.logo = ''; $('meLogo').value = ''; save(); drawHead(); say($('meMsg'), 'ok', '로고를 지웠습니다.'); });
+  $('meSample').addEventListener('click', function(){ var p = byId('spain-8days-barcelona') || LIST[0]; if (p) printItinerary(p, { price: true }); });
+
+  $('copyKakao').addEventListener('click', function(){
+    var b = this, done = function(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = 'ID 복사'; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('losnuevos').then(done, function(){});
+  });
+
+  /* =========================================================
+     계약 동의 → 유포리아 (문의함 + 메일 + 카카오톡 알림)
+     ========================================================= */
+  $('agForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = this, v = function(n){ return (f.elements[n].value || '').trim(); }, msg = $('agMsg'), btn = $('agBtn');
+    var need = [['company','상호'],['ceo','대표자'],['addr','주소'],['person','담당자'],['phone','전화'],['email','이메일']];
+    for (var i = 0; i < need.length; i++) if (!v(need[i][0])) { say(msg, 'err', need[i][1] + '을(를) 적어 주십시오.'); f.elements[need[i][0]].focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { say(msg, 'err', '이메일 주소를 다시 확인해 주십시오.'); f.elements.email.focus(); return; }
+    if (!f.elements.ok1.checked || !f.elements.ok2.checked) { say(msg, 'err', '두 가지 동의 항목에 모두 표시해 주십시오.'); return; }
+    var when = new Date();
+    var body = {
+      name: '[거래처 계약 동의] ' + v('company') + ' / ' + v('person'),
+      phone: v('phone'), email: v('email'),
+      interest: '거래처 계약 동의 (거래처 코드 발급 요청)', people: '', date: '',
+      message: [
+        '■ 거래처 계약 조건 · 입금/취소 조건에 동의함',
+        '동의 일시: ' + ymd(when) + ' ' + pad(when.getHours()) + ':' + pad(when.getMinutes()),
+        '상호: ' + v('company'), '대표자: ' + v('ceo'),
+        '사업자등록번호: ' + (v('bizno') || '-'), '관광사업 등록번호: ' + (v('tourno') || '-'),
+        '주소: ' + v('addr'), '지역(지도): ' + (v('region') || '-'),
+        '담당자: ' + v('person'), '카카오톡: ' + (v('kakao') || '-'),
+        '전하는 말: ' + (v('memo') || '-'),
+        '→ 어드민에서 거래처 코드를 만들어 보내 주세요.'
+      ].join('\n')
+    };
+    btn.disabled = true; say(msg, 'ok', '보내는 중입니다…');
+    fetch(INQUIRY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok && j.ok !== false }; }); })
+      .then(function(r){
+        if (!r.ok) throw new Error('fail');
+        say(msg, 'ok', '동의 내용이 유포리아로 전달되었습니다. 확인 후 거래처 코드와 정식 페이지 주소를 ' + v('email') + ' (으)로 보내 드리겠습니다.');
+        f.reset();
+      })
+      .catch(function(){
+        btn.disabled = false;
+        say(msg, 'err', '전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 카카오톡 losnuevos · euforia@euforiatour.com 으로 알려 주십시오.');
+      });
+  });
+
+  /* =========================================================
+     월별 프로모션 팝업
+     ========================================================= */
+  function closePop(){ $('pop').classList.remove('on'); }
+  $('popClose').addEventListener('click', closePop);
+  $('pop').addEventListener('click', function(e){ if (e.target === this) closePop(); });
+  $('popToday').addEventListener('click', function(){ mem.popDay = ymd(TODAY); save(); closePop(); });
+
+  /* =========================================================
+     시작
+     ========================================================= */
+  load(); drawHead(); fillMe(); drawChips(); drawList();
+  $('popM').textContent = TODAY.getFullYear() + '년 ' + (TODAY.getMonth() + 1) + '월';
+  go((location.hash || '').replace('#', '') || 'guide', false);
+  window.addEventListener('hashchange', function(){ go((location.hash || '').replace('#', ''), false); });
+  if (mem.popDay !== ymd(TODAY)) setTimeout(function(){ $('pop').classList.add('on'); $('popClose').focus(); }, 600);
+})();
+</script>
+</body>
+</html>
