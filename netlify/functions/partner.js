@@ -31,10 +31,15 @@
     3. 담당자가 그 예약을 「확정」으로 바꾸면 거래처 화면에 여행티켓이 나타납니다.
        (거래처 화면은 그 예약의 단계를 그대로 읽어 옵니다)
 
-  모객 현황 (board)
+  모객 현황 (board) — 손으로 올릴 것 없이 저절로 모입니다
 
-    「euforia-bookings」의 모든 예약(유포리아 직접 예약 + 거래처 예약)을
-    상품 · 출발일별로 합칩니다. 「문의」 단계는 문의 인원, 「확정」 이후는 예약 인원.
+    ① 「euforia-bookings」(예약 관리 · 통합앱 웹 예약)의 모든 예약
+         유포리아 직접 예약 + 거래처 예약. 「문의」 단계는 확인 중, 「확정」 이후는 확정 예약.
+    ② 「euforia-inbox」(문의함 — 홈페이지 예약문의, 메일 알림과 같은 내용)
+         관심 상품이 홈페이지 상품과 같고 희망일 · 인원이 적힌 문의를 「확인 중」으로 셉니다.
+         빼는 것: 거래처가 보낸 알림([거래처 …] — ①에 이미 있음), 테스트 문의,
+                  같은 손님(이메일 · 전화)이 같은 상품 · 날짜로 이미 예약 관리에 있는 문의,
+                  문의함에서 지운 문의.
 
   -----------------------------------------------------------
   어디에 저장하나 — Netlify Blobs 「euforia-partners」
@@ -57,6 +62,8 @@ const { connectLambda, getStore } = require('@netlify/blobs');
 const SITE = 'https://toureplus.co.kr';
 const STORE = 'euforia-partners';
 const BOOK = 'euforia-bookings';
+const INBOX = 'euforia-inbox';
+const 문의기간 = 240;   /* 문의함은 최근 240일 안에 들어온 문의까지 봅니다 */
 const 출입일수 = 7;
 const 기본요율 = { transfer: 10, tour: 8, cruise: 5 };
 const 글자 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   /* 헷갈리는 O · 0 · I · 1 은 뺐습니다 */
@@ -84,7 +91,7 @@ function checkAdmin(token) {
 
 function stores(event) {
   try { if (event && event.blobs) connectLambda(event); } catch (e) { /* 지역 시험 */ }
-  return { db: getStore({ name: STORE }), bk: getStore({ name: BOOK }) };
+  return { db: getStore({ name: STORE }), bk: getStore({ name: BOOK }), ib: getStore({ name: INBOX }) };
 }
 
 function 지금() { return new Date().toISOString(); }
@@ -202,21 +209,56 @@ async function 모두(db, prefix) {
 }
 
 /* ---------------------------------------------------------- 모객 현황 */
-let 예약캐시 = { at: 0, list: null };
-async function 전체예약(bk, 새로) {
+let 예약캐시 = { at: 0, list: null, inq: null };
+function 연락(s) { return String(s || '').toLowerCase().replace(/[^0-9a-z@.]/g, ''); }
+function 전화끝(s) { const d = String(s || '').replace(/\D/g, ''); return d.length >= 7 ? d.slice(-8) : ''; }
+
+async function 전체예약(s, 새로) {
   if (!새로 && 예약캐시.list && Date.now() - 예약캐시.at < 15000) return 예약캐시.list;
-  const today = 오늘(), out = [];
-  const { blobs } = await bk.list({ prefix: 'b/' });
+  const today = 오늘(), out = [], 짝 = {};
+  const { blobs } = await s.bk.list({ prefix: 'b/' });
   for (const x of blobs) {
-    const b = await bk.get(x.key, { type: 'json' });
+    const b = await s.bk.get(x.key, { type: 'json' });
     if (!b || !날짜(b.start) || b.start < today) continue;
     const pid = (String(b.productUrl || '').match(/^\/p\/([A-Za-z0-9-]+)$/) || [])[1];
     if (!pid) continue;
-    out.push({ code: b.code, pid: pid, date: b.start, pax: 인원수(b.people), status: b.status || 0 });
+    out.push({ code: b.code, pid: pid, date: b.start, pax: 인원수(b.people), status: b.status || 0, from: b.partner ? 'partner' : 'euforia' });
+    /* 같은 손님 문의를 두 번 세지 않으려고 이메일 · 전화 끝자리를 적어 둡니다 */
+    [연락(b.email), 전화끝(b.phone)].forEach(function (c) { if (c) 짝[pid + '|' + b.start + '|' + c] = true; });
   }
-  예약캐시 = { at: Date.now(), list: out };
+  const inq = [];
+  try { (await 문의함(s, today, 짝)).forEach(function (q) { out.push(q); inq.push(q); }); }
+  catch (e) { console.error('[거래처] 문의함 읽기 실패:', (e && e.message) || e); }
+  예약캐시 = { at: Date.now(), list: out, inq: inq };
   return out;
 }
+
+/* 문의함(홈페이지 예약문의)에서 모객 현황에 셀 것만 골라냅니다 */
+async function 문의함(s, today, 짝) {
+  const 상품표 = {};
+  (await 상품()).forEach(function (p) { 상품표[String(p.title).trim()] = p.id; });
+  const 기준 = 하루더(today, -문의기간);
+  const { blobs } = await s.ib.list({ prefix: 'inquiry/' });
+  const keys = blobs.map(function (x) { return x.key; }).filter(function (k) {
+    const m = k.match(/^inquiry\/(\d{4}-\d{2}-\d{2})\//); return m && m[1] >= 기준;
+  });
+  const out = [];
+  for (const k of keys) {
+    const v = await s.ib.get(k, { type: 'json' });
+    const n = v && v.내용;
+    if (!n) continue;
+    const 이름 = String(n.이름 || '');
+    if (/^\s*\[거래처/.test(이름)) continue;
+    if (/테스트|test/i.test(이름 + ' ' + String(n.메시지 || ''))) continue;
+    const pid = 상품표[String(n.관심상품 || '').trim()], date = 날짜(n.희망일), pax = 인원수(n.인원);
+    if (!pid || !date || date < today || !pax) continue;
+    const 같은손님 = [연락(n.이메일), 전화끝(n.연락처)].some(function (c) { return c && 짝[pid + '|' + date + '|' + c]; });
+    if (같은손님) continue;
+    out.push({ code: 'inbox:' + k, pid: pid, date: date, pax: Math.min(pax, 60), status: 0, from: 'inbox', at: String(v.at || ''), first: 이름.trim().charAt(0), title: String(n.관심상품 || '').trim() });
+  }
+  return out;
+}
+
 async function 내요청(db, code) {
   return (await 모두(db, 'r/')).filter(function (r) { return r.code === code; });
 }
@@ -224,7 +266,7 @@ async function 현황(s, a, 새로) {
   const 내것 = {};
   (await 내요청(s.db, a.code)).forEach(function (r) { 내것[r.bcode] = true; });
   const map = {};
-  (await 전체예약(s.bk, 새로)).forEach(function (b) {
+  (await 전체예약(s, 새로)).forEach(function (b) {
     if (!b.pax || b.status >= 5) return;
     const k = b.pid + '|' + b.date;
     const o = map[k] || (map[k] = { pid: b.pid, date: b.date, inq: 0, bk: 0, mine: 0, mineInq: 0 });
@@ -406,7 +448,10 @@ async function 관리자(action, body, s) {
     const apps = (await 모두(s.db, 'ap/')).sort(function (x, y) { return String(y.at).localeCompare(String(x.at)); });
     const reqs = (await 모두(s.db, 'r/')).sort(function (x, y) { return String(y.at).localeCompare(String(x.at)); }).slice(0, 200);
     for (const r of reqs) { r.status = 요청상태(r, await s.bk.get('b/' + r.bcode, { type: 'json' })); }
-    return json(200, { ok: true, agencies: agencies.map(관리자용), applications: apps, requests: reqs,
+    await 전체예약(s, true);
+    const auto = (예약캐시.inq || []).map(function (q) { return { at: q.at, first: q.first, title: q.title, date: q.date, pax: q.pax }; })
+      .sort(function (x, y) { return String(x.date).localeCompare(String(y.date)); });
+    return json(200, { ok: true, agencies: agencies.map(관리자용), applications: apps, requests: reqs, auto: auto,
       promo: (await s.db.get('promo', { type: 'json' })) || { on: false, title: '', body: '' }, defaults: 기본요율 });
   }
 
