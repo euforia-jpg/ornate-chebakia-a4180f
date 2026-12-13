@@ -32,6 +32,15 @@ const 목록 = require('./catalog.js');
 const SITE = 'https://toureplus.co.kr';
 const 틀주소 = SITE + '/guide-madrid-daytrip.html';
 const 캐시시간 = 10 * 60 * 1000;
+/* 가이드 쪽 내보내기 머리말 (2026-12-13 · 메타 AI 등 검색 로봇 속도)
+   예전에는 브라우저 기억(5분)만 있어서 로봇이 올 때마다 함수가 새로 돌아
+   한 쪽에 약 2초가 걸렸습니다. 넷리파이가 모든 지역이 함께 쓰는 창고(durable)에
+   10분 동안 두고 내주게 합니다. 글을 고쳐 배포하면 창고도 비워집니다. */
+const 쪽머리 = {
+  'Content-Type': 'text/html; charset=utf-8',
+  'Cache-Control': 'public, max-age=300',
+  'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=86400'
+};
 let 틀캐시 = { at: 0, html: '' };
 let 글캐시 = { at: 0, list: null };
 let 상품캐시 = { at: 0, map: null };
@@ -210,7 +219,7 @@ exports.handler = async function (event) {
         hasPart: list.map(function (g) { return { '@type': 'Article', headline: 별빼기(g.h1 || g.title), url: SITE + '/guide/' + g.slug }; }) } };
     html = 머리바꾸기(html, o);
     html = 몸바꾸기(html, '<div class="page-hero gd-hero">\n    <div class="eyebrow">여행 가이드</div>\n    <h1>스페인 · 포르투갈 <span class="hl">여행 가이드</span></h1>\n    <p>마드리드 현지에서 직접 다니며 손님들께 가장 많이 받는 질문을 글로 정리했습니다.</p>\n  </div>', 목록쪽(list));
-    return { statusCode: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }, body: html };
+    return { statusCode: 200, headers: 쪽머리, body: html };
   }
 
   const g = list.find(function (x) { return x.slug === slug; });
@@ -228,5 +237,5 @@ exports.handler = async function (event) {
   const hero = '<div class="page-hero gd-hero">\n    <div class="eyebrow">여행 가이드</div>\n    <h1>' + 글(g.h1 || g.title) + '</h1>\n    <p>' + 글(g.lead || g.desc) + '</p>\n  </div>';
   html = 머리바꾸기(html, { title: g.title, desc: g.desc, url: url, image: img, h1: g.h1 || g.title, keywords: (g.keywords || []).join(', '), ld: ld(g, url, img) });
   html = 몸바꾸기(html, hero, 본문(g, list, 상품));
-  return { statusCode: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }, body: html };
+  return { statusCode: 200, headers: 쪽머리, body: html };
 };

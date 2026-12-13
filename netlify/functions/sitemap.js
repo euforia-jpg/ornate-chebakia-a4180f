@@ -23,6 +23,9 @@
 
 'use strict';
 
+const crypto = require('crypto');
+const { connectLambda, getStore } = require('@netlify/blobs');
+
 const 도메인 = 'https://toureplus.co.kr';
 
 /* 한 번 읽은 products.js 는 잠시 들고 있습니다 (검색엔진이 자주 부르지는 않습니다) */
@@ -122,7 +125,48 @@ function 상품뽑기(글) {
              p.id.length > 0 && p.id.length <= 80 &&
              !/[\s"'<>\u0000-\u001f]/.test(p.id);
     })
-    .map(function (p) { return p.id; });
+    /* 상품 내용의 지문 — 내용이 바뀐 날을 알아내는 데 씁니다 (2026-12-13) */
+    .map(function (p) {
+      return { id: p.id, 지문: crypto.createHash('sha1').update(JSON.stringify(p)).digest('hex').slice(0, 16) };
+    });
+}
+
+/*
+  상품마다 「내용이 실제로 바뀐 날」 (2026-12-13)
+  예전에는 모든 주소의 lastmod 를 늘 오늘 날짜로 적었습니다.
+  매일 모든 쪽이 바뀌었다고 하면 구글 · 메타 같은 검색 로봇은
+  이 날짜를 믿지 않고 무시합니다. 그래서 상품 내용의 지문을
+  저장소(euforia-stats 창고의 sitemap/변경일 칸)에 적어 두고,
+  지문이 달라진 날만 새 날짜로 바꿉니다.
+  처음 보는 상품은 RSS 가 적어 둔 「처음 본 날」(rss/첫날)을 씁니다.
+  저장소를 못 읽으면 예전처럼 오늘 날짜를 씁니다.
+*/
+async function 변경일표(event, 상품, 지금) {
+  const 표 = {};
+  try {
+    if (event && event.blobs) connectLambda(event);
+    const db = getStore('euforia-stats');
+    const 기록 = (await db.get('sitemap/변경일', { type: 'json' })) || {};
+    let 첫날 = null;
+    let 바뀜 = false;
+    for (const p of 상품) {
+      const 전 = 기록[p.id];
+      if (전 && 전.h === p.지문) { 표[p.id] = 전.d; continue; }
+      if (!전) {
+        if (첫날 === null) { try { 첫날 = (await db.get('rss/첫날', { type: 'json' })) || {}; } catch (e) { 첫날 = {}; } }
+        기록[p.id] = { h: p.지문, d: 첫날[p.id] || 지금 };
+      } else {
+        기록[p.id] = { h: p.지문, d: 지금 };
+      }
+      표[p.id] = 기록[p.id].d;
+      바뀜 = true;
+    }
+    if (바뀜) await db.setJSON('sitemap/변경일', 기록);
+  } catch (e) {
+    console.error('[sitemap] 변경일 저장소 실패:', e && e.message);
+    상품.forEach(function (p) { if (!표[p.id]) 표[p.id] = 지금; });
+  }
+  return 표;
 }
 
 /* 같은 사이트의 products.js 를 그대로 가져옵니다 (토큰이 필요 없는 공개 파일입니다) */
@@ -148,7 +192,7 @@ async function 상품목록(주소) {
 
 function 줄(주소, 날, 중요도, 주기) {
   return '  <url><loc>' + 안전(주소) + '</loc>' +
-         '<lastmod>' + 날 + '</lastmod>' +
+         (날 ? '<lastmod>' + 날 + '</lastmod>' : '') +
          '<changefreq>' + 주기 + '</changefreq>' +
          '<priority>' + 중요도.toFixed(1) + '</priority></url>';
 }
@@ -164,31 +208,34 @@ exports.handler = async function (event) {
 
   const 날 = 오늘();
   const 상품 = await 상품목록(기준);
+  const 바뀐날 = 상품.length ? await 변경일표(event, 상품, 날) : {};
 
   const 줄들 = [];
+  /* 일반 쪽은 바뀐 날을 정확히 알 수 없어 lastmod 를 적지 않습니다 (틀린 날짜보다 낫습니다) */
   일반.forEach(function (x) {
-    줄들.push(줄(기준 + '/' + x[0], 날, x[1], x[2]));
+    줄들.push(줄(기준 + '/' + x[0], '', x[1], x[2]));
   });
-  상품.forEach(function (id) {
+  상품.forEach(function (item) {
+    const id = item.id;
     /* 짧은 주소(/p/<상품id>)를 알려 줍니다 — 이쪽은 넷리파이 함수가
        그 상품의 제목·설명·카드 사진으로 머리말을 채워 내보냅니다.
        /product.html?id=… 를 알려 주면 38개 상품이 전부 같은 머리말로
        보여서, 구글이 한 쪽으로 묶어 버립니다. */
-    줄들.push(줄(기준 + '/p/' + encodeURIComponent(id), 날, 0.8, 'weekly'));
+    줄들.push(줄(기준 + '/p/' + encodeURIComponent(id), 바뀐날[id] || 날, 0.8, 'weekly'));
   });
 
   /* 여행 가이드 글 (2026-12-05) — data/guides.json */
   try {
     const gr = await fetch(기준 + '/data/guides.json?sm=' + Date.now());
     const gj = await gr.json();
-    줄들.push(줄(기준 + '/guide/', 날, 0.6, 'weekly'));
+    줄들.push(줄(기준 + '/guide/', '', 0.6, 'weekly'));
     (gj.guides || []).forEach(function (g) {
       if (g && g.slug && !g.off && /^[a-z0-9-]{3,80}$/.test(g.slug)) 줄들.push(줄(기준 + '/guide/' + g.slug, g.updated || g.date || 날, 0.7, 'monthly'));
     });
   } catch (e) { console.error('[sitemap] guides.json 읽기 실패:', e && e.message); }
 
   영문상품.forEach(function (id) {
-    줄들.push(줄(기준 + '/en/tours/' + id, 날, 0.7, 'monthly'));
+    줄들.push(줄(기준 + '/en/tours/' + id, '', 0.7, 'monthly'));
   });
 
   const xml =

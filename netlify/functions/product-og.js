@@ -300,9 +300,15 @@ exports.handler = async function (event) {
   const 주기 = {
     'Content-Type': 'text/html; charset=utf-8',
     /* 미리보기를 만드는 쪽도, 손님도 같은 것을 받습니다.
-       10분마다 새로 만들되 그 사이에는 CDN 이 바로 내줍니다. */
+       10분마다 새로 만들되 그 사이에는 CDN 이 바로 내줍니다.
+       durable (2026-12-13 · 메타 AI 등 검색 로봇 속도)
+         예전에는 CDN 기억이 지역 서버마다 따로라 거의 매번 함수가 새로 돌아
+         한 쪽에 1.5~2초, 느릴 때는 5초 넘게 걸렸습니다.
+         durable 을 붙이면 넷리파이가 만든 쪽을 모든 지역이 함께 쓰는 창고에 두어
+         대부분 0.3초 안에 나갑니다. 사이트를 새로 배포하면 창고도 비워져
+         상품을 고친 내용은 그대로 바로 반영됩니다. */
     'Cache-Control': 'public, max-age=0, must-revalidate',
-    'Netlify-CDN-Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400',
+    'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=86400',
     'X-Robots-Tag': 'all',
   };
 
@@ -349,7 +355,8 @@ exports.handler = async function (event) {
   if (!p) {
     return {
       statusCode: 404,
-      headers: 주기,
+      /* 없는 상품은 함께 쓰는 창고에 오래 두지 않습니다 (1분) */
+      headers: Object.assign({}, 주기, { 'Netlify-CDN-Cache-Control': 'public, s-maxage=60' }),
       /* <base> 가 없으면 /p/products.js 를 찾다가 쪽이 통째로 비어 보입니다 */
       body: 자료.틀
         .replace(/<head([^>]*)>/i, 자료.틀.indexOf('<base ') === -1 ? '<head$1><base href="' + 도메인 + '/">' : '<head$1>')

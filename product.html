@@ -2688,18 +2688,18 @@ function render(){
             <div class="pax-row">
               <span class="lbl">예약 인원</span>
               <div class="pax-stepper">
-                <button type="button" id="paxMinus">&minus;</button>
-                <input type="text" id="paxInput" inputmode="numeric" value="2" readonly>
-                <button type="button" id="paxPlus">+</button>
+                <button type="button" id="paxMinus" aria-label="예약 인원 한 명 줄이기">&minus;</button>
+                <input type="text" id="paxInput" inputmode="numeric" value="2" readonly aria-label="예약 인원 (명)">
+                <button type="button" id="paxPlus" aria-label="예약 인원 한 명 늘리기">+</button>
               </div>
             </div>
             <div class="pax-status" id="paxStatus"></div>
             <div id="calWrap">
               <div class="fl-box" id="flBox" hidden></div>
               <div class="cal-nav">
-                <button type="button" id="calPrev">&lsaquo;</button>
+                <button type="button" id="calPrev" aria-label="이전 달">&lsaquo;</button>
                 <div class="lbl" id="calLabel"></div>
-                <button type="button" id="calNext">&rsaquo;</button>
+                <button type="button" id="calNext" aria-label="다음 달">&rsaquo;</button>
               </div>
               <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
               <div class="cal-grid" id="calGrid"></div>
