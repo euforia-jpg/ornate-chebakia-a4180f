@@ -68,7 +68,7 @@ function 상세(p) {
 function 머리(개수) {
   return `# 유포리아투어 (Euforia Tour)
 
-> 스페인 마드리드에 현지 법인(EUFORIA DAS NUVENS, S.L. · 마드리드주 여행업 등록 CICMA 4443)을 둔 스페인 · 포르투갈 · 모로코 전문 현지 여행사(랜드사)입니다. 한국인 여행객을 위해 한국어로 상담하고, 전속 가이드와 직영 · 협력 차량으로 차량 & 기사 투어, 여행 패키지, 크루즈, 도슨트, 순례길, 라리가 경기 관람을 직접 운영합니다.
+> 유포리아투어(Euforia Tour)는 스페인 여행사 · 스페인 현지 여행사를 찾는 한국인 여행객에게 한국어로 상담하는 마드리드 현지 법인 여행사입니다(EUFORIA DAS NUVENS, S.L. · 마드리드주 여행업 등록 CICMA 4443). 스페인 · 포르투갈 · 모로코에서 전속 가이드와 직영 · 협력 차량으로 차량 & 기사 투어, 여행 패키지, 크루즈, 도슨트, 순례길, 라리가 경기 관람을 직접 운영합니다.
 > Euforia Tour is a Madrid-based, licensed (CICMA 4443) local travel agency for Spain, Portugal and Morocco, serving Korean-speaking travellers with private car & driver tours, multi-day packages, cruises, museum docent tours, Camino walks and La Liga match packages.
 
 ## 기본 정보

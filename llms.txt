@@ -1,6 +1,6 @@
-# Euforia Tour
+# 유포리아투어 (Euforia Tour)
 
-> 스페인 마드리드에 현지 법인(Euforia Das Nuvens S.L)을 둔 스페인·포르투갈·모로코 전문 여행사. 한국인 여행객 대상 차량 & 기사 투어, 도슨트 투어, 순례길 트레킹, 다국 일주 패키지, 라리가 경기 티켓, 공연 예매 서비스를 제공한다.
+> 유포리아투어(Euforia Tour)는 스페인 여행사 · 스페인 현지 여행사를 찾는 한국인 여행객에게 한국어로 상담하는 마드리드 현지 법인 여행사(Euforia Das Nuvens S.L · CICMA 4443)입니다. 스페인·포르투갈·모로코에서 차량 & 기사 투어, 도슨트 투어, 순례길 트레킹, 다국 일주 패키지, 라리가 경기 티켓, 공연 예매 서비스를 제공합니다.
 
 ## 회사 정보
 - 상호: Euforia Das Nuvens S.L (한국명: 유포리아투어)
@@ -11,12 +11,12 @@
 - 업무시간: 월~금 09:00~18:00 (스페인 현지시간)
 
 ## 주요 페이지
-- [여행상품 전체](https://ornate-chebakia-a4180f.netlify.app/tours.html): 차량투어, 도슨트, 순례길, 국가별 일주 패키지
-- [경기 일정 및 예약](https://ornate-chebakia-a4180f.netlify.app/matchday.html): 라리가(La Liga) 축구 경기 티켓
-- [AI 일정 추천](https://ornate-chebakia-a4180f.netlify.app/plan.html): 방문 도시와 스타일 입력 시 맞춤 일정 생성
-- [오디오 가이드](https://ornate-chebakia-a4180f.netlify.app/audio-guide.html): 주요 관광지 무료 한국어 음성 해설
-- [자주 묻는 질문](https://ornate-chebakia-a4180f.netlify.app/faq.html)
-- [예약문의](https://ornate-chebakia-a4180f.netlify.app/contact.html)
+- [여행상품 전체](https://toureplus.co.kr/tours.html): 차량투어, 도슨트, 순례길, 국가별 일주 패키지
+- [경기 일정 및 예약](https://toureplus.co.kr/matchday.html): 라리가(La Liga) 축구 경기 티켓
+- [AI 일정 추천](https://toureplus.co.kr/plan.html): 방문 도시와 스타일 입력 시 맞춤 일정 생성
+- [오디오 가이드](https://toureplus.co.kr/audio-guide.html): 주요 관광지 무료 한국어 음성 해설
+- [자주 묻는 질문](https://toureplus.co.kr/faq.html)
+- [예약문의](https://toureplus.co.kr/contact.html)
 
 ## 대표 여행상품
 - [포르투갈 일주] 리스본 IN/OUT 7박8일
