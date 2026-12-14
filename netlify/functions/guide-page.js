@@ -39,7 +39,7 @@ const 캐시시간 = 10 * 60 * 1000;
 const 쪽머리 = {
   'Content-Type': 'text/html; charset=utf-8',
   'Cache-Control': 'public, max-age=300',
-  'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=86400'
+  'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=86400, stale-while-revalidate=604800'
 };
 let 틀캐시 = { at: 0, html: '' };
 let 글캐시 = { at: 0, list: null };

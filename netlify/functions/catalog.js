@@ -128,7 +128,7 @@ exports.handler = async () => {
         'Content-Type': 'application/json; charset=utf-8',
         'Access-Control-Allow-Origin': '*',
         'Cache-Control': 'public, max-age=0, must-revalidate',
-        'Netlify-CDN-Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400'
+        'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=86400, stale-while-revalidate=604800'
       },
       body: JSON.stringify(body, null, 1)
     };

@@ -628,7 +628,7 @@ exports.handler = async function (event) {
 
   return {
     statusCode: code,
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600', 'Content-Language': 'en' },
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=86400, stale-while-revalidate=604800', 'Content-Language': 'en' },
     body: html
   };
 };

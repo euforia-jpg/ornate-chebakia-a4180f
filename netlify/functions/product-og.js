@@ -300,7 +300,8 @@ exports.handler = async function (event) {
   const 주기 = {
     'Content-Type': 'text/html; charset=utf-8',
     /* 미리보기를 만드는 쪽도, 손님도 같은 것을 받습니다.
-       10분마다 새로 만들되 그 사이에는 CDN 이 바로 내줍니다.
+       하루마다 새로 만들되 그 사이에는 CDN 이 바로 내줍니다. (2026-12-14: 10분 → 하루.
+       상품을 고치면 깃허브 저장 → 새 배포 → 창고가 비워지므로 고친 내용은 바로 반영됩니다)
        durable (2026-12-13 · 메타 AI 등 검색 로봇 속도)
          예전에는 CDN 기억이 지역 서버마다 따로라 거의 매번 함수가 새로 돌아
          한 쪽에 1.5~2초, 느릴 때는 5초 넘게 걸렸습니다.
@@ -308,7 +309,7 @@ exports.handler = async function (event) {
          대부분 0.3초 안에 나갑니다. 사이트를 새로 배포하면 창고도 비워져
          상품을 고친 내용은 그대로 바로 반영됩니다. */
     'Cache-Control': 'public, max-age=0, must-revalidate',
-    'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=86400',
+    'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=86400, stale-while-revalidate=604800',
     'X-Robots-Tag': 'all',
   };
 

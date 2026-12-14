@@ -721,15 +721,28 @@ export default async (req) => {
   else q = (상품제외.test(pid) || 줄제외.test(줄들[i])) ? "" : 검색어(줄들[i]);
   if (!q || q.length < 2) return J({ skip: true }, 200, "public, max-age=3600");
 
-  /* ① 구글 지도 → ② 안 되면(키 권한 · 요금 · 장애) 위키백과 · 위키미디어 공용 사진 */
+  /* ① 구글 지도 → ② 안 되면(키 권한 · 요금 · 장애) 위키백과 · 위키미디어 공용 사진
+     2026-12-14 로봇 오류 정리
+       · 검색 로봇(구글봇 · 챗GPT · 퍼플렉시티 등)은 구글 지도를 거치지 않고 바로 위키 사진을 씁니다.
+         로봇이 쪽을 그릴 때마다 구글 하루 한도를 써 버려서, 정작 손님 화면 사진이 실패했기 때문입니다.
+         (구글 약관상 구글 사진 주소는 저장해 둘 수 없어서, 로봇 몫을 위키 사진으로 돌립니다)
+       · 구글이 「하루 한도 초과」라고 하면 1시간 동안은 구글에 묻지 않습니다 (헛걸음 줄이기).
+       · 사진을 못 찾아도 오류(502) 대신 「사진 없음」으로 답합니다 — 로봇 기록에 오류로 남지 않게. */
+  const 로봇 = 로봇UA.test(req.headers.get("user-agent") || "");
   let 구글결과 = null;
-  if (key) 구글결과 = await 구글사진(key, q);
+  if (key && !로봇 && Date.now() >= 구글쉼까지) 구글결과 = await 구글사진(key, q);
   if (구글결과 && 구글결과.photo) return J(구글결과, 200, "private, max-age=1800");
 
   const w = await 위키사진(q);
-  if (w) return J(w, 200, "public, max-age=21600");
-  return J(구글결과 && 구글결과.err ? { error: "google" } : { skip: true, q }, 구글결과 && 구글결과.err ? 502 : 200, "private, max-age=600");
+  /* 로봇 몫은 넷리파이가 손님 몫과 섞어 저장하지 않도록 private (위키 결과는 Blobs 에 이미 저장됨) */
+  if (w) return J(w, 200, 로봇 ? "private, max-age=21600" : "public, max-age=21600");
+  return J({ skip: true, q }, 200, "private, max-age=600");
 };
+
+/* 검색 · AI 로봇 이름 (User-Agent 에 들어 있는 낱말) */
+const 로봇UA = /bot\b|bot\/|crawler|spider|slurp|Googlebot|GoogleOther|Google-InspectionTool|Google-Extended|Storebot|bingbot|Yeti|Daum|GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic|meta-externalagent|meta-webindexer|facebookexternalhit|Applebot|Bytespider|Amazonbot|CCBot|DuckDuckBot|YandexBot|AhrefsBot|SemrushBot|HeadlessChrome/i;
+/* 구글이 하루 한도를 넘었다고 하면 이 시각까지 묻지 않습니다 (같은 함수 인스턴스 안에서) */
+let 구글쉼까지 = 0;
 
 /* ── 구글 지도 사진 — 결과 덩어리 · {skip} · {err} 중 하나를 돌려줍니다 ── */
 async function 구글사진(key, q) {
@@ -748,7 +761,7 @@ async function 구글사진(key, q) {
         }),
       });
       const d = await r.json();
-      if (d && d.error) { console.error("[spot-photo] 검색 오류:", d.error.status, d.error.message); return { err: true }; }
+      if (d && d.error) { console.error("[spot-photo] 검색 오류:", d.error.status, d.error.message); if (d.error.status === "RESOURCE_EXHAUSTED" || d.error.code === 429) 구글쉼까지 = Date.now() + 60 * 60 * 1000; return { err: true }; }
       place = d.places && d.places[0] && d.places[0].id;
       if (!place) return { skip: true };
       try { if (st) await st.set(q, place); } catch (e) { /* 다음에 다시 찾으면 됩니다 */ }
@@ -758,7 +771,7 @@ async function 구글사진(key, q) {
       headers: { ...H, "X-Goog-FieldMask": "displayName,googleMapsUri,photos" },
     });
     const d = await r.json();
-    if (d && d.error) { console.error("[spot-photo] 상세 오류:", d.error.status, d.error.message); return { err: true }; }
+    if (d && d.error) { console.error("[spot-photo] 상세 오류:", d.error.status, d.error.message); if (d.error.status === "RESOURCE_EXHAUSTED" || d.error.code === 429) 구글쉼까지 = Date.now() + 60 * 60 * 1000; return { err: true }; }
     const x = (d.photos || [])[0];
     if (!x) return { skip: true };
 
