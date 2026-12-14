@@ -16,7 +16,7 @@
    { "slug": "sevilla-daytrip", "date": "2026-12-05",
      "title": "검색 제목(40자 이내)", "desc": "설명(80자 이내)",
      "h1": "화면 제목", "lead": "첫 문단", "image": "/pic-....jpg", "imageAlt": "",
-     "keywords": ["...", "..."],
+     "keywords": ["...", "..."], "summary": ["3줄 요약 1", "2", "3"],
      "sections": [ { "h2": "", "p": ["문단"], "ul": ["항목"], "note": "",
                      "img": "/pic-....jpg", "imgAlt": "",
                      "table": { "head": ["",""], "rows": [["",""]] } } ],
@@ -139,6 +139,8 @@ function 다른글(list, 지금) {
 
 function 본문(g, list, 상품) {
   const out = [];
+  /* 3줄 요약 (2026-12-14) — AI 검색이 그대로 옮겨 쓰기 좋게 맨 위에 핵심 답을 둡니다 */
+  if (g.summary && g.summary.length) out.push('<div class="gd-more gd-sum"><h3>3줄 요약</h3><ul>' + g.summary.map(function (x) { return '<li>' + 글(x) + '</li>'; }).join('') + '</ul></div>');
   if (g.image) out.push('<figure><img src="' + esc(사진(g.image)) + '" alt="' + esc(String(g.imageAlt || g.h1).replace(/\*\*/g, '')) + '" loading="lazy"></figure>');
   (g.sections || []).forEach(function (s) {
     if (s.h2) out.push('<h2>' + 글(s.h2) + '</h2>');
@@ -175,6 +177,7 @@ function ld(g, url, img) {
     { '@type': 'Article', headline: 별빼기(g.h1 || g.title), description: g.desc, inLanguage: 'ko', url: url,
       image: img || SITE + '/og-image.png', datePublished: g.date, dateModified: g.updated || g.date,
       keywords: (g.keywords || []).join(', '),
+      abstract: (g.summary || []).map(별빼기).join(' ') || undefined,
       author: { '@type': 'Organization', name: '유포리아투어 Euforia Tour', url: SITE + '/' },
       publisher: { '@id': SITE + '/#organization', '@type': 'TravelAgency', name: '유포리아투어 Euforia Tour', url: SITE + '/' } },
     { '@type': 'BreadcrumbList', itemListElement: [
