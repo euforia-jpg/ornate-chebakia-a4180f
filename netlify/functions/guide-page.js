@@ -140,7 +140,7 @@ function 다른글(list, 지금) {
 function 본문(g, list, 상품) {
   const out = [];
   /* 3줄 요약 (2026-12-14) — AI 검색이 그대로 옮겨 쓰기 좋게 맨 위에 핵심 답을 둡니다 */
-  if (g.summary && g.summary.length) out.push('<div class="gd-more gd-sum"><h3>3줄 요약</h3><ul>' + g.summary.map(function (x) { return '<li>' + 글(x) + '</li>'; }).join('') + '</ul></div>');
+  if (g.summary && g.summary.length) out.push('<div class="gd-sum" style="margin:0 0 24px;padding:16px 18px 6px;border:1px solid var(--line);border-radius:12px;background:#f6f8fb"><h3 style="margin:0 0 8px;font-size:15px;font-weight:800">3줄 요약</h3><ul>' + g.summary.map(function (x) { return '<li>' + 글(x) + '</li>'; }).join('') + '</ul></div>');
   if (g.image) out.push('<figure><img src="' + esc(사진(g.image)) + '" alt="' + esc(String(g.imageAlt || g.h1).replace(/\*\*/g, '')) + '" loading="lazy"></figure>');
   (g.sections || []).forEach(function (s) {
     if (s.h2) out.push('<h2>' + 글(s.h2) + '</h2>');
