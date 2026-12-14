@@ -131,7 +131,8 @@ exports.handler = async (event) => {
     try {
       const gj = await (await fetch(SITE + '/data/guides.json?l=' + Date.now())).json();
       const gs = (gj.guides || []).filter(g => g && g.slug && !g.off);
-      if (gs.length) txt += '\n## 여행 가이드 글\n' + gs.map(g => `- [${g.h1 || g.title}](${SITE}/guide/${g.slug}): ${g.desc || ''}`).join('\n') + '\n';
+      if (gs.length) txt += '\n## 여행 가이드 글\n' + gs.map(g => `- [${String(g.h1 || g.title).replace(/\*\*/g, '')}](${SITE}/guide/${g.slug}): ${g.desc || ''}` +
+        (g.summary && g.summary.length ? g.summary.map(x => '\n  - ' + String(x).replace(/\*\*/g, '')).join('') : '')).join('\n') + '\n';
     } catch (e) {}
     묶음순서.forEach(function (g) {
       const 고른것 = list.filter(p => 묶음(p) === g[0]);
