@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>스페인 호텔 추천 — 도시별 기준호텔 지도 | 유포리아투어</title>
-<meta name="description" content="스페인 호텔 추천. 유포리아투어 단체가 실제로 쓰는 4성급과 시내 10km 이내 3성급 호텔을 도시별 지도로 확인하세요.">
+<title>스페인 호텔 추천 — 호텔 검색 · 바로 예약 | 유포리아투어</title>
+<meta name="description" content="스페인 호텔 추천. 스페인·포르투갈 호텔을 검색하고 바로 예약 요청하세요. 일정 없이 호텔만 1박부터 예약할 수 있고, 유포리아투어 단체가 실제로 묵은 기준호텔도 지도로 확인할 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- 한글 글꼴 Pretendard — 윈도우에서 한글이 뭉개지지 않게 (2026-10) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -212,6 +212,22 @@
     .euf-footer .ef-bottom{ flex-direction:column; align-items:flex-start; }
     footer.euf-footer{ padding:6px 16px 28px; } }
 
+  /* ---- 맨 위 호텔 검색칸 (2026-12-16) ---- */
+  .hs{ background:#fff; border:1.5px solid var(--line); border-radius:var(--radius); padding:18px; margin:0 0 26px; box-shadow:0 8px 26px rgba(36,48,58,.07); }
+  .hs-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+  .hs-f{ display:flex; flex-direction:column; gap:5px; flex:1 1 150px; font-size:12.5px; font-weight:800; color:var(--muted); }
+  .hs-q{ flex:2.2 1 260px; } .hs-n{ flex:0.7 1 110px; }
+  .hs-f input,.hs-f select{ font:inherit; font-size:15px; font-weight:600; color:var(--ink); height:48px; box-sizing:border-box; padding:0 14px; border-radius:12px; border:1.5px solid var(--line); background:#fff; }
+  .hs-q input{ border-color:var(--navy); }
+  .hs-f input:focus-visible,.hs-f select:focus-visible{ outline:2px solid var(--violet); outline-offset:1px; }
+  .hs-go{ all:unset; cursor:pointer; box-sizing:border-box; height:48px; padding:0 30px; border-radius:12px; background:var(--pink); color:#fff; font-size:15.5px; font-weight:800; text-align:center; flex:0 0 auto; }
+  .hs-go:hover{ filter:brightness(.94); } .hs-go:focus-visible{ outline:2px solid var(--navy); outline-offset:2px; }
+  .hs-pts{ list-style:none; margin:14px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .hs-pts li{ font-size:12.5px; font-weight:800; color:var(--navy); background:#F3F4F2; border-radius:999px; padding:6px 13px; }
+  .hs-msg{ margin:10px 0 0; font-size:13.5px; font-weight:700; color:var(--violet); }
+  .hs-msg:empty{ display:none; }
+  .hm-note{ font-size:13.5px; line-height:1.7; color:var(--muted); margin:0 0 12px; font-weight:600; scroll-margin-top:16px; }
+  @media (max-width:640px){ .hs-go{ width:100%; } }
   /* ---- 기준호텔 지도 ---- */
   .site-nav a.active{ color:#fff; background:var(--navy); }
   .hm-filters{ display:flex; flex-direction:column; gap:12px; margin-bottom:16px; }
@@ -466,16 +482,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Euforia Tour 유포리아투어">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="스페인 호텔 추천 — 도시별 기준호텔 지도 | 유포리아투어">
-<meta property="og:description" content="스페인 호텔 추천. 유포리아투어 단체가 실제로 쓰는 4성급과 시내 10km 이내 3성급 호텔을 도시별 지도로 확인하세요.">
+<meta property="og:title" content="스페인 호텔 추천 — 호텔 검색 · 바로 예약 | 유포리아투어">
+<meta property="og:description" content="스페인 호텔 추천. 스페인·포르투갈 호텔을 검색하고 바로 예약 요청하세요. 일정 없이 호텔만 1박부터 예약할 수 있고, 유포리아투어 단체가 실제로 묵은 기준호텔도 지도로 확인할 수 있습니다.">
 <meta property="og:url" content="https://toureplus.co.kr/hotels.html">
 <meta property="og:image" content="https://toureplus.co.kr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="유포리아투어 — 스페인·포르투갈·모로코 전문 여행사">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="스페인 호텔 추천 — 도시별 기준호텔 지도 | 유포리아투어">
-<meta name="twitter:description" content="스페인 호텔 추천. 유포리아투어 단체가 실제로 쓰는 4성급과 시내 10km 이내 3성급 호텔을 도시별 지도로 확인하세요.">
+<meta name="twitter:title" content="스페인 호텔 추천 — 호텔 검색 · 바로 예약 | 유포리아투어">
+<meta name="twitter:description" content="스페인 호텔 추천. 스페인·포르투갈 호텔을 검색하고 바로 예약 요청하세요. 일정 없이 호텔만 1박부터 예약할 수 있고, 유포리아투어 단체가 실제로 묵은 기준호텔도 지도로 확인할 수 있습니다.">
 <meta name="twitter:image" content="https://toureplus.co.kr/og-image.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -519,8 +535,8 @@
 
   <div class="page-hero">
     <div class="eyebrow">기준호텔</div>
-    <h1>스페인 · 포르투갈 <span class="hl">호텔 추천</span><br>도시별 기준호텔</h1>
-    <p>유포리아투어 단체가 실제로 이용하는 4성급 호텔과, 시내 중심 10km 이내의 3성급 호텔을 지도에서 확인해 보세요. 스페인 북부(빌바오·산세바스티안·산탄데르·오비에도)는 3성급부터 안내하며, 산세바스티안은 온다리비아·사라우스 등 기푸스코아 지역 호텔도 함께 보여 드립니다. 호텔을 누르면 사진과 구글 평점, 길찾기를 볼 수 있고, 바로 예약 요청도 하실 수 있어요.</p>
+    <h1>스페인 · 포르투갈 <span class="hl">호텔 추천</span><br>검색하고 바로 예약하세요</h1>
+    <p>도시나 호텔 이름으로 찾아보세요. 일정 상품 없이 호텔만 예약하셔도 됩니다. 유포리아투어 단체가 실제로 묵은 4성급 기준호텔과 시내 10km 이내 3성급 호텔을 지도에서 사진·구글 평점·길찾기와 함께 볼 수 있어요.</p>
     <svg class="hero-motion" id="emHotel" viewBox="0 0 360 180" aria-hidden="true" focusable="false">
       <line class="em-ln em-faint" x1="18" y1="158" x2="342" y2="158"/>
       <g class="em-star" style="animation-delay:0s"><path d="M106,22 l3.4,6.9 7.6,1.1 -5.5,5.4 1.3,7.6 -6.8,-3.6 -6.8,3.6 1.3,-7.6 -5.5,-5.4 7.6,-1.1 Z"/></g>
@@ -545,24 +561,45 @@
 
   <div class="section">
     <div class="section-inner">
+      <form class="hs" id="hsForm" role="search" aria-label="호텔 검색" novalidate>
+        <div class="hs-row">
+          <label class="hs-f hs-q"><span>도시 · 호텔 이름</span>
+            <input type="search" id="hsQ" list="hsList" placeholder="예) 마드리드, 세비야, 호텔 이름" autocomplete="off">
+          </label>
+          <datalist id="hsList"></datalist>
+          <label class="hs-f"><span>체크인</span><input type="date" id="hsIn"></label>
+          <label class="hs-f"><span>체크아웃</span><input type="date" id="hsOut"></label>
+          <label class="hs-f hs-n"><span>인원</span>
+            <select id="hsPpl">
+              <option value="1">1명</option><option value="2" selected>2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option><option value="6">6명</option><option value="8">7~8명</option><option value="10">9명 이상</option>
+            </select>
+          </label>
+          <button type="submit" class="hs-go">검색</button>
+        </div>
+        <ul class="hs-pts">
+          <li>호텔만 예약 가능</li><li>1박 · 1실부터</li><li>스페인 현지 사무실 확인</li><li>카카오톡 한국어 상담</li>
+        </ul>
+        <p class="hs-msg" id="hsMsg" aria-live="polite"></p>
+      </form>
+
       <section class="gd" aria-labelledby="gdTitle">
         <h2 class="gd-title" id="gdTitle">예약 전에 확인해 주세요</h2>
         <div class="gd-grid">
           <article class="gd-card gd-rule">
-            <span class="gd-tag">예약 조건</span>
+            <span class="gd-tag">단체 요금 조건</span>
             <h3>3개 지역 이상 · 4명 이상</h3>
             <ul class="gd-pills">
               <li><b>3</b><span>개 지역 이상<br>여행하는 일정</span></li>
               <li><b>4</b><span>명 이상<br>(성인·아동 포함)</span></li>
             </ul>
-            <p>기준호텔은 호텔만 따로 파는 상품이 아니라, 여러 도시를 이어 가는 유포리아투어 일정과 함께 이용하시는 숙소예요.</p>
+            <p>호텔만 1박 · 1실부터 예약하실 수 있어요. 여러 도시를 이어 가는 유포리아투어 일정과 함께 예약하시면 기준호텔 단체 요금이 적용됩니다.</p>
           </article>
 
           <article class="gd-card">
             <span class="gd-tag gd-tag2">이런 여행에 잘 맞아요</span>
             <h3>5일 이상, 여러 도시를 도는 전체 일정</h3>
             <p>매일 아침 다음 도시로 출발하는 일정에 맞춰 고른 호텔이에요. 그래서 시내 한복판인지보다 <strong>체크아웃 후 바로 차량에 오를 수 있는지, 다음 도시로 가는 고속도로와 가까운지</strong>를 먼저 봤어요.</p>
-            <p class="gd-soft">호텔만 이용하시거나 한 도시에 오래 머무르며 걸어서 시내를 다니실 계획이라면 구시가지 호텔이 더 편할 수 있어요. 이런 경우는 문의 주시면 따로 안내해 드릴게요.</p>
+            <p class="gd-soft">한 도시에 오래 머무르며 걸어서 시내를 다니실 계획이라면 위 검색칸에서 구시가지 호텔을 찾아보세요. 원하는 호텔이 없으면 문의 주시면 따로 안내해 드릴게요.</p>
           </article>
 
           <article class="gd-card gd-wide">
@@ -590,6 +627,7 @@
         </div>
       </section>
 
+      <p class="hm-note" id="hmMapTop">스페인 북부(빌바오·산세바스티안·산탄데르·오비에도)는 3성급부터 안내하며, 산세바스티안은 온다리비아·사라우스 등 기푸스코아 지역 호텔도 함께 보여 드립니다.</p>
       <div class="hm-filters">
         <div class="hm-chips" id="hmCities" role="group" aria-label="도시 선택"></div>
         <div class="hm-row">
@@ -625,7 +663,7 @@
                 <a class="hm-ic" id="hmWeb" target="_blank" rel="noopener" aria-label="웹사이트" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></a>
                 <a class="hm-ic" id="hmG" target="_blank" rel="noopener" aria-label="구글 지도에서 보기"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
               </div>
-              <p class="hm-cond">예약 조건 · 3개 지역 이상 · 4명 이상</p>
+              <p class="hm-cond">호텔만 예약 가능 · 단체 요금은 3개 지역 이상 · 4명 이상</p>
               <div class="hm-memo">
                 <span>유포리아 메모</span>
                 <strong id="hmMemo"></strong>
@@ -655,10 +693,10 @@
           </div>
 
           <div class="bk-body" id="bkBody">
-            <div class="bk-cond">예약 조건 <b>3개 지역 이상</b> · <b>4명 이상</b></div>
+            <div class="bk-cond">호텔만 <b>1박 · 1실</b>부터 예약 요청하실 수 있어요 · <b>3개 지역 이상 · 4명 이상</b> 일정은 단체 요금</div>
 
             <fieldset class="bk-sec">
-              <legend>여행하실 지역 <small>3곳 이상 골라 주세요</small></legend>
+              <legend>여행하실 지역 <small>선택 · 여러 도시를 도시면 골라 주세요</small></legend>
               <div class="bk-regions" id="bkRegions" role="group" aria-label="여행 지역"></div>
               <p class="bk-hint" id="bkRegHint" aria-live="polite"></p>
               <label class="bk-f"><span>전체 여행 기간</span>
@@ -667,7 +705,7 @@
                   <option>4일 이하</option><option>5~7일</option><option>8~10일</option><option>11~14일</option><option>15일 이상</option>
                 </select>
               </label>
-              <p class="bk-warn" id="bkLenWarn" hidden>기준호텔은 5일 이상 여러 도시를 도는 전체 일정에 맞춘 호텔이에요. 짧은 일정이라면 시내 호텔이 더 편할 수 있으니, 요청사항에 계획을 적어 주시면 맞춰서 안내해 드릴게요.</p>
+              <p class="bk-warn" id="bkLenWarn" hidden>기준호텔은 여러 도시를 도는 일정에 맞춰 고른 호텔이에요. 짧은 일정이나 한 도시 숙박이라면 요청사항에 계획을 적어 주세요. 시내 호텔도 함께 안내해 드릴게요.</p>
             </fieldset>
 
             <fieldset class="bk-sec">
@@ -680,7 +718,7 @@
             </fieldset>
 
             <fieldset class="bk-sec">
-              <legend>객실 · 인원 <small>총 4명 이상</small></legend>
+              <legend>객실 · 인원 <small>1명부터</small></legend>
               <div class="bk-steps" id="bkSteps"></div>
               <p class="bk-hint" id="bkPplHint" aria-live="polite"></p>
             </fieldset>
@@ -1018,21 +1056,22 @@ $('hmDots').addEventListener('click',function(e){ var b=e.target.closest('button
 /* ---------- 예약 요청 ----------
    기존 예약문의 함수(send-inquiry)로 보냅니다.
    → 관리자 "문의함"에 저장 + 카카오톡 알림 + (설정 시) 메일 알림 */
-var BK = { h:null, n:{tw:2, db:0, sg:0, tr:0, ad:4, ch:0}, reg:[] };
+var BK = { h:null, n:{tw:0, db:1, sg:0, tr:0, ad:2, ch:0}, reg:[] };
 var REGIONS = ['마드리드','톨레도','세고비아','바르셀로나','몬세라트','사라고사','발렌시아','그라나다','코르도바','세비야','론다','말라가','빌바오','산세바스티안','산탄데르','오비에도','리스본','신트라','포르투','파티마','코임브라','살라망카','기타'];
-var MIN_REG = 3, MIN_PPL = 4;
+/* 2026-12-16 호텔만 예약도 받기로 함 — 지역·인원 제한 없음. 3개 지역 · 4명 이상은 단체 요금 안내용 */
+var MIN_REG = 0, MIN_PPL = 1, GRP_REG = 3, GRP_PPL = 4;
 function regionOf(h){ if(h.c!=='ETC') return CITY[h.c]; var hit=REGIONS.filter(function(r){ return h.a.indexOf(r)>-1; })[0]; return hit || (/비야마요르/.test(h.a)?'살라망카':''); }
 function people(){ return BK.n.ad+BK.n.ch; }
 function renderRegions(){
   $('bkRegions').innerHTML=REGIONS.map(function(r){ return '<button type="button" aria-pressed="'+(BK.reg.indexOf(r)>-1)+'" data-r="'+r+'">'+r+'</button>'; }).join('');
   var n=BK.reg.length, el=$('bkRegHint');
-  el.className='bk-hint '+(n>=MIN_REG?'ok':(n?'no':''));
-  el.textContent = n>=MIN_REG ? n+'개 지역 선택 · 예약 조건을 충족해요' : n+'개 지역 선택 · '+(MIN_REG-n)+'곳 더 골라 주세요';
+  el.className='bk-hint '+(n>=GRP_REG?'ok':'');
+  el.textContent = !n ? '' : n+'개 지역 선택'+(n>=GRP_REG?' · 단체 요금 지역 조건에 맞아요':'');
 }
 function renderPeople(){
   var n=people(), el=$('bkPplHint');
-  el.className='bk-hint '+(n>=MIN_PPL?'ok':'no');
-  el.textContent = '총 '+n+'명'+(n>=MIN_PPL?' · 예약 조건을 충족해요':' · 기준호텔은 4명 이상부터 예약하실 수 있어요');
+  el.className='bk-hint '+(n>=GRP_PPL&&BK.reg.length>=GRP_REG?'ok':'');
+  el.textContent = '총 '+n+'명'+(n>=GRP_PPL&&BK.reg.length>=GRP_REG?' · 단체 요금 조건에 맞아요':'');
 }
 var BK_ROWS = [
   ['tw','트윈룸','침대 2개',0],['db','더블룸','큰 침대 1개',0],
@@ -1072,6 +1111,8 @@ function openBooking(h){
   $('bkBody').hidden=false; $('bkDone').hidden=true;
   $('bkSend').hidden=false; $('bkSend').disabled=false; $('bkSend').textContent='예약 요청 보내기';
   var r=regionOf(h); if(r&&BK.reg.indexOf(r)<0) BK.reg.push(r);
+  if(HS.in){ $('bkIn').value=HS.in; $('bkOut').min=addDays(HS.in,1); if(HS.out) $('bkOut').value=HS.out; }
+  if(HS.ad && !HS.used){ HS.used=true; BK.n.ad=HS.ad; BK.n.ch=0; BK.n.sg=HS.ad===1?1:0; BK.n.db=HS.ad===1?0:(HS.ad===2?1:0); BK.n.tw=HS.ad>2?Math.ceil(HS.ad/2):0; }
   renderSteps(); renderRegions(); showNights(); $('bkLenWarn').hidden=$('bkLen').value!=='4일 이하';
   if(typeof rtShow==='function') rtShow(h);
   if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
@@ -1114,12 +1155,11 @@ $('bkForm').addEventListener('submit',function(e){
   var any=false;
   function fail(id,msg){ if(!any){ any=true; bad=id; err.textContent=msg; } if(id) $(id).setAttribute('aria-invalid','true'); }
   var ci=$('bkIn').value, co=$('bkOut').value, n=nights();
-  if(BK.reg.length<MIN_REG) fail(null,'기준호텔은 3개 지역 이상 여행하는 일정에 예약하실 수 있어요. 여행하실 지역을 3곳 이상 골라 주세요.');
   if(!ci) fail('bkIn','체크인 날짜를 골라 주세요.');
   else if(ci<today) fail('bkIn','체크인은 오늘 이후 날짜로 골라 주세요.');
   if(!co) fail('bkOut','체크아웃 날짜를 골라 주세요.');
   else if(ci&&n<1) fail('bkOut','체크아웃은 체크인 다음 날 이후여야 해요.');
-  if(people()<MIN_PPL) fail(null,'기준호텔은 4명 이상부터 예약하실 수 있어요. 인원을 확인해 주세요.');
+  if(people()<MIN_PPL) fail(null,'인원을 1명 이상 골라 주세요.');
   if(rooms()<1) fail(null,'객실을 1개 이상 골라 주세요.');
   if(!$('bkName').value.trim()) fail('bkName','이름을 적어 주세요.');
   if(!$('bkPhone').value.trim()) fail('bkPhone','연락받으실 전화번호나 카카오톡 ID를 적어 주세요.');
@@ -1138,7 +1178,7 @@ $('bkForm').addEventListener('submit',function(e){
     interest:'[호텔] '+h.n+' ('+CITY[h.c]+' '+h.g+'성)',
     people:pplTxt,
     date:ci+' ~ '+co+' ('+n+'박)',
-    message:'지역('+BK.reg.length+'): '+BK.reg.join('·')+' / 전체 '+($('bkLen').value||'미정')+($('bkMsg').value.trim()?' / '+$('bkMsg').value.trim():'')+(RT.pick?' / 고른 객실: '+RT.pick.name+(RT.pick.board?' ('+RT.pick.board+')':'')+' · 1박 '+euro(RT.pick.perNight)+' · 합계 '+euro(RT.pick.total)+(RT.demo?' [예시 요금]':''):'')
+    message:(BK.reg.length>=GRP_REG&&people()>=GRP_PPL?'[단체요금 조건] ':'[호텔만] ')+'지역('+BK.reg.length+'): '+(BK.reg.join('·')||'-')+' / 전체 '+($('bkLen').value||'미정')+($('bkMsg').value.trim()?' / '+$('bkMsg').value.trim():'')+(RT.pick?' / 고른 객실: '+RT.pick.name+(RT.pick.board?' ('+RT.pick.board+')':'')+' · 1박 '+euro(RT.pick.perNight)+' · 합계 '+euro(RT.pick.total)+(RT.demo?' [예시 요금]':''):'')
   };
   var btn=$('bkSend'); btn.disabled=true; btn.textContent='보내는 중...';
   fetch('/.netlify/functions/send-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
@@ -1201,6 +1241,43 @@ $('rtList').addEventListener('change',function(e){ if(e.target.name==='rtRoom') 
 ['bkIn','bkOut'].forEach(function(id){ $(id).addEventListener('change',function(){ RT.pick=null; $('rtList').innerHTML=''; $('rtMsg').textContent=''; }); });
 $('bkSteps').addEventListener('click',function(){ if(RT.pick||$('rtList').innerHTML){ RT.pick=null; $('rtList').innerHTML=''; $('rtMsg').textContent='인원이 바뀌었어요. 요금을 다시 불러와 주세요.'; } });
 rtCheck();
+
+/* ---------- 맨 위 검색칸 (2026-12-16) ----------
+   도시 이름이면 그 도시 칩을, 아니면 호텔명·지역 검색을 걸고 지도로 내려갑니다.
+   날짜·인원은 기억해 두었다가 「예약 요청」 창에 미리 채웁니다.
+   Restel 실시간 요금이 켜지면(hotel-rates.js READY) 예약창의 「이 날짜 요금 보기」로 이어집니다. */
+var HS = { in:'', out:'', ad:0, used:false };
+(function(){
+  var 오늘=ymd(new Date());
+  $('hsIn').min=오늘; $('hsOut').min=addDays(오늘,1);
+  var 도시들=ORDER.map(function(c){ return CITY[c]; }).filter(function(n){ return n && n!=='그 밖의 도시'; });
+  var 이름들=HOTELS.map(function(h){ return h.n; });
+  $('hsList').innerHTML=도시들.concat(이름들).map(function(n){ return '<option value="'+esc(n)+'">'; }).join('');
+  $('hsIn').addEventListener('change',function(){
+    if(!this.value) return;
+    $('hsOut').min=addDays(this.value,1);
+    if(!$('hsOut').value||$('hsOut').value<=this.value) $('hsOut').value=addDays(this.value,1);
+  });
+  $('hsForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=$('hsQ').value.trim(), msg=$('hsMsg');
+    var ci=$('hsIn').value, co=$('hsOut').value;
+    if(ci&&co&&co<=ci){ msg.textContent='체크아웃은 체크인 다음 날 이후로 골라 주세요.'; $('hsOut').focus(); return; }
+    HS.in=ci; HS.out=co; HS.ad=+$('hsPpl').value||2; HS.used=false;
+    var 코드=null;
+    ORDER.forEach(function(c){ if(q && CITY[c]===q) 코드=c; });
+    if(코드){ state.city=코드; state.q=''; }
+    else { state.city='ALL'; state.q=q; }
+    $('hmSearch').value=state.q;
+    chips(); apply(true);
+    var n=state.vis.length;
+    msg.textContent = !q ? '전체 호텔 '+n+'곳을 지도에 보여 드려요.' :
+      n ? '「'+q+'」 호텔 '+n+'곳을 찾았어요. 호텔을 누르고 「예약 요청」을 눌러 주세요.' :
+      '「'+q+'」에 맞는 호텔이 아직 목록에 없어요. 예약문의로 남겨 주시면 현지 사무실이 찾아 드려요.';
+    if(n===1) select(state.vis[0].i,false);
+    var top=$('hmMapTop'); if(top&&n) top.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
 
 function boot(){ HOTELS.forEach(function(h){ M.add(h); }); apply(true); }
 chips(); filter(); renderList();
