@@ -1,3 +1,7 @@
+# 쓰레드 연결 (2026-10-12 파일 업로드 때 빠졌던 줄 복구 · 2026-12-17)
+/threads-connect    /.netlify/functions/threads-connect   200
+/threads-uninstall  /.netlify/functions/threads-callback  200
+/threads-delete     /.netlify/functions/threads-callback  200
 
 # ─────────────────────────────────────────────────────────────
 # 손님에게 열어 줄 파일이 아닙니다 — 주소로 열면 404 로 막습니다.
