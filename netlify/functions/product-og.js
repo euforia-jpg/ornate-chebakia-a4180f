@@ -484,7 +484,19 @@ exports.handler = async function (event) {
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       url: 주소,
+      /* 파는 곳을 첫 쪽 회사 정보와 묶습니다 (2026-12) */
+      offeredBy: { '@id': 도메인 + '/#organization' },
     };
+    /* 「1인 80유로 (4인 이상 출발 기준)」처럼 요금 조건을 그대로 적어 둡니다.
+       AI 검색이 요금만 떼어 「누구나 80유로」로 옮기지 않게 합니다. */
+    if (p.price) 짜임.offers.description = String(p.price);
+    if (typeof p.minPeople === 'number' && p.minPeople > 1) {
+      짜임.offers.eligibleQuantity = {
+        '@type': 'QuantitativeValue',
+        minValue: p.minPeople,
+        unitText: '인',
+      };
+    }
   }
 
   /* 첫 화면 › 여행상품 › 이 상품 — 검색 결과에 경로로 보입니다 */

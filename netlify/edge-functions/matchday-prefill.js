@@ -86,6 +86,7 @@ function 꾸미기(경기들, 구장) {
     let 현지 = 날짜글(y, mo, d, 요일수) + ' ' + (시각있음 ? m.time : '시간 미정');
     let 한국 = '시간 확정 후 안내';
     let 시작 = m.date;
+    let 끝 = m.date;
     if (시각있음) {
       const [hh, mm] = m.time.split(':').map(Number);
       const 차 = 마드리드차이(m.date);
@@ -95,6 +96,10 @@ function 꾸미기(경기들, 구장) {
         String(k.getUTCHours()).padStart(2, '0') + ':' + String(k.getUTCMinutes()).padStart(2, '0');
       const 부호 = 차 >= 0 ? '+' : '-';
       시작 = `${m.date}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00${부호}${String(Math.floor(Math.abs(차) / 60)).padStart(2, '0')}:${String(Math.abs(차) % 60).padStart(2, '0')}`;
+      /* 경기 끝 시각 — 킥오프 + 2시간으로 적습니다 (구글 이벤트 권장 항목) */
+      const e = new Date(utc + 2 * 3600000 + 차 * 60000);
+      끝 = `${e.getUTCFullYear()}-${String(e.getUTCMonth() + 1).padStart(2, '0')}-${String(e.getUTCDate()).padStart(2, '0')}T` +
+        `${String(e.getUTCHours()).padStart(2, '0')}:${String(e.getUTCMinutes()).padStart(2, '0')}:00${부호}${String(Math.floor(Math.abs(차) / 60)).padStart(2, '0')}:${String(Math.abs(차) % 60).padStart(2, '0')}`;
     }
     줄.push(
       `<li><time datetime="${esc(시작)}"><span class="mp-l">현지</span> ${esc(현지)}</time>` +
@@ -108,6 +113,7 @@ function 꾸미기(경기들, 구장) {
       name: 이름,
       description: `${이름} · ${v.name || ''} — 유포리아투어에서 한국어로 티켓 예매를 도와드립니다.`,
       startDate: 시작,
+      endDate: 끝,
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       sport: 'Soccer',
@@ -116,6 +122,8 @@ function 꾸미기(경기들, 구장) {
       homeTeam: { '@type': 'SportsTeam', name: m.home },
       awayTeam: { '@type': 'SportsTeam', name: m.away },
       competitor: [{ '@type': 'SportsTeam', name: m.home }, { '@type': 'SportsTeam', name: m.away }],
+      /* 구글 이벤트 권장 항목 (2026-12): 화면 쪽 스크립트와 같게 맞춤 */
+      performer: [{ '@type': 'SportsTeam', name: m.home }, { '@type': 'SportsTeam', name: m.away }],
       location: { '@type': 'Place', name: v.name || '라리가 경기장', address: { '@type': 'PostalAddress', addressLocality: v.city || undefined, addressCountry: 'ES' } },
       organizer: { '@type': 'SportsOrganization', name: 'LaLiga', url: 'https://www.laliga.com' },
     };

@@ -293,6 +293,35 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <!-- 네이버 애널리틱스 (2026-12) --><script src="/nwa.js" defer></script>
+<!-- 검색엔진·AI용 문의 안내 (2026-12). 회사 정보는 index.html 의 #organization 과 묶습니다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "예약문의 — 유포리아투어",
+  "url": "https://toureplus.co.kr/contact.html",
+  "inLanguage": "ko",
+  "description": "상품, 날짜, 인원, 연락처를 보내 주시면 담당자가 영업일 1~2일 안에 견적을 보내 드립니다. 예약금 30% 입금으로 확정되고, 잔금 70%는 출발 2주 전에 냅니다.",
+  "mainEntity": {
+    "@id": "https://toureplus.co.kr/#organization",
+    "@type": "TravelAgency",
+    "name": "유포리아투어 Euforia Tour",
+    "url": "https://toureplus.co.kr/",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "예약 문의",
+      "telephone": "+34611209095",
+      "availableLanguage": ["ko", "es", "en"],
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    }
+  }
+}
+</script>
 </head>
 <body>
 <div class="wrap">
