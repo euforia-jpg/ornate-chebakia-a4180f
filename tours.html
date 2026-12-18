@@ -153,9 +153,11 @@
      products.js 의 "GYG" 칸: 상품 주소(https://…)면 누르면 열리고, "준비" 면 로고는 그대로 + 올리면 「준비 중」 */
   /* 다른 제휴처와 같은 흰 동그라미 단추 — 로고가 둥근 그림이라 안쪽을 조금 더 채웁니다 */
   .also-row .pbtn.pbtn-gyg img{ width:24px; height:24px; border-radius:50%; }
-  .also-row .pbtn-gyg.is-soon{ cursor:default; position:relative; }
-  .also-row .pbtn-gyg.is-soon:hover{ transform:none; box-shadow:none; }
-  .also-row .pbtn-gyg.is-soon:hover::after, .also-row .pbtn-gyg.is-soon:focus-visible::after{
+  /* 마이리얼트립 — "MRT" 칸, GYG 와 같은 방식 (2026-12-18) */
+  .also-row .pbtn.pbtn-mrt img{ width:24px; height:24px; border-radius:50%; }
+  .also-row .pbtn.is-soon{ cursor:default; position:relative; }
+  .also-row .pbtn.is-soon:hover{ transform:none; box-shadow:none; }
+  .also-row .pbtn.is-soon:hover::after, .also-row .pbtn.is-soon:focus-visible::after{
     content:attr(aria-label); position:absolute; left:0; bottom:calc(100% + 8px); z-index:9;
     padding:6px 10px; border-radius:8px; background:#fff; color:#1f2d3d; white-space:nowrap;
     font-size:11.5px; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.35); }
@@ -851,9 +853,14 @@ var EU_네이버 = {
     'cruise-carnival-sunshine-spain-portugal-france-9days-barcelona': '8311007'
   }
 };
+var EU_네이버열림 = false;
 function 네이버줄(id){
   var n = id && EU_네이버.상품[id];
-  return n ? { 곳:EU_네이버, 주소: EU_네이버.틀.replace('{코드}', encodeURIComponent(n)) } : null;
+  if(!n) return null;
+  /* 네이버 검수가 끝나기 전에는 마이리얼트립처럼 로고만 + 올리면 「준비 중」 (2026-12-18)
+     예약 화면이 공개되면 아래 EU_네이버열림 을 true 로 바꾸세요 */
+  if(!EU_네이버열림) return { 곳:EU_네이버, 준비:true };
+  return { 곳:EU_네이버, 주소: EU_네이버.틀.replace('{코드}', encodeURIComponent(n)) };
 }
 
 /* ── 운항 선사 로고 (2026-11) ──────────────────────────────
@@ -885,11 +892,20 @@ function GYG줄(p){
   g = String(g).trim();
   return /^https:\/\/(www\.)?getyourguide\.com\//i.test(g) ? { 곳:EU_GYG, 주소:g } : { 곳:EU_GYG, 준비:true };
 }
+/* 마이리얼트립 — products.js 의 "MRT" 칸: 상품 주소(https://…)면 누르면 열리고, "준비" 면 로고만 + 올리면 「준비 중」 */
+var EU_MRT = { 키:'mrt', 이름:'마이리얼트립', 그림:'/logo-myrealtrip.png' };
+function MRT줄(p){
+  var g = p && p['MRT'];
+  if(!g) return null;
+  g = String(g).trim();
+  return /^https:\/\/([a-z0-9-]+\.)?myrealtrip\.com\//i.test(g) ? { 곳:EU_MRT, 주소:g } : { 곳:EU_MRT, 준비:true };
+}
 function 제휴배지(p){
   var v = p && p['제휴코드'];
   var 네 = 네이버줄(p && p.id);
   var 지 = GYG줄(p);
-  if(!v && !네 && !지) return '';
+  var 마 = MRT줄(p);
+  if(!v && !네 && !지 && !마) return '';
   /* 따옴표·꺾쇠가 섞여 들어와도 틀이 깨지지 않게 막습니다.
      onclick 안이 겹따옴표 속 홑따옴표라 홑따옴표는 %27 로 바꿉니다. */
   var 막기 = function(s){
@@ -915,6 +931,7 @@ function 제휴배지(p){
         ? 값 : x.틀.replace('{코드}', encodeURIComponent(값)) });
     });
   }
+  if(마) 들.unshift(마);   /* 마이리얼트립은 네이버 예약 다음 */
   if(네) 들.unshift(네);
   if(지) 들.unshift(지);   /* GetYourGuide 는 맨 앞 */
   if(!들.length) return '';
@@ -922,11 +939,11 @@ function 제휴배지(p){
     들.map(function(d){
       var 이름 = 막기(d.곳.이름);
       if(d.준비){
-        return '<button type="button" class="pbtn pbtn-gyg is-soon" aria-label="' + 이름 + ' 준비 중"' +
+        return '<button type="button" class="pbtn pbtn-' + d.곳.키 + ' is-soon" aria-label="' + 이름 + ' 준비 중"' +
           ' onclick="event.preventDefault();event.stopPropagation();">' +
           '<img src="' + d.곳.그림 + '" alt="" width="256" height="256" loading="lazy"></button>';
       }
-      return '<button type="button" class="pbtn' + (d.곳.키 === 'gyg' ? ' pbtn-gyg' : '') + '" title="' + 이름 + '에서 예약하기"' +
+      return '<button type="button" class="pbtn' + ((d.곳.키 === 'gyg' || d.곳.키 === 'mrt') ? ' pbtn-' + d.곳.키 : '') + '" title="' + 이름 + '에서 예약하기"' +
         ' aria-label="' + 이름 + '에서 예약하기"' +
         " onclick=\"event.preventDefault();event.stopPropagation();" +
         "window.open('" + 막기(d.주소) + "','_blank','noopener');\">" +

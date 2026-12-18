@@ -10,6 +10,7 @@
 const PRODUCTS = [
   {
     "id": "madrid-toledo-day",
+    "MRT": "준비",
     "GYG": "준비",
     "cats": [
       "spain",
@@ -91,6 +92,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-madrid-toledo-segovia-day",
+    "MRT": "준비",
     "GYG": "준비",
     "cats": [
       "spain",
@@ -470,6 +472,7 @@ const PRODUCTS = [
   },
   {
     "id": "spain-round",
+    "MRT": "준비",
     "cats": [
       "spain"
     ],
@@ -2696,6 +2699,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-lisbon-obidos-nazare-fatima-porto",
+    "MRT": "준비",
     "GYG": "준비",
     "cats": [
       "portugal",
@@ -3377,6 +3381,7 @@ const PRODUCTS = [
   },
   {
     "id": "car-lisbon-evora-sevilla",
+    "MRT": "준비",
     "GYG": "준비",
     "cats": [
       "spain",
@@ -4124,6 +4129,7 @@ const PRODUCTS = [
   },
   {
     "id": "portugal-8days",
+    "MRT": "준비",
     "downloadUrl": "/docs/portugal-8days-itinerary.pdf",
     "cats": [
       "portugal"
@@ -5221,6 +5227,7 @@ const PRODUCTS = [
   },
   {
     "id": "north-cantabria-basque",
+    "MRT": "준비",
     "downloadUrl": "/docs/north-cantabria-basque-itinerary.pdf",
     "cats": [
       "spain"
