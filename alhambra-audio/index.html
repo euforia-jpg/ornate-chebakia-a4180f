@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>알함브라 궁전 오디오가이드 | 유포리아투어</title>
+<meta name="description" content="유포리아투어 고객 전용 알함브라 궁전 한국어 오디오가이드. 알카사바, 카를로스 5세 궁전, 나스르 궁전, 사자의 궁, 헤네랄리페까지 6개 구간.">
+<meta name="theme-color" content="#2a1d16">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="알함브라 궁전 오디오가이드 | 유포리아투어">
+<meta property="og:description" content="나스르 왕조의 이야기를 한국어 해설로 · 6개 구간 · 약 7분">
+<meta property="og:image" content="https://toureplus.co.kr/alhambra-audio/05.jpg">
+<meta property="og:url" content="https://toureplus.co.kr/alhambra-audio/">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap');
+  :root{
+    --bg-1:#fcf7f0; --bg-2:#f4e7d8; --bg-3:#e9d3bd;
+    --card:#fbf2e7; --card-border:rgba(74,40,24,.14);
+    --ink:#2a1d16; --ink-dim:#7a5c49; --ink-faint:#a98b76;
+    --terra:#b5523a; --tile:#1f7873; --gold:#c8902b; --tileblue:#2c5a85;
+    --radius-md:16px;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  html{ height:100%; }
+  body{ font-family:'Work Sans','Noto Sans KR',sans-serif; background:#eadac6; min-height:100vh; min-height:100dvh; color:var(--ink); overscroll-behavior:none; }
+  .device{ width:100%; max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh;
+    background:
+      radial-gradient(ellipse 140% 50% at 50% -6%, var(--bg-1) 0%, transparent 55%),
+      radial-gradient(ellipse 120% 45% at 80% 100%, var(--bg-3) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+    position:relative; overflow-x:hidden; display:flex; flex-direction:column; box-shadow:0 0 60px rgba(0,0,0,.12); }
+  /* 나스르 타일(8각 별) 무늬, 아주 옅게 */
+  .device::before{ content:''; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%237a3a22' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0L10 10M56 0L46 10M0 56L10 46M56 56L46 46'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:56px 56px; }
+  .sunwash{ position:absolute; z-index:0; pointer-events:none; opacity:.32; filter:blur(2px); }
+  .sw1{ top:-70px; left:-50px; width:240px; height:420px; background:radial-gradient(ellipse at center, var(--terra), transparent 70%); transform:rotate(14deg); opacity:.22; }
+  .sw2{ top:-30px; right:-70px; width:220px; height:400px; background:radial-gradient(ellipse at center, var(--tile), transparent 72%); transform:rotate(-12deg); opacity:.18; }
+
+  .screen{ position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; opacity:0; pointer-events:none; transform:translateX(12px); transition:opacity .32s ease, transform .32s ease; -webkit-overflow-scrolling:touch; }
+  .screen > *{ flex-shrink:0; }
+  .screen.active{ opacity:1; pointer-events:auto; transform:translateX(0); }
+
+  .brandbar{ display:flex; align-items:center; justify-content:center; gap:14px; margin:6px 0 14px; }
+  .brand-logo-img{ height:52px; width:auto; display:block; filter:drop-shadow(0 2px 3px rgba(74,40,24,.18)); }
+  .brand-divider{ width:1px; height:34px; background:rgba(74,40,24,.22); }
+  .site-mark{ width:40px; height:36px; display:block; flex:0 0 auto; }
+
+  #screen-home{ overflow-y:auto; padding:calc(env(safe-area-inset-top) + 18px) 22px calc(env(safe-area-inset-bottom) + 30px); }
+  .hero{ position:relative; border-radius:20px; overflow:hidden; aspect-ratio:16/8; margin:0 0 16px; box-shadow:0 14px 30px -14px rgba(74,40,24,.5); }
+  .hero img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 45%, rgba(42,29,22,.55)); }
+  .hero span{ position:absolute; left:14px; bottom:10px; z-index:1; color:#fff; font-size:11px; font-weight:700; letter-spacing:.12em; }
+  .eyebrow{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--terra); font-weight:700; margin:2px 0 4px; text-align:center; }
+  h1.title{ font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:29px; line-height:1.15; margin:2px 0 4px; color:var(--ink); letter-spacing:-.01em; text-align:center; }
+  .subtitle{ font-size:13.5px; color:var(--ink-dim); margin:0 0 18px; text-align:center; }
+  .lang-row{ display:flex; gap:8px; margin-bottom:20px; justify-content:center; flex-wrap:wrap; }
+  .lang-pill{ border:1px solid rgba(74,40,24,.25); background:transparent; color:var(--ink-dim); font-family:'Work Sans','Noto Sans KR',sans-serif; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; transition:all .18s ease; }
+  .lang-pill.active{ background:var(--terra); border-color:var(--terra); color:#fff; }
+  .route-note{ display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:12px; color:var(--ink-dim); }
+  .route-note .dot{ width:6px; height:6px; border-radius:50%; background:var(--tile); }
+  .stop-list{ display:flex; flex-direction:column; gap:10px; }
+  .stop-card{ display:flex; align-items:center; gap:14px; background:linear-gradient(180deg, var(--card), #f3e3d0); border:1px solid var(--card-border); border-radius:var(--radius-md); padding:12px 14px; cursor:pointer; position:relative; overflow:hidden; box-shadow:0 2px 8px -4px rgba(74,40,24,.18); transition:transform .15s ease; }
+  .stop-card::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg, var(--terra), transparent); opacity:.8; }
+  .stop-card:active{ transform:scale(.98); }
+  .stop-num{ font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:19px; color:var(--terra); width:30px; flex:0 0 auto; text-align:center; }
+  .stop-glass{ width:40px; height:40px; border-radius:12px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:17px; }
+  .stop-meta{ flex:1; min-width:0; }
+  .stop-name{ font-size:14.5px; font-weight:600; color:var(--ink); margin:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stop-dur{ font-size:12px; color:var(--ink-dim); margin:0; }
+  .stop-play{ width:30px; height:30px; border-radius:50%; flex:0 0 auto; border:1px solid rgba(74,40,24,.25); display:flex; align-items:center; justify-content:center; color:var(--tile); font-size:11px; }
+  .tip{ margin-top:16px; padding:12px 14px; border-radius:14px; background:rgba(31,120,115,.08); border:1px solid rgba(31,120,115,.22); font-size:12.5px; line-height:1.6; color:var(--ink-dim); }
+  .tip b{ color:var(--tile); }
+  .home-footer{ margin-top:18px; padding-top:16px; border-top:1px solid rgba(74,40,24,.15); font-size:11.5px; color:var(--ink-dim); display:flex; justify-content:space-between; gap:10px; }
+  .home-cta{ display:block; margin-top:16px; text-align:center; text-decoration:none; padding:12px; border-radius:14px; background:var(--ink); color:#fff; font-size:13.5px; font-weight:700; }
+  .home-credit{ text-align:center; margin-top:14px; font-size:10px; color:var(--ink-faint); letter-spacing:.06em; line-height:1.6; }
+
+  #screen-player{ overflow-y:auto; padding:calc(env(safe-area-inset-top) + 14px) 22px calc(env(safe-area-inset-bottom) + 24px); }
+  .player-topbar{ display:flex; align-items:center; justify-content:space-between; padding:8px 0 6px; }
+  .icon-btn{ width:36px; height:36px; border-radius:50%; border:none; background:rgba(74,40,24,.08); color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:15px; }
+  .player-eyebrow{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); font-weight:700; }
+  .niche-wrap{ display:flex; flex-direction:column; align-items:center; justify-content:center; margin:6px 0 6px; position:relative; }
+  .niche-glow{ position:absolute; width:250px; height:230px; border-radius:50%; filter:blur(40px); opacity:.35; transition:opacity .6s ease, background .6s ease; }
+  /* 말굽 아치 모양 창 */
+  .niche{ position:relative; z-index:1; width:100%; max-width:320px; aspect-ratio:16/10; border-radius:160px 160px 18px 18px / 110px 110px 18px 18px; background:#120c08; overflow:hidden; box-shadow:0 14px 30px -12px rgba(74,40,24,.5), 0 0 0 3px #fbf2e7, 0 0 0 4px rgba(74,40,24,.2); }
+  .niche iframe, .niche img{ position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; display:block; }
+  .video-caption{ font-size:10px; letter-spacing:.04em; color:var(--ink-faint); margin:10px 0 14px; text-align:center; }
+  .track-title{ font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:21px; text-align:center; margin:2px 0 2px; color:var(--ink); line-height:1.25; }
+  .track-sub{ text-align:center; font-size:12.5px; color:var(--ink-dim); margin-bottom:18px; }
+  .progress-track{ width:100%; height:5px; background:rgba(74,40,24,.14); border-radius:4px; position:relative; cursor:pointer; }
+  .progress-fill{ position:absolute; left:0; top:0; height:100%; border-radius:4px; background:linear-gradient(90deg, var(--tile), var(--gold), var(--terra)); width:0%; }
+  .time-row{ display:flex; justify-content:space-between; font-size:11px; color:var(--ink-dim); margin-top:6px; font-variant-numeric:tabular-nums; }
+  .transport{ display:flex; align-items:center; justify-content:center; gap:26px; margin:20px 0 8px; }
+  .transport button{ background:none; border:none; color:var(--ink); cursor:pointer; }
+  .btn-skip{ font-size:20px; opacity:.75; }
+  .btn-skip:disabled{ opacity:.25; cursor:default; }
+  .btn-play{ width:64px; height:64px; border-radius:50%; background:var(--terra) !important; color:#fff !important; font-size:21px; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 22px -8px rgba(181,82,58,.6); }
+  .opt-row{ display:flex; justify-content:center; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .opt-btn{ border:1px solid rgba(74,40,24,.28); background:transparent; color:var(--ink); font-family:'Work Sans','Noto Sans KR',sans-serif; font-size:13px; font-weight:700; padding:7px 16px; border-radius:999px; cursor:pointer; min-width:56px; }
+  .opt-btn.off{ color:var(--ink-faint); }
+  .transcript-toggle{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin-top:14px; background:none; border:1px solid rgba(74,40,24,.22); color:var(--ink-dim); font-family:'Work Sans','Noto Sans KR',sans-serif; font-size:12.5px; font-weight:600; padding:9px; border-radius:999px; cursor:pointer; }
+  .transcript{ max-height:0; overflow:hidden; transition:max-height .35s ease, margin-top .35s ease; font-size:13.5px; line-height:1.75; color:var(--ink-dim); }
+  .transcript.open{ max-height:320px; margin-top:14px; overflow-y:auto; }
+  .transcript p{ margin:0 0 10px; }
+  .transcript .lang-tag{ font-size:10px; color:var(--tile); letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px; }
+  ::-webkit-scrollbar{ width:0; }
+
+  #gate{ position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; padding:24px;
+    background: radial-gradient(ellipse 140% 70% at 50% -10%, var(--bg-1) 0%, transparent 55%), linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%); }
+  #gate.hidden{ display:none; }
+  .gate-card{ width:100%; max-width:320px; text-align:center; background:linear-gradient(180deg, var(--card), #f3e3d0); border:1px solid var(--card-border); border-radius:20px; padding:32px 26px; box-shadow:0 20px 40px -14px rgba(74,40,24,.3); }
+  .gate-eyebrow{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--terra); font-weight:700; margin-bottom:8px; }
+  .gate-title{ font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:20px; color:var(--ink); margin:0 0 18px; }
+  .gate-input{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(74,40,24,.25); background:#fff; font-size:16px; text-align:center; letter-spacing:.1em; color:var(--ink); margin-bottom:12px; }
+  .gate-btn{ width:100%; padding:12px; border-radius:12px; border:none; background:var(--terra); color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:'Work Sans','Noto Sans KR',sans-serif; }
+  .gate-error{ color:var(--terra); font-size:12.5px; margin-top:10px; min-height:16px; }
+  .gate-shake{ animation:gateShake .35s ease; }
+  @keyframes gateShake{ 0%,100%{ transform:translateX(0);} 25%{ transform:translateX(-8px);} 75%{ transform:translateX(8px);} }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-card" id="gate-card">
+    <div class="gate-eyebrow">EUFORIA TOUR</div>
+    <div class="gate-title">비밀번호를 입력하세요</div>
+    <input type="password" id="gate-input" class="gate-input" placeholder="••••" inputmode="numeric">
+    <button class="gate-btn" id="gate-submit">입장하기</button>
+    <div class="gate-error" id="gate-error"></div>
+  </div>
+</div>
+
+<div class="device">
+  <div class="sunwash sw1"></div>
+  <div class="sunwash sw2"></div>
+
+  <div class="screen active" id="screen-home">
+    <div class="brandbar">
+      <img class="brand-logo-img" alt="euforia — 스페인 / 포르투갈 / 모로코 여행전문" src="/logo-euforia.png">
+      <div class="brand-divider"></div>
+      <svg class="site-mark" viewBox="0 0 64 58" aria-label="알함브라 궁전">
+        <line x1="3" y1="54" x2="61" y2="54" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M6,54 V22 H16 V54" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M6,22 V18 H8 V20 H10 V18 H12 V20 H14 V18 H16 V22" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+        <path d="M48,54 V14 H58 V54" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M48,14 V10 H50 V12 H52 V10 H54 V12 H56 V10 H58 V14" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+        <path d="M16,30 H48" stroke="var(--ink)" stroke-width="1.6"/>
+        <path d="M24,54 V42 C24,33 27,30 32,30 C37,30 40,33 40,42 V54" fill="none" stroke="var(--terra)" stroke-width="1.8"/>
+        <path d="M23,42 C23,36 26.5,35 28.5,36" fill="none" stroke="var(--terra)" stroke-width="1.2"/>
+        <path d="M41,42 C41,36 37.5,35 35.5,36" fill="none" stroke="var(--terra)" stroke-width="1.2"/>
+        <circle cx="32" cy="24" r="2.2" fill="var(--gold)"/>
+      </svg>
+    </div>
+
+    <div class="hero"><img src="05.jpg" alt="알함브라 사자의 궁 분수"><span>GRANADA · ALHAMBRA</span></div>
+
+    <div class="eyebrow" id="t-eyebrow">그라나다 · 나스르 왕조</div>
+    <h1 class="title" id="t-title">알함브라 궁전</h1>
+    <p class="subtitle" id="t-subtitle">알함브라 오디오가이드 · 전 구간 자동재생</p>
+
+    <div class="lang-row">
+      <button class="lang-pill active" data-lang="ko">한국어</button>
+      <button class="lang-pill" data-lang="en">English</button>
+      <button class="lang-pill" data-lang="zh">中文</button>
+      <button class="lang-pill" data-lang="es">Español</button>
+    </div>
+
+    <div class="route-note"><span class="dot"></span><span id="t-routenote">추천 관람 동선 순서 · 총 6개 구간</span></div>
+    <div class="stop-list" id="stop-list"></div>
+
+    <div class="tip" id="t-tip"><b>꼭 기억하세요!</b> 나스르 궁전은 티켓에 적힌 입장 시간에만 들어갈 수 있어요. 입장 시간을 먼저 확인하고 동선을 짜 주세요.</div>
+
+    <div class="home-footer">
+      <span id="t-total">총 재생시간 약 7분</span>
+      <span id="t-music">🎸 배경음악 · 알함브라 궁전의 추억</span>
+    </div>
+    <a class="home-cta" href="/contact.html" id="t-cta">스페인 · 포르투갈 여행, 유포리아에 문의하세요 →</a>
+    <div class="home-credit">유포리아투어 고객 전용 오디오가이드<br>사진 · Wikimedia Commons (Jebulon CC0, Tuxyso CC BY-SA 3.0, Daniel Villafruela CC BY-SA 3.0)</div>
+  </div>
+
+  <div class="screen" id="screen-player">
+    <div class="player-topbar">
+      <button class="icon-btn" id="btn-back" aria-label="목록으로">←</button>
+      <div class="player-eyebrow" id="t-playereyebrow">재생 중</div>
+      <button class="icon-btn" id="btn-share" aria-label="공유">⇪</button>
+    </div>
+
+    <div class="niche-wrap">
+      <div class="niche-glow" id="rosette-glow"></div>
+      <div class="niche" id="niche"></div>
+    </div>
+    <div class="video-caption" id="media-caption"></div>
+
+    <audio id="stop-audio" preload="metadata"></audio>
+    <audio id="bg-audio" preload="none" loop src="/audio/bg-guitar-alhambra.mp3"></audio>
+    <div class="track-title" id="track-title"></div>
+    <div class="track-sub" id="track-sub"></div>
+
+    <div class="progress-row">
+      <div class="progress-track" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="time-row"><span id="time-now">0:00</span><span id="time-total">0:00</span></div>
+    </div>
+
+    <div class="transport">
+      <button class="btn-skip" id="btn-prev" aria-label="이전">⏮</button>
+      <button class="btn-play" id="btn-play" aria-label="재생">▶</button>
+      <button class="btn-skip" id="btn-next" aria-label="다음">⏭</button>
+    </div>
+
+    <div class="opt-row">
+      <button class="opt-btn" id="btn-speed">1x</button>
+      <button class="opt-btn" id="btn-bg">🎸 ON</button>
+    </div>
+
+    <button class="transcript-toggle" id="btn-transcript"><span id="t-transcriptbtn">스크립트 보기</span> <span id="transcript-chevron">▾</span></button>
+    <div class="transcript" id="transcript-panel"></div>
+  </div>
+</div>
+
+<script>
+const STOPS = [
+ {
+  "id": 1,
+  "dur": 94,
+  "audioSrc": "01.mp3",
+  "glassColor": "var(--terra)",
+  "icon": "🏰",
+  "videoId": "Xnga_5fTfIs",
+  "img": "",
+  "credit": "영상 · 유포리아투어 알함브라 3D 복원",
+  "name": {
+   "ko": "알함브라 이야기의 시작",
+   "en": "Welcome to the Alhambra",
+   "zh": "阿尔罕布拉宫简介",
+   "es": "Bienvenida a la Alhambra"
+  },
+  "script": [
+   "안녕하세요, 유포리아 가이드 솔이입니다! 지금부터 스페인 안달루시아의 보석, 알함브라 궁전으로 함께 떠나볼게요. 알함브라라는 이름은 아랍어 '알 칼라 알 함라', 붉은 성이라는 뜻에서 왔어요.",
+   "해 질 무렵 성벽이 붉게 물드는 모습을 보면, 왜 이런 이름이 붙었는지 바로 알 수 있답니다. 이곳은 이베리아 반도의 마지막 이슬람 왕조였던 나스르 왕조가 세웠어요. 1238년 무함마드 1세가 사비카 언덕 위에 터를 잡은 뒤, 약 250년 동안 왕들이 대를 이어 궁전과 요새, 정원을 더해 갔죠.",
+   "그리고 1492년 1월, 마지막 왕 보압딜이 이사벨 여왕과 페르난도 왕에게 그라나다를 넘겨주면서, 800년 가까이 이어진 이베리아 반도 이슬람 왕조의 시대가 막을 내립니다. 같은 해에 콜럼버스의 항해가 시작되었으니, 정말 역사가 크게 바뀐 해였어요. 알함브라는 1984년 유네스코 세계문화유산으로 지정되었고, 지금은 스페인에서 가장 많은 사람이 찾는 명소 중 하나예요.",
+   "관람은 크게 네 구역으로 나뉘어요. 가장 오래된 요새 알카사바, 르네상스 양식의 카를로스 5세 궁전, 알함브라의 하이라이트인 나스르 궁전, 그리고 여름 별궁 헤네랄리페예요. 한 가지 꼭 기억해 주세요!",
+   "나스르 궁전은 티켓에 적힌 입장 시간이 정해져 있어서, 늦으면 들어갈 수 없어요. 입장 시간을 먼저 확인하고 동선을 짜시면 좋아요. 자, 그럼 출발해 볼까요?"
+  ]
+ },
+ {
+  "id": 2,
+  "dur": 63,
+  "audioSrc": "02.mp3",
+  "glassColor": "var(--gold)",
+  "icon": "🛡️",
+  "videoId": "",
+  "img": "02.jpg",
+  "credit": "사진 · Jebulon / Wikimedia Commons (CC0)",
+  "name": {
+   "ko": "알카사바와 벨라 탑",
+   "en": "Alcazaba & Torre de la Vela",
+   "zh": "阿尔卡萨瓦城堡与守望塔",
+   "es": "Alcazaba y Torre de la Vela"
+  },
+  "script": [
+   "여기는 알함브라에서 가장 오래된 구역, 알카사바예요. 알카사바는 아랍어로 요새라는 뜻인데요, 궁전이 생기기 전부터 이 언덕을 지키던 군사 시설이었어요. 두꺼운 성벽과 망루 사이를 걷다 보면, 이곳이 화려한 궁전이기 이전에 치열한 국경의 요새였다는 걸 느낄 수 있어요.",
+   "성벽 안쪽 바닥에 보이는 사각형 터들은 병사들이 살던 주거 구역의 흔적이에요. 목욕탕과 창고, 지하 감옥 자리도 남아 있답니다. 이제 가장 높은 탑, 벨라 탑에 올라가 볼까요?",
+   "1492년 1월 2일, 그라나다가 함락되던 날, 바로 이 탑 위에 가톨릭 왕국의 깃발과 십자가가 올라갔어요. 탑 위에서 보는 전망은 알함브라 최고의 뷰 포인트 중 하나예요. 맞은편 언덕에 하얀 집들이 빼곡한 동네가 알바이신 지구, 그 옆으로 동굴 집이 모여 있는 사크로몬테가 보여요.",
+   "날씨가 맑으면 뒤쪽으로 눈 덮인 시에라 네바다 산맥까지 한눈에 들어오죠. 여기서 사진 꼭 남겨 가세요!"
+  ]
+ },
+ {
+  "id": 3,
+  "dur": 64,
+  "audioSrc": "03.mp3",
+  "glassColor": "var(--tileblue)",
+  "icon": "🏛️",
+  "videoId": "",
+  "img": "03.jpg",
+  "credit": "사진 · Daniel Villafruela / Wikimedia Commons (CC BY-SA 3.0)",
+  "name": {
+   "ko": "카를로스 5세 궁전",
+   "en": "Palace of Charles V",
+   "zh": "查理五世宫",
+   "es": "Palacio de Carlos V"
+  },
+  "script": [
+   "알카사바를 나와 조금 걸으면, 다른 건물들과 분위기가 전혀 다른 거대한 석조 건물이 나타나요. 바로 카를로스 5세 궁전이에요. 1526년 신혼여행으로 그라나다를 찾은 카를로스 5세가 이곳에 반해 짓기 시작한 궁전으로, 건축가 페드로 마추카가 설계를 맡았어요.",
+   "겉은 네모난데, 안으로 들어가면 동그란 원형 안뜰이 펼쳐져요. 네모 안에 원을 품은 이 구조는 이탈리아 르네상스의 이상을 담은 디자인으로, 스페인 르네상스 건축의 걸작으로 꼽힌답니다. 안뜰 한가운데 서서 가볍게 말을 해 보세요.",
+   "소리가 동그랗게 울리는 게 느껴질 거예요. 재미있는 건, 이 궁전이 수백 년 동안 지붕도 없이 미완성으로 남아 있다가, 20세기에 들어서야 완성되었다는 거예요. 지금은 알함브라 박물관과 그라나다 미술관이 들어서 있어요.",
+   "이슬람 궁전 바로 옆에 르네상스 궁전이 서 있는 모습, 이 대비가 바로 그라나다의 역사를 그대로 보여주는 장면이에요."
+  ]
+ },
+ {
+  "id": 4,
+  "dur": 75,
+  "audioSrc": "04.mp3",
+  "glassColor": "var(--tile)",
+  "icon": "🕌",
+  "videoId": "",
+  "img": "04.jpg",
+  "credit": "사진 · Tuxyso / Wikimedia Commons (CC BY-SA 3.0)",
+  "name": {
+   "ko": "나스르 궁전 · 메수아르와 코마레스",
+   "en": "Nasrid Palaces · Mexuar & Comares",
+   "zh": "纳斯里德宫·梅苏阿尔厅与科马雷斯宫",
+   "es": "Palacios Nazaríes · Mexuar y Comares"
+  },
+  "script": [
+   "이제 알함브라의 하이라이트, 나스르 궁전으로 들어갑니다. 먼저 만나는 곳은 메수아르예요. 왕이 신하들과 회의를 하고, 백성들의 송사를 듣던 공적인 공간이에요.",
+   "벽을 가득 채운 섬세한 무늬를 자세히 보세요. 그림처럼 보이지만 상당 부분이 아랍어 글씨예요. 이슬람 예술에서는 사람이나 동물을 그리지 않는 대신, 기하학 무늬와 식물 무늬, 그리고 아름다운 서체로 공간을 장식했어요.",
+   "궁전 곳곳에서 반복되는 문장이 있는데, '신 외에 승리자는 없다'라는 나스르 왕조의 좌우명이랍니다. 이어서 코마레스 궁으로 넘어가면, 기다란 연못이 있는 아라야네스 안뜰이 나와요. 아라야네스는 연못 양옆에 심은 도금양 나무를 뜻해요.",
+   "잔잔한 물 위에 코마레스 탑이 거울처럼 비치는 모습, 알함브라에서 가장 유명한 장면 중 하나죠. 이곳에서 물은 단순한 장식이 아니라, 건조한 땅에서 온 사람들이 꿈꾸던 낙원의 상징이었어요. 탑 안쪽에는 대사의 방이 있어요.",
+   "왕좌가 놓였던 알함브라에서 가장 큰 방이에요. 천장을 올려다보세요. 8천 개가 넘는 삼나무 조각을 짜 맞춘 이 천장은, 이슬람에서 말하는 일곱 개의 하늘을 표현하고 있어요."
+  ]
+ },
+ {
+  "id": 5,
+  "dur": 77,
+  "audioSrc": "05.mp3",
+  "glassColor": "var(--terra)",
+  "icon": "🦁",
+  "videoId": "",
+  "img": "05.jpg",
+  "credit": "사진 · Jebulon / Wikimedia Commons (CC0)",
+  "name": {
+   "ko": "사자의 궁",
+   "en": "Palace of the Lions",
+   "zh": "狮子宫",
+   "es": "Palacio de los Leones"
+  },
+  "script": [
+   "다음은 무함마드 5세가 지은 사자의 궁이에요. 가운데 분수를 열두 마리의 대리석 사자가 떠받치고 있고, 그 주위를 가느다란 대리석 기둥 124개가 숲처럼 둘러싸고 있어요. 안뜰은 네 갈래 물길로 나뉘는데, 낙원에 흐르는 네 개의 강을 상징한답니다.",
+   "이제 안뜰 남쪽의 아벤세라헤스의 방으로 가 볼게요. 천장을 올려다보면 별 모양으로 펼쳐진 종유석 장식, 무카르나스가 벌집처럼 빛을 받아 반짝여요. 이 방에는 슬픈 전설이 있어요.",
+   "왕실의 권력 다툼 속에서 아벤세라헤스 가문의 기사들이 이곳에서 처형당했고, 분수에 남은 붉은 얼룩이 그들의 피라는 이야기예요. 맞은편 두 자매의 방은, 바닥에 깔린 똑같은 크기의 대리석 두 장에서 이름이 붙었어요. 수천 개의 조각으로 이루어진 이 방의 무카르나스 천장은, 알함브라에서 가장 아름다운 천장으로 꼽혀요.",
+   "방 안쪽의 린다라하 전망대는 궁전의 여인들이 정원을 내려다보던 곳이랍니다. 참고로 1829년 미국 작가 워싱턴 어빙이 이 궁전에 머물며 쓴 책, '알함브라 이야기' 덕분에, 잊혀 가던 알함브라가 다시 세계에 알려지게 되었어요."
+  ]
+ },
+ {
+  "id": 6,
+  "dur": 69,
+  "audioSrc": "06.mp3",
+  "glassColor": "var(--tile)",
+  "icon": "⛲",
+  "videoId": "",
+  "img": "06.jpg",
+  "credit": "사진 · Jebulon / Wikimedia Commons (CC0)",
+  "name": {
+   "ko": "헤네랄리페 정원",
+   "en": "Generalife Gardens",
+   "zh": "赫内拉利费花园",
+   "es": "Jardines del Generalife"
+  },
+  "script": [
+   "마지막으로 헤네랄리페로 가 볼게요. 헤네랄리페는 나스르 왕들이 더위를 피해 쉬던 여름 별궁이에요. 이름의 뜻은 여러 해석이 있는데, '건축가의 정원'이라는 설이 잘 알려져 있죠.",
+   "가장 유명한 곳은 아세키아 안뜰이에요. 길게 뻗은 물길 양옆으로 분수가 아치를 그리며 물을 뿜고, 꽃과 나무가 어우러져 있어요. 이 물은 멀리 다로 강에서 끌어온 왕의 수로, 아세키아 레알을 따라 들어와요.",
+   "700년 전에 이미 언덕 위까지 물을 끌어온 기술, 정말 놀랍지 않나요? 물소리, 새소리, 꽃향기를 천천히 느끼면서 걸어 보세요. 알함브라는 눈으로만 보는 곳이 아니라, 소리와 향기로 기억되는 곳이에요.",
+   "스페인 기타 명곡 '알함브라 궁전의 추억'도, 작곡가 타레가가 이곳에서 받은 감동으로 만든 곡이랍니다. 오늘 알함브라 여행, 즐거우셨나요? 지금까지 유포리아 가이드 솔이였어요.",
+   "스페인과 포르투갈 여행이 궁금하시면, 언제든 유포리아에 문의하세요. 감사합니다!"
+  ]
+ }
+];
+
+const STRINGS = {
+  ko:{ eyebrow:'그라나다 · 나스르 왕조', title:'알함브라 궁전', subtitle:'알함브라 오디오가이드 · 전 구간 자동재생',
+       routenote:'추천 관람 동선 순서 · 총 6개 구간', total:'총 재생시간 약 7분', music:'🎸 배경음악 · 알함브라 궁전의 추억',
+       tip:'<b>꼭 기억하세요!</b> 나스르 궁전은 티켓에 적힌 입장 시간에만 들어갈 수 있어요. 입장 시간을 먼저 확인하고 동선을 짜 주세요.',
+       cta:'스페인 · 포르투갈 여행, 유포리아에 문의하세요 →',
+       playereyebrow:'재생 중', transcriptbtn:'스크립트 보기', transcriptbtnclose:'스크립트 닫기', langtag:'한국어 내레이션', stop:(a,b)=>'구간 '+a+' / '+b },
+  en:{ eyebrow:'GRANADA · NASRID DYNASTY', title:'The Alhambra', subtitle:'Alhambra Audio Guide · Full-route autoplay',
+       routenote:'Recommended visiting order · 6 stops', total:'Total runtime ≈ 7 min', music:'🎸 Music · Recuerdos de la Alhambra',
+       tip:'<b>Remember!</b> The Nasrid Palaces can only be entered at the time printed on your ticket. Plan your route around it.',
+       cta:'Plan your Spain & Portugal trip with Euforia →',
+       playereyebrow:'NOW PLAYING', transcriptbtn:'Show script', transcriptbtnclose:'Hide script', langtag:'Korean narration', stop:(a,b)=>'Stop '+a+' of '+b },
+  zh:{ eyebrow:'格拉纳达 · 纳斯里德王朝', title:'阿尔罕布拉宫', subtitle:'阿尔罕布拉宫语音导览 · 全程自动播放',
+       routenote:'推荐参观顺序 · 共 6 个站点', total:'总时长约 7 分钟', music:'🎸 背景音乐 · 阿尔罕布拉宫的回忆',
+       tip:'<b>请注意!</b> 纳斯里德宫只能在门票上标注的时间入场，请提前确认并安排路线。',
+       cta:'西班牙·葡萄牙旅行，请咨询 Euforia →',
+       playereyebrow:'正在播放', transcriptbtn:'显示脚本', transcriptbtnclose:'隐藏脚本', langtag:'韩语解说', stop:(a,b)=>'第 '+a+' / '+b+' 站' },
+  es:{ eyebrow:'GRANADA · DINASTÍA NAZARÍ', title:'La Alhambra', subtitle:'Audioguía de la Alhambra · Reproducción automática',
+       routenote:'Orden de visita recomendado · 6 paradas', total:'Duración total ≈ 7 min', music:'🎸 Música · Recuerdos de la Alhambra',
+       tip:'<b>¡Importante!</b> A los Palacios Nazaríes solo se entra a la hora indicada en la entrada. Organiza tu ruta según ese horario.',
+       cta:'Viaja por España y Portugal con Euforia →',
+       playereyebrow:'REPRODUCIENDO', transcriptbtn:'Ver guion', transcriptbtnclose:'Ocultar guion', langtag:'Narración en coreano', stop:(a,b)=>'Parada '+a+' de '+b },
+};
+
+let lang = 'ko', currentIndex = 0, isPlaying = false, transcriptOpen = false, playbackRate = 1, bgOn = true;
+const RATES = [0.75, 1, 1.25, 1.5, 2];
+const audioEl = document.getElementById('stop-audio');
+const bgEl = document.getElementById('bg-audio');
+const $ = id => document.getElementById(id);
+function fmt(s){ s = Math.max(0, s||0); const m = Math.floor(s/60), sec = Math.floor(s%60); return m + ':' + String(sec).padStart(2,'0'); }
+
+/* 배경음악 음량: 아이폰은 audio.volume 을 무시하므로 Web Audio 로 줄입니다 */
+let bgGain = null, actx = null;
+function bgSetup(){
+  if (actx) return;
+  try {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = actx.createMediaElementSource(bgEl);
+    bgGain = actx.createGain(); bgGain.gain.value = 0.14;
+    src.connect(bgGain).connect(actx.destination);
+  } catch(e){ bgEl.volume = 0.14; }
+}
+function bgPlay(){ if(!bgOn) return; bgSetup(); if(actx && actx.state==='suspended') actx.resume(); bgEl.play().catch(()=>{}); }
+function bgPause(){ bgEl.pause(); }
+
+function renderList(){
+  const list = $('stop-list'); list.innerHTML = '';
+  STOPS.forEach((s, idx)=>{
+    const card = document.createElement('div');
+    card.className = 'stop-card';
+    card.innerHTML = '<div class="stop-num">'+String(idx+1).padStart(2,'0')+'</div>'+
+      '<div class="stop-glass" style="background:color-mix(in srgb, '+s.glassColor+' 14%, transparent); border:1px solid color-mix(in srgb, '+s.glassColor+' 45%, transparent);">'+s.icon+'</div>'+
+      '<div class="stop-meta"><p class="stop-name">'+s.name[lang]+'</p><p class="stop-dur">'+fmt(s.dur)+'</p></div>'+
+      '<div class="stop-play">▶</div>';
+    card.addEventListener('click', ()=> openPlayer(idx, true));
+    list.appendChild(card);
+  });
+}
+
+function applyLang(){
+  const t = STRINGS[lang];
+  $('t-eyebrow').textContent = t.eyebrow; $('t-title').textContent = t.title; $('t-subtitle').textContent = t.subtitle;
+  $('t-routenote').textContent = t.routenote; $('t-total').textContent = t.total; $('t-music').textContent = t.music;
+  $('t-tip').innerHTML = t.tip; $('t-cta').textContent = t.cta;
+  $('t-playereyebrow').textContent = t.playereyebrow;
+  $('t-transcriptbtn').textContent = transcriptOpen ? t.transcriptbtnclose : t.transcriptbtn;
+  document.documentElement.lang = lang;
+  renderList(); renderPlayerMeta(false);
+}
+document.querySelectorAll('.lang-pill').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.lang-pill').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active'); lang = btn.dataset.lang; applyLang();
+  });
+});
+
+let shownMedia = '';
+function renderMedia(){
+  const s = STOPS[currentIndex];
+  const key = s.videoId || s.img;
+  if (key === shownMedia) return;
+  shownMedia = key;
+  const n = $('niche');
+  if (s.videoId) {
+    n.innerHTML = '<iframe src="https://www.youtube.com/embed/'+s.videoId+'?rel=0&modestbranding=1&mute=1&autoplay=1&loop=1&playlist='+s.videoId+'&playsinline=1" title="video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  } else {
+    n.innerHTML = '<img src="'+s.img+'" alt="'+s.name.ko+'">';
+  }
+  $('media-caption').textContent = s.credit;
+}
+
+function renderPlayerMeta(withMedia = true){
+  const s = STOPS[currentIndex], t = STRINGS[lang];
+  $('track-title').textContent = String(currentIndex+1).padStart(2,'0') + ' · ' + s.name[lang];
+  $('track-sub').textContent = t.stop(currentIndex+1, STOPS.length);
+  $('rosette-glow').style.background = 'radial-gradient(circle, '+s.glassColor+', transparent 70%)';
+  $('btn-prev').disabled = currentIndex===0;
+  $('btn-next').disabled = currentIndex===STOPS.length-1;
+  if (withMedia) renderMedia();
+  $('transcript-panel').innerHTML = '<div class="lang-tag">'+t.langtag+'</div>' + s.script.map(p => '<p>'+p+'</p>').join('');
+  updateProgressUI();
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: s.name.ko, artist: '유포리아투어 오디오가이드', album: '알함브라 궁전',
+      artwork: [{ src: s.img || '05.jpg', sizes: '960x640', type: 'image/jpeg' }] });
+  }
+}
+
+function loadStopAudio(idx){
+  audioEl.pause();
+  audioEl.src = STOPS[idx].audioSrc;
+  audioEl.currentTime = 0;
+  audioEl.playbackRate = playbackRate;
+}
+
+function openPlayer(idx, autoplay){
+  currentIndex = idx; loadStopAudio(idx); renderPlayerMeta(); setPlayIcon(false);
+  $('screen-home').classList.remove('active'); $('screen-player').classList.add('active');
+  $('screen-player').scrollTop = 0;
+  if (autoplay) play();
+}
+
+$('btn-back').addEventListener('click', ()=>{
+  pause();
+  $('screen-player').classList.remove('active'); $('screen-home').classList.add('active');
+});
+
+function setPlayIcon(p){ $('btn-play').textContent = p ? '❚❚' : '▶'; $('rosette-glow').style.opacity = p ? '0.6' : '0.35'; }
+function play(){ isPlaying = true; setPlayIcon(true); audioEl.playbackRate = playbackRate; audioEl.play().catch(()=>{ isPlaying=false; setPlayIcon(false); }); bgPlay(); }
+function pause(){ isPlaying = false; setPlayIcon(false); audioEl.pause(); bgPause(); }
+$('btn-play').addEventListener('click', ()=>{ isPlaying ? pause() : play(); });
+
+audioEl.addEventListener('timeupdate', updateProgressUI);
+audioEl.addEventListener('loadedmetadata', updateProgressUI);
+audioEl.addEventListener('ended', ()=>{
+  if (currentIndex < STOPS.length-1) { nextStop(); play(); } else { pause(); }
+});
+
+$('btn-speed').addEventListener('click', ()=>{
+  const i = RATES.indexOf(playbackRate); playbackRate = RATES[(i+1) % RATES.length];
+  $('btn-speed').textContent = playbackRate + 'x'; audioEl.playbackRate = playbackRate;
+});
+$('btn-bg').addEventListener('click', ()=>{
+  bgOn = !bgOn; $('btn-bg').textContent = bgOn ? '🎸 ON' : '🎸 OFF'; $('btn-bg').classList.toggle('off', !bgOn);
+  if (bgOn && isPlaying) bgPlay(); else bgPause();
+});
+$('btn-share').addEventListener('click', ()=>{
+  const d = { title:'알함브라 궁전 오디오가이드 | 유포리아투어', url: location.href.split('#')[0] };
+  if (navigator.share) navigator.share(d).catch(()=>{});
+  else if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(()=>alert('주소가 복사되었어요.'));
+});
+
+function nextStop(){ if (currentIndex < STOPS.length-1){ currentIndex++; loadStopAudio(currentIndex); renderPlayerMeta(); } }
+function prevStop(){ if (currentIndex > 0){ currentIndex--; loadStopAudio(currentIndex); renderPlayerMeta(); } }
+$('btn-next').addEventListener('click', ()=>{ const p=isPlaying; pause(); nextStop(); if(p) play(); });
+$('btn-prev').addEventListener('click', ()=>{ const p=isPlaying; pause(); prevStop(); if(p) play(); });
+
+function curDur(){ return (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : STOPS[currentIndex].dur; }
+function updateProgressUI(){
+  const dur = curDur(), now = audioEl.currentTime || 0;
+  $('progress-fill').style.width = Math.min(100, now/dur*100) + '%';
+  $('time-now').textContent = fmt(now); $('time-total').textContent = fmt(dur);
+}
+$('progress-track').addEventListener('click', (e)=>{
+  const r = e.currentTarget.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  audioEl.currentTime = ratio * curDur(); updateProgressUI();
+});
+$('btn-transcript').addEventListener('click', ()=>{
+  transcriptOpen = !transcriptOpen;
+  $('transcript-panel').classList.toggle('open', transcriptOpen);
+  $('transcript-chevron').textContent = transcriptOpen ? '▴' : '▾';
+  $('t-transcriptbtn').textContent = transcriptOpen ? STRINGS[lang].transcriptbtnclose : STRINGS[lang].transcriptbtn;
+});
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('play', play);
+  navigator.mediaSession.setActionHandler('pause', pause);
+  navigator.mediaSession.setActionHandler('previoustrack', ()=>{ const p=isPlaying; pause(); prevStop(); if(p) play(); });
+  navigator.mediaSession.setActionHandler('nexttrack', ()=>{ const p=isPlaying; pause(); nextStop(); if(p) play(); });
+}
+
+renderList();
+renderPlayerMeta(false);
+
+/* 비밀번호 화면 (사그라다 파밀리아 앱과 같은 방식) */
+(function(){
+  const SITE_PASSWORD = '1234';
+  const gate = $('gate'), card = $('gate-card'), input = $('gate-input'), btn = $('gate-submit'), errEl = $('gate-error');
+  if (sessionStorage.getItem('euforia_ag_unlocked') === '1') gate.classList.add('hidden');
+  function tryUnlock(){
+    if (input.value === SITE_PASSWORD) { sessionStorage.setItem('euforia_ag_unlocked', '1'); gate.classList.add('hidden'); }
+    else { errEl.textContent = '비밀번호가 올바르지 않아요'; card.classList.remove('gate-shake'); void card.offsetWidth; card.classList.add('gate-shake'); input.value=''; input.focus(); }
+  }
+  btn.addEventListener('click', tryUnlock);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+})();
+</script>
+<!-- 네이버 애널리틱스 -->
+<script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "8e07cb01fa9c38";
+if(window.wcs && /(^|\.)toureplus\.co\.kr$/.test(location.hostname)) { wcs_do(); }
+</script>
+</body>
+</html>
